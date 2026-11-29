@@ -11,3 +11,4 @@ p, li { margin: 6px 0; }
 a { color: var(--link); }
 nav { display: flex; gap: 18px; font-size: 14px; margin-bottom: 34px; }
 .lang { font-size: 14px; margin: 0 0 26px; }
+:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Helvetica Neue", Arial, sans-serif; }

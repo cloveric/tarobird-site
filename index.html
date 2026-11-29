@@ -12,9 +12,11 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="home.css">
 <script>
-(function(){var s=null;try{s=localStorage.getItem('tb-lang')}catch(e){}
-var l=s||'en';  // English by default; the toggle remembers the visitor's choice
-document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
+(function(){var l=null,a,i;try{l=localStorage.getItem('tb-lang')}catch(e){}
+// Saved choice first; otherwise the browser's first ja/zh/en preference; English for anything else.
+if(!l){a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(i=0;i<a.length&&!l;i++)if(/^(ja|zh|en)/i.test(a[i]))l=a[i]}
+document.documentElement.lang=/^ja/i.test(l)?'ja':/^zh/i.test(l)?'zh-CN':'en';})();
 </script>
 </head>
 <body>
@@ -23,26 +25,31 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon.png" alt="">TaroBird</a>
     <nav class="links">
-      <a class="hide-sm" href="#how"><span class="zh">怎么用</span><span class="en">How it works</span></a>
-      <a class="hide-sm" href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
-      <a href="#download"><span class="zh">下载</span><span class="en">Download</span></a>
+      <a class="hide-sm" href="#how"><span class="zh">怎么用</span><span class="en">How it works</span><span class="ja">使い方</span></a>
+      <a class="hide-sm" href="#features"><span class="zh">功能</span><span class="en">Features</span><span class="ja">機能</span></a>
+      <a class="hide-sm" href="#agents-together"><span class="zh">Agent 协作</span><span class="en">Bots together</span><span class="ja">エージェント連携</span></a>
+      <a class="hide-xs" href="#download"><span class="zh">下载</span><span class="en">Download</span><span class="ja">ダウンロード</span></a>
       <a class="hide-sm" href="https://github.com/cloveric/tarobird">GitHub</a>
     </nav>
-    <button class="lang-btn" id="lang" type="button"><span class="zh">EN</span><span class="en">中文</span></button>
+    <div class="lang-switch" role="group" aria-label="Language / 语言 / 言語">
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="zh-CN" lang="zh-CN" aria-pressed="false">中文</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+    </div>
   </div>
 </header>
 
 <section class="hero" style="padding:0">
   <div class="wrap">
     <div class="hero-text">
-      <p class="eyebrow"><span class="zh">开源 ADE + IM · 像聊天一样指挥 AI 智能体</span><span class="en">Open-source ADE · Works like a messaging app</span></p>
-      <h1><span class="zh">电脑干活，<br><em>手机指挥。</em></span><span class="en">Your computer works.<br><em>Your phone directs.</em></span></h1>
-      <p class="lede"><span class="zh">AI 智能体在你自己的电脑上干活。在手机上派任务、看每一步进度、随时收结果。</span><span class="en">AI agents work on your own computer. Send a task from your phone, watch each step, and get the result wherever you are.</span></p>
+      <p class="eyebrow"><span class="zh">开源 ADE + IM · 像聊天一样指挥 AI 智能体</span><span class="en">Open-source ADE · Works like a messaging app</span><span class="ja">オープンソースの ADE · メッセージアプリのように使える</span></p>
+      <h1><span class="zh">电脑干活，<br><em>手机指挥。</em></span><span class="en">Your computer works.<br><em>Your phone directs.</em></span><span class="ja">PC が働き、<br><em>スマホで指示。</em></span></h1>
+      <p class="lede"><span class="zh">AI 智能体在你自己的电脑上干活。在手机上派任务、看每一步进度、随时收结果。</span><span class="en">AI agents work on your own computer. Send a task from your phone, watch each step, and get the result wherever you are.</span><span class="ja">AI エージェントがあなた自身のコンピュータで作業します。スマートフォンからタスクを送り、各ステップを確認し、どこにいても結果を受け取れます。</span></p>
       <div class="cta">
-        <a class="btn" href="#download"><span class="zh">下载桌面端</span><span class="en">Get the desktop app</span></a>
+        <a class="btn" href="#download"><span class="zh">下载桌面端</span><span class="en">Get the desktop app</span><span class="ja">デスクトップ App を入手</span></a>
         <a class="badge" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="assets/appstore-badge.svg" alt="Download on the App Store"></a>
       </div>
-      <p class="note"><span class="zh">手机端需配合电脑上的 TaroBird 桌面端使用。</span><span class="en">The phone app works together with the TaroBird desktop app on your computer.</span></p>
+      <p class="note"><span class="zh">手机端需配合电脑上的 TaroBird 桌面端使用。</span><span class="en">The phone app works together with the TaroBird desktop app on your computer.</span><span class="ja">スマートフォンの App は、コンピュータ上の TaroBird デスクトップ App と組み合わせて使います。</span></p>
     </div>
   </div>
   <img class="hero-scene" src="assets/hero-scene.webp" alt="">
@@ -50,118 +57,137 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
 
 <section id="video" class="video-sec">
   <div class="wrap">
-    <p class="eyebrow"><span class="zh">一分钟看懂</span><span class="en">See it in a minute</span></p>
-    <h2><span class="zh">你的智能体，一个对话就能找到</span><span class="en">Your agents. One conversation away.</span></h2>
+    <p class="eyebrow"><span class="zh">一分钟看懂</span><span class="en">See it in a minute</span><span class="ja">1 分でわかる</span></p>
+    <h2><span class="zh">你的智能体，一个对话就能找到</span><span class="en">Your agents. One conversation away.</span><span class="ja">あなたのエージェントに、会話ひとつで。</span></h2>
     <div class="video">
       <video controls playsinline preload="none" poster="assets/promo-poster.webp">
         <source src="assets/tarobird-promo.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="small"><span class="zh">画面文字为英文，只有配乐。也可以 <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">在 YouTube 观看</a>。</span><span class="en">Also on <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a>.</span></p>
+    <p class="small"><span class="zh">画面文字为英文，只有配乐。也可以 <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">在 YouTube 观看</a>。</span><span class="en">Also on <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a>.</span><span class="ja">画面の文字は英語で、ナレーションはなく音楽のみです。<a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a> でもご覧いただけます。</span></p>
   </div>
 </section>
 
 <section id="how" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow"><span class="zh">三步开始</span><span class="en">Get started</span></p>
-    <h2><span class="zh">装好电脑端，手机扫一扫就能用</span><span class="en">Install on your computer, scan once with your phone</span></h2>
+    <p class="eyebrow"><span class="zh">三步开始</span><span class="en">Get started</span><span class="ja">3 ステップではじめる</span></p>
+    <h2><span class="zh">装好电脑端，手机扫一扫就能用</span><span class="en">Install on your computer, scan once with your phone</span><span class="ja">コンピュータにインストールして、スマートフォンでスキャンするだけ</span></h2>
     <div class="steps">
       <div class="step"><div class="n">01</div>
-        <h3><span class="zh">安装桌面端</span><span class="en">Install the desktop app</span></h3>
-        <p><span class="zh">在 Mac 或 Windows 上安装 TaroBird，设为主机，新建 Bot 并选择电脑上已装好的 AI 引擎。</span><span class="en">Install TaroBird on your Mac or Windows PC, make it your host, and create a Bot with an AI engine already installed on that computer.</span></p></div>
+        <h3><span class="zh">安装桌面端</span><span class="en">Install the desktop app</span><span class="ja">デスクトップ App をインストール</span></h3>
+        <p><span class="zh">在 Mac 或 Windows 上安装 TaroBird，设为主机，新建 Bot 并选择电脑上已装好的 AI 引擎。</span><span class="en">Install TaroBird on your Mac or Windows PC, make it your host, and create a Bot with an AI engine already installed on that computer.</span><span class="ja">Mac または Windows PC に TaroBird をインストールしてホストにし、そのコンピュータにインストール済みの AI エンジンで Bot を作成します。</span></p></div>
       <div class="step"><div class="n">02</div>
-        <h3><span class="zh">手机扫码配对</span><span class="en">Pair your phone</span></h3>
-        <p><span class="zh">在电脑上打开「添加设备」显示二维码，手机扫一下，再在电脑上确认 8 位配对码。</span><span class="en">Open Add device on the computer to show a QR code, scan it with your phone, then confirm the 8-digit code on the computer.</span></p></div>
+        <h3><span class="zh">手机扫码配对</span><span class="en">Pair your phone</span><span class="ja">スマートフォンをペアリング</span></h3>
+        <p><span class="zh">在电脑上打开「添加设备」显示二维码，手机扫一下，再在电脑上确认 8 位配对码。</span><span class="en">Open Add device on the computer to show a QR code, scan it with your phone, then confirm the 8-digit code on the computer.</span><span class="ja">コンピュータで「デバイスを追加」を開いて QR コードを表示し、スマートフォンでスキャンしてから、コンピュータで 8 桁のコードを承認します。</span></p></div>
       <div class="step"><div class="n">03</div>
-        <h3><span class="zh">随时随地派任务</span><span class="en">Work from anywhere</span></h3>
-        <p><span class="zh">同一 Wi-Fi 直接连；外出时通过 Tailscale 或你自己部署的中转服务器连回电脑。</span><span class="en">Connect directly on the same Wi-Fi; when you are out, reach your computer through Tailscale or a relay server you run yourself.</span></p></div>
+        <h3><span class="zh">随时随地派任务</span><span class="en">Work from anywhere</span><span class="ja">どこからでも作業</span></h3>
+        <p><span class="zh">同一 Wi-Fi 直接连；外出时通过 Tailscale 或你自己部署的中转服务器连回电脑。</span><span class="en">Connect directly on the same Wi-Fi; when you are out, reach your computer through Tailscale or a relay server you run yourself.</span><span class="ja">同じ Wi-Fi なら直接接続できます。外出先からは、Tailscale またはご自身で運用するリレーサーバー経由でコンピュータに接続します。</span></p></div>
     </div>
   </div>
 </section>
 
 <section id="features" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow"><span class="zh">功能</span><span class="en">Features</span></p>
-    <h2><span class="zh">多个 Bot，一个对话，进度一目了然</span><span class="en">Several Bots, one conversation, every step visible</span></h2>
-    <p class="sub"><span class="zh">在全览里查看各台主机的对话，把不同电脑上的 Bot 加入同一个群聊。Superagent 可以把工作派给已授权的主机，由接收方批准。</span><span class="en">Use Overview to see conversations across your hosts. Bring Bots from different computers into one group chat, or let Superagent delegate work to an authorized host for approval.</span></p>
+    <p class="eyebrow"><span class="zh">功能</span><span class="en">Features</span><span class="ja">機能</span></p>
+    <h2><span class="zh">多个 Bot，一个对话，进度一目了然</span><span class="en">Several Bots, one conversation, every step visible</span><span class="ja">複数の Bot、ひとつの会話、すべてのステップが見える</span></h2>
+    <p class="sub"><span class="zh">在全览里查看各台主机的对话，把不同电脑上的 Bot 加入同一个群聊。幕僚长 可以把工作派给已授权的主机，由接收方批准。</span><span class="en">Use Overview to see conversations across your hosts. Bring Bots from different computers into one group chat, or let Superagent delegate work to an authorized host for approval.</span><span class="ja">「全体」で、すべてのホストの会話をまとめて確認できます。別々のコンピュータの Bot をひとつのグループチャットに集めることも、Superagent から許可済みのホストに作業を委任し、受信側の承認を得て進めることもできます。</span></p>
     <div class="carousel">
       <button class="car-btn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="gallery" id="gallery"></div>
       <button class="car-btn next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="engines">
-      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span>
+      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span>
     </div>
-    <p class="small"><span class="zh">TaroBird 直接调用各家官方命令行工具，不重新实现智能体。在运行 Bot 的电脑上安装并登录任意一种即可；TaroBird 不附带 AI 引擎、模型账号或额度。</span><span class="en">TaroBird runs each vendor's official command-line agent instead of re-implementing it. Install and sign in to any of them on the computer that runs your Bots; TaroBird does not include AI engines, model accounts or credits.</span></p>
+    <p class="small"><span class="zh">TaroBird 直接调用各家官方命令行工具，不重新实现智能体。在运行 Bot 的电脑上安装并登录任意一种即可；TaroBird 不附带 AI 引擎、模型账号或额度。</span><span class="en">TaroBird runs each vendor's official command-line agent instead of re-implementing it. Install and sign in to any of them on the computer that runs your Bots; TaroBird does not include AI engines, model accounts or credits.</span><span class="ja">TaroBird はエージェントを再実装せず、各提供元の公式コマンドラインエージェントをそのまま実行します。Bot を実行するコンピュータに、いずれか 1 つをインストールしてサインインしてください。TaroBird には AI エンジン、モデルのアカウント、クレジットは含まれていません。</span></p>
+  </div>
+</section>
+
+<section id="agents-together" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow"><span class="zh">Agent 协作</span><span class="en">Agents working together</span><span class="ja">エージェントの連携</span></p>
+    <h2><span class="zh">同一台电脑，或跨多台电脑</span><span class="en">On one computer and across your computers</span><span class="ja">1 台のコンピュータ内でも、複数のコンピュータ間でも</span></h2>
+    <p class="sub"><span class="zh">Bot 不只是陪你聊天。它们可以互相求助、把工作交出去、再把结果带回来，无论是在同一台电脑上，还是分布在你私有网络里的不同电脑上。</span><span class="en">Bots are not only for you to talk to. They can ask one another for help, hand off work and send results back, whether they run on the same computer or on different computers in your private network.</span><span class="ja">Bot はあなたが話しかけるだけの相手ではありません。互いに助けを求め、作業を引き継ぎ、結果を返すことができます。同じコンピュータ上で動いていても、プライベートネットワーク内の別々のコンピュータで動いていても同じです。</span></p>
+    <img class="agents-img" id="agent-net" src="assets/agent-network-en.png" width="2560" height="1624" loading="lazy" alt="How Bots work together: on one computer, Bots message each other, share groups, run Agent Bus workflows and take Superagent tickets; across computers, authorized Bots exchange tasks, files and results, join cross-host groups and receive delegated Superagent work">
+    <div class="agents-cols">
+      <div class="step">
+        <h3><span class="zh">同一台电脑</span><span class="en">On one computer</span><span class="ja">1 台のコンピュータ内で</span></h3>
+        <p><span class="zh">Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Agent Bus 流程和幕僚长工单，是更多的协作方式。</span><span class="en">Bots ask one another for help and hand back results, and every exchange is listed in the Bot Comms tab of the conversation workspace. Permissions are per direction; one click there lets every Bot on this host message every other one. Groups, Agent Bus workflows and Superagent tickets are more ways to team up.</span><span class="ja">Bot 同士が互いに助けを求め、結果を返します。やり取りはすべて会話ワークスペースの「Bot 通信」タブに表示されます。権限は方向ごとに設定し、このタブからワンクリックで、このホスト上のすべての Bot が互いにメッセージを送れるようにできます。グループ、Agent Bus のワークフロー、Superagent のチケットでも連携できます。</span></p>
+      </div>
+      <div class="step">
+        <h3><span class="zh">跨多台电脑</span><span class="en">Across your computers</span><span class="ja">複数のコンピュータ間で</span></h3>
+        <p><span class="zh">你私有网络里不同电脑上的 Bot 可以互相传递任务、文件和结果。组网不等于允许通信：由接收方主机的拥有者按方向允许或撤销。从 1.7.0 起，群组可以加入其他主机上的 Bot，幕僚长也可以把工单交给已授权的主机执行，需要接收方主机的拥有者同意。</span><span class="en">Bots on different computers in your private network exchange tasks, files and results. Joining the network does not authorize messages: the receiving host's owner allows or revokes each direction. From 1.7.0, groups can include Bots from other hosts, and a Superagent can hand tickets to an authorized host with the receiving host owner's approval.</span><span class="ja">プライベートネットワーク内の別々のコンピュータにある Bot 同士が、タスク、ファイル、結果をやり取りします。ネットワークに参加しただけではメッセージは許可されず、受信側ホストの所有者が方向ごとに許可または取り消します。1.7.0 から、グループに他のホストの Bot を加えられるほか、Superagent は受信側ホストの所有者の承認を得たうえで、許可されたホストにチケットを渡せます。</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="download" class="band">
   <div class="wrap">
-    <p class="eyebrow"><span class="zh">下载</span><span class="en">Download</span></p>
-    <h2><span class="zh">各平台下载</span><span class="en">Downloads for every platform</span></h2>
-    <p class="sub" id="rel-line"><span class="zh">安装包来自 GitHub Releases 的最新版本。</span><span class="en">Installers come from the latest GitHub release.</span></p>
+    <p class="eyebrow"><span class="zh">下载</span><span class="en">Download</span><span class="ja">ダウンロード</span></p>
+    <h2><span class="zh">各平台下载</span><span class="en">Downloads for every platform</span><span class="ja">各プラットフォーム向けダウンロード</span></h2>
+    <p class="sub" id="rel-line"><span class="zh">安装包来自 GitHub Releases 的最新版本。</span><span class="en">Installers come from the latest GitHub release.</span><span class="ja">インストーラーは GitHub Releases の最新バージョンから取得します。</span></p>
     <div class="downloads">
-      <div class="dl" data-os="mac"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
+      <div class="dl" data-os="mac"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span><span class="ja">おすすめ</span></span>
         <h3>macOS</h3>
-        <p class="meta"><span class="zh">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</span><span class="en">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</span></p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg"><span class="zh">下载 .dmg</span><span class="en">Download .dmg</span></a>
+        <p class="meta"><span class="zh">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</span><span class="en">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</span><span class="ja">Apple シリコン（M シリーズ）· macOS 13 以降 · Apple の公証済み</span></p>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg"><span class="zh">下载 .dmg</span><span class="en">Download .dmg</span><span class="ja">.dmg をダウンロード</span></a>
         <span class="meta size" id="sz-mac"></span>
       </div>
-      <div class="dl" data-os="win"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
+      <div class="dl" data-os="win"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span><span class="ja">おすすめ</span></span>
         <h3>Windows</h3>
-        <p class="meta"><span class="zh">64 位安装程序。安装包暂未代码签名，若出现 SmartScreen 提示，请点「更多信息 → 仍要运行」。</span><span class="en">64-bit installer. Not code-signed yet: if SmartScreen appears, choose More info → Run anyway.</span></p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe"><span class="zh">下载 .exe</span><span class="en">Download .exe</span></a>
+        <p class="meta"><span class="zh">64 位安装程序。安装包暂未代码签名，若出现 SmartScreen 提示，请点「更多信息 → 仍要运行」。</span><span class="en">64-bit installer. Not code-signed yet: if SmartScreen appears, choose More info → Run anyway.</span><span class="ja">64 ビット版インストーラー。まだコード署名されていないため、SmartScreen が表示された場合は「詳細情報 → 実行」を選んでください。</span></p>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe"><span class="zh">下载 .exe</span><span class="en">Download .exe</span><span class="ja">.exe をダウンロード</span></a>
         <span class="meta size" id="sz-win"></span>
       </div>
-      <div class="dl" data-os="ios"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
+      <div class="dl" data-os="ios"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span><span class="ja">おすすめ</span></span>
         <h3>iPhone &amp; iPad</h3>
-        <p class="meta"><span class="zh">App Store 下载。中国大陆 App Store 暂未上架。</span><span class="en">Available on the App Store (not in mainland China).</span></p>
+        <p class="meta"><span class="zh">App Store 下载。中国大陆 App Store 暂未上架。</span><span class="en">Available on the App Store (not in mainland China).</span><span class="ja">App Store で配信中（中国本土では未配信）。</span></p>
         <a class="badge" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="assets/appstore-badge.svg" alt="Download on the App Store"></a>
-        <span class="alt"><span class="zh">iOS 更新以 App Store 审核与发布进度为准。</span><span class="en">iOS updates follow App Store review and rollout.</span></span>
+        <span class="alt"><span class="zh">iOS 更新以 App Store 审核与发布进度为准。</span><span class="en">iOS updates follow App Store review and rollout.</span><span class="ja">iOS のアップデートは App Store の審査と配信状況に従います。</span></span>
       </div>
-      <div class="dl" data-os="android"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
+      <div class="dl" data-os="android"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span><span class="ja">おすすめ</span></span>
         <h3>Android</h3>
-        <p class="meta"><span class="zh">APK 安装包，手机端，需配合电脑上的桌面端使用。</span><span class="en">APK for phones; works together with the desktop app on your computer.</span></p>
-        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk"><span class="zh">下载 .apk</span><span class="en">Download .apk</span></a>
+        <p class="meta"><span class="zh">APK 安装包，手机端，需配合电脑上的桌面端使用。</span><span class="en">APK for phones; works together with the desktop app on your computer.</span><span class="ja">スマートフォン向けの APK です。コンピュータ上のデスクトップ App と組み合わせて使います。</span></p>
+        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk"><span class="zh">下载 .apk</span><span class="en">Download .apk</span><span class="ja">.apk をダウンロード</span></a>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
-        <h3><span class="zh">服务器 / 无界面主机</span><span class="en">Server / headless host</span></h3>
-        <p class="meta"><span class="zh">不开桌面窗口，在电脑或服务器上作为主机运行（需要 Node 22.12+）。</span><span class="en">Run the host without a desktop window on a computer or server (Node 22.12+).</span></p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz"><span class="zh">下载 CLI 包</span><span class="en">Download CLI package</span></a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md"><span class="zh">安装说明</span><span class="en">Install guide</span></a></span>
+        <h3><span class="zh">服务器 / 无界面主机</span><span class="en">Server / headless host</span><span class="ja">サーバー / ヘッドレスホスト</span></h3>
+        <p class="meta"><span class="zh">不开桌面窗口，在电脑或服务器上作为主机运行（需要 Node 22.12+）。</span><span class="en">Run the host without a desktop window on a computer or server (Node 22.12+).</span><span class="ja">デスクトップウィンドウなしで、コンピュータやサーバー上でホストを実行します（Node 22.12 以降）。</span></p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz"><span class="zh">下载 CLI 包</span><span class="en">Download CLI package</span><span class="ja">CLI パッケージをダウンロード</span></a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md"><span class="zh">安装说明</span><span class="en">Install guide</span><span class="ja">インストール手順</span></a></span>
       </div>
       <div class="dl">
-        <h3><span class="zh">所有版本与校验</span><span class="en">All releases &amp; checksums</span></h3>
-        <p class="meta"><span class="zh">历史版本、发布说明和 SHA256 校验值都在 GitHub。</span><span class="en">Older versions, release notes and SHA256 checksums are on GitHub.</span></p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0"><span class="zh">查看 1.7.0 发布说明</span><span class="en">Read the 1.7.0 release notes</span></a>
+        <h3><span class="zh">所有版本与校验</span><span class="en">All releases &amp; checksums</span><span class="ja">すべてのリリースとチェックサム</span></h3>
+        <p class="meta"><span class="zh">历史版本、发布说明和 SHA256 校验值都在 GitHub。</span><span class="en">Older versions, release notes and SHA256 checksums are on GitHub.</span><span class="ja">過去のバージョン、リリースノート、SHA256 チェックサムは GitHub にあります。</span></p>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0"><span class="zh">查看 1.7.0 发布说明</span><span class="en">Read the 1.7.0 release notes</span><span class="ja">1.7.0 のリリースノートを見る</span></a>
       </div>
     </div>
-    <div class="req"><b><span class="zh">提示：</span><span class="en">Note:</span></b> <span class="zh">手机端（iPhone、iPad、Android）不能单独使用，请先在电脑上安装 TaroBird 桌面端，再用手机扫码配对。</span><span class="en">The phone and tablet apps do not work on their own. Install the TaroBird desktop app on your computer first, then scan its QR code with your phone to pair.</span></div>
+    <div class="req"><b><span class="zh">提示：</span><span class="en">Note:</span><span class="ja">ご注意：</span></b> <span class="zh">手机端（iPhone、iPad、Android）不能单独使用，请先在电脑上安装 TaroBird 桌面端，再用手机扫码配对。</span><span class="en">The phone and tablet apps do not work on their own. Install the TaroBird desktop app on your computer first, then scan its QR code with your phone to pair.</span><span class="ja">スマートフォンとタブレットの App は単体では使えません。まずコンピュータに TaroBird デスクトップ App をインストールし、その QR コードをスマートフォンでスキャンしてペアリングしてください。</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow"><span class="zh">你的数据</span><span class="en">Your data</span></p>
-    <h2><span class="zh">数据留在你自己手里</span><span class="en">Your data stays with you</span></h2>
+    <p class="eyebrow"><span class="zh">你的数据</span><span class="en">Your data</span><span class="ja">あなたのデータ</span></p>
+    <h2><span class="zh">数据留在你自己手里</span><span class="en">Your data stays with you</span><span class="ja">データはあなたの手元に</span></h2>
     <div class="pillars">
-      <div class="pillar"><h3><span class="zh">没有账号</span><span class="en">No accounts</span></h3><p><span class="zh">不用注册，设备直接和你的主机配对。没有广告，没有统计分析。</span><span class="en">No sign-up: devices pair with your host directly. No ads, no analytics.</span></p></div>
-      <div class="pillar"><h3><span class="zh">存在你的主机上</span><span class="en">Stored on your host</span></h3><p><span class="zh">对话和文件只保存在你的主机和已配对的设备上，连接加密并绑定主机身份。</span><span class="en">Conversations and files live only on your host and paired devices; connections are encrypted and pinned to your host's identity.</span></p></div>
-      <div class="pillar"><h3><span class="zh">开源</span><span class="en">Open source</span></h3><p><span class="zh">源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</span><span class="en">The source code is public on GitHub under the AGPL-3.0 license.</span></p></div>
+      <div class="pillar"><h3><span class="zh">没有账号</span><span class="en">No accounts</span><span class="ja">アカウント不要</span></h3><p><span class="zh">不用注册，设备直接和你的主机配对。没有广告，没有统计分析。</span><span class="en">No sign-up: devices pair with your host directly. No ads, no analytics.</span><span class="ja">登録は不要で、デバイスはホストと直接ペアリングします。広告も分析もありません。</span></p></div>
+      <div class="pillar"><h3><span class="zh">存在你的主机上</span><span class="en">Stored on your host</span><span class="ja">ホストに保存</span></h3><p><span class="zh">对话和文件只保存在你的主机和已配对的设备上，连接加密并绑定主机身份。</span><span class="en">Conversations and files live only on your host and paired devices; connections are encrypted and pinned to your host's identity.</span><span class="ja">会話とファイルは、あなたのホストとペアリング済みのデバイスにのみ保存されます。接続は暗号化され、ホストの識別情報に固定されます。</span></p></div>
+      <div class="pillar"><h3><span class="zh">开源</span><span class="en">Open source</span><span class="ja">オープンソース</span></h3><p><span class="zh">源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</span><span class="en">The source code is public on GitHub under the AGPL-3.0 license.</span><span class="ja">ソースコードは AGPL-3.0 ライセンスのもと、GitHub で公開されています。</span></p></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p class="about"><span class="en">TaroBird lets your phone and computers share the same Bots and conversations. Command-line agents run on a host that you install and control; the TaroBird apps are clients for that host. Optional Google connections let your configured tools work with mail, calendars and documents at your request. Google connections require separate setup and permission; browsing a Google website does not grant API access.</span><span class="zh">TaroBird 让你的手机和电脑共用同一套 Bot 与对话。命令行智能体运行在你自己安装和控制的主机上，TaroBird 各端 App 都是这台主机的客户端。可选的 Google 连接可以让你配置的工具在你要求时处理邮件、日历和文档；Google 连接需要单独设置和授权，浏览 Google 网站本身不会授予 API 访问权限。</span></p>
+    <p class="about"><span class="en">TaroBird lets your phone and computers share the same Bots and conversations. Command-line agents run on a host that you install and control; the TaroBird apps are clients for that host. Optional Google connections let your configured tools work with mail, calendars and documents at your request. Google connections require separate setup and permission; browsing a Google website does not grant API access.</span><span class="zh">TaroBird 让你的手机和电脑共用同一套 Bot 与对话。命令行智能体运行在你自己安装和控制的主机上，TaroBird 各端 App 都是这台主机的客户端。可选的 Google 连接可以让你配置的工具在你要求时处理邮件、日历和文档；Google 连接需要单独设置和授权，浏览 Google 网站本身不会授予 API 访问权限。</span><span class="ja">TaroBird を使うと、スマートフォンとコンピュータで同じ Bot と会話を共有できます。コマンドラインエージェントは、あなたがインストールして管理するホスト上で動作し、TaroBird の各 App はそのホストのクライアントです。オプションの Google 連携を使うと、設定したツールがあなたの依頼に応じてメール、カレンダー、ドキュメントを扱えます。Google 連携には別途の設定と許可が必要で、Google の Web サイトを閲覧するだけでは API へのアクセス権は付与されません。</span></p>
     <div class="flinks">
-      <a href="google.html"><span class="zh">Google 连接说明</span><span class="en">Google connections</span></a>
-      <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy Policy</span></a>
-      <a href="terms.html"><span class="zh">使用条款</span><span class="en">Terms</span></a>
-      <a href="support.html"><span class="zh">技术支持</span><span class="en">Support</span></a>
+      <a href="google.html"><span class="zh">Google 连接说明</span><span class="en">Google connections</span><span class="ja">Google 連携について</span></a>
+      <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy Policy</span><span class="ja">プライバシーポリシー</span></a>
+      <a href="terms.html"><span class="zh">使用条款</span><span class="en">Terms</span><span class="ja">利用規約</span></a>
+      <a href="support.html"><span class="zh">技术支持</span><span class="en">Support</span><span class="ja">サポート</span></a>
       <a href="https://github.com/cloveric/tarobird">GitHub</a>
     </div>
   </div>
@@ -169,13 +195,22 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
 
 <script>
 (function(){
-  var d=document.documentElement;
-  document.getElementById('lang').onclick=function(){var n=/^zh/.test(d.lang)?'en':'zh-CN';d.lang=n;try{localStorage.setItem('tb-lang',n)}catch(e){};gallery();document.getElementById('gallery').scrollLeft=0};
-  function gallery(){var loc=/^zh/.test(d.lang)?'zh-Hans':'en-US',g=document.getElementById('gallery');
-    g.innerHTML=['02','03','04','05','06','08'].map(function(n){return '<img loading="lazy" width="250" src="assets/shots/'+loc+'-'+n+'.webp" alt="">'}).join('')}
-  gallery();
+  var d=document.documentElement,g=document.getElementById('gallery'),net=document.getElementById('agent-net'),
+    btns=document.querySelectorAll('.lang-switch button');
+  var netAlt={
+    en:'How Bots work together: on one computer, Bots message each other, share groups, run Agent Bus workflows and take Superagent tickets; across computers, authorized Bots exchange tasks, files and results, join cross-host groups and receive delegated Superagent work',
+    zh:'Bot 如何协作：同一台电脑上，Bot 之间互发消息、同在一个群组、跑 Agent Bus 流程、接幕僚长的工单；跨电脑时，获授权的 Bot 之间传递任务、文件与结果，加入跨主机群组，接收幕僚长委派的工作',
+    ja:'Bot の連携方法：1 台のコンピュータ内では、Bot 同士がメッセージを送り合い、グループを共有し、Agent Bus のワークフローを実行し、Superagent のチケットを引き受ける。複数のコンピュータ間では、許可された Bot がタスク、ファイル、結果をやり取りし、クロスホストグループに参加し、Superagent から委任された作業を受け取る'};
+  function key(){return d.lang==='ja'?'ja':/^zh/.test(d.lang)?'zh':'en'}
+  // Screenshots, the network image and the switcher state follow the page language.
+  function render(){var k=key(),loc={en:'en-US',zh:'zh-Hans',ja:'ja-JP'}[k];
+    g.innerHTML=['02','03','09','04','10','05','06','08'].map(function(n){return '<img loading="lazy" width="250" src="assets/shots/'+loc+'-'+n+'.webp" alt="">'}).join('');
+    net.src='assets/agent-network-'+k+'.png';net.alt=netAlt[k];
+    for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-lang')===d.lang?'true':'false')}
+  for(var i=0;i<btns.length;i++)btns[i].onclick=function(){var n=this.getAttribute('data-lang');d.lang=n;try{localStorage.setItem('tb-lang',n)}catch(e){};render();g.scrollLeft=0;upd()};
+  render();
   // Carousel arrows: one click moves about one screenful of cards.
-  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
+  var pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
   function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
   function go(dir){var card=g.querySelector('img'),step=card?card.getBoundingClientRect().width+18:268;
     g.scrollBy({left:dir*Math.max(step,Math.floor(g.clientWidth/step)*step),behavior:'smooth'})}
@@ -193,7 +228,7 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
     Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
       var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
     var line=document.getElementById('rel-line');
-    if(line&&v) line.innerHTML='<span class="zh">当前最新版本：v'+v+'（来自 GitHub Releases）</span><span class="en">Latest version: v'+v+' (from GitHub Releases)</span>';
+    if(line&&v) line.innerHTML='<span class="zh">当前最新版本：v'+v+'（来自 GitHub Releases）</span><span class="en">Latest version: v'+v+' (from GitHub Releases)</span><span class="ja">最新バージョン：v'+v+'（GitHub Releases より）</span>';
   }).catch(function(){});
 })();
 </script>

@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "path": "assets/agent-network-en.png",
+      "sha256": "179a53bd65426d794958af602b4906ffacd26e84df450bf741fb01d3563d1bc5",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/agent-network-ja.png",
+      "sha256": "8ce9ac0b93e89c3167abf9b553b29adc6905a2455638558c13289848677384d9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/agent-network-zh.png",
+      "sha256": "7fcc4d67983bc6341d4a4bc0c36936c3de48850b4fbaf098b5e37011a158d674",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-02.webp",
+      "sha256": "b5b16206eb8cdc24f12bc904327b69312730b94ba87b69e9cdc167f249bc55c9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-03.webp",
+      "sha256": "47554674c7645a93bfa68d5734a7427adc8de39d7a91efc9163f18f3cfcbacc3",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-04.webp",
+      "sha256": "a068250da88b7bac4b02b378ee491719a2906c08803f73530cca8f11884fe877",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-05.webp",
+      "sha256": "08f4eac9c65a71472f7eab70e15b3041fb5682d239f6d774e2aa4f843f2b896f",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-06.webp",
+      "sha256": "ea0e8c9e7307acc8eb5f83ced00b53d691ecd083026a615e556bfd111ed431f0",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-08.webp",
+      "sha256": "eeb69f74eb63c78e012283c1514d0302bd4b5e15bbbf30f4e0f064a1f634d666",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-09.webp",
+      "sha256": "62332ec592ab424362fc1353c47f4a50043b7e0071ea8afdedfab2fbc836c126",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/en-US-10.webp",
+      "sha256": "a67bdc6550c7c26f4bc1d795a8536980f7f01f5623590b9c201b48bab3cca113",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-02.webp",
+      "sha256": "a0c54f5373e14d82f763bb7ca1e5e247dfd757cbbe5ce659510e9b1663f70ab8",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-03.webp",
+      "sha256": "7395097ba7d58ca6136d024e9303743d8423bf61fd44dda5426c4c460104a5fc",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-04.webp",
+      "sha256": "9e71853d128741fd90cb633e32f67ea502d099e449c89b0109f50598674eb5e3",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-05.webp",
+      "sha256": "2da5a896101fccb1f999fe6acd33ba1cda9d9cddedbd80c988bc2e449c2e649c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-06.webp",
+      "sha256": "7578007413148cde360ab71dd4dc54408f15ce9bfb4fddbf321f3db51255965b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-08.webp",
+      "sha256": "8ecfa4aaf25cf0fd802ba91b855557e86bf7fb185237444ba647a1ce222b67da",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-09.webp",
+      "sha256": "14ddcc90eaa33da1dd0eff9744458b9a4876550509a6650c4aff64af3049b28e",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/ja-JP-10.webp",
+      "sha256": "fccc92c4c7e53307724017227f5a9cf38a53d6ffb94fa5fc796fb6be6c8cefc7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-02.webp",
+      "sha256": "2e7a13ae0d03c48d3290e00cfdd7e4f7ec2a12fd427e6eee3aaa5525a011f6f2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-03.webp",
+      "sha256": "42c72f6838860d39287246af9e400f3560a4bb2b43aa13339eed6ee2c28252b9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-04.webp",
+      "sha256": "b9cb3c017e888db6928df1887a29aca23e37ae12acb83417084e8054eec299b9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-05.webp",
+      "sha256": "3791e4577cab3ad296c74c92f3bc2a7bd60c305fae87b8a2b3be1c5eb5024b07",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-06.webp",
+      "sha256": "ff1b12307760b757984df47a1ffbeabaf305f9b473740f582b45fee13f086364",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-08.webp",
+      "sha256": "c35a7c8153cf776fd37f8e7d19a62183a9548d06d26dbc9457e86efe78ab7564",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-09.webp",
+      "sha256": "2d789fea9267775257b55bc17b6b9804d470041a4736be49df0697dd7426b4b2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/shots/zh-Hans-10.webp",
+      "sha256": "918b723b16b52a999b7fa41e9e55cbd52acb8e30effe9a7bca414c20947567af",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <title>TaroBird Google connections</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <nav><a href="index.html">TaroBird</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-<h1>Google connections</h1><p class="lang"><a href="#zh">中文版</a></p>
+<h1>Google connections</h1><p class="lang"><a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
 <p>TaroBird is a self-hosted AI workspace. Google access is optional and is set up by the owner of your host. Available operations depend on the tools installed on that host and the permissions you grant. A Google connection is not required to use ordinary TaroBird chats.</p>
 <h2>What the tools can do</h2>
 <ul>
@@ -28,6 +28,7 @@
 </ol>
 <p>For help, see <a href="support.html">Support</a>. Never put emails, tokens, authorization codes or connection details in a public issue.</p>
 <h2 id="zh">Google 连接说明</h2>
+<p class="muted">本中文版仅供参考。如内容有出入，以英文版为准。</p>
 <p>TaroBird 是自托管 AI 工作区。Google 连接是可选功能，由主机所有者配置；实际操作取决于主机安装的工具及你授予的权限。普通聊天不要求连接 Google。</p>
 <p><strong>Gmail、日历：</strong>通过单独配置的工具（例如 gws）按你的要求查找和读取邮件、起草或发送邮件、管理邮件和标签，以及查询、创建、修改或删除日程。<strong>Google 文档：</strong>主机配置 Google Docs 授权后，可以把回答导出为文档或更新已导出的文档。三者的授权互相独立。</p>
 <p>Google 授权页面的应用名称由所用项目决定，早期开发配置可能显示 <code>gws-client</code>。公开 OAuth 验证尚未完成，本页面不表示 Google 已批准本应用。</p>
@@ -37,4 +38,31 @@
 <p>登录 Google 网页和授权 Gmail／日历 API 是两件事。Google OAuth 授权需要使用支持的外部浏览器，例如你常用的 Chrome 或 Safari。Google 网页请在该浏览器里继续使用，登录状态和 Cookie 不会复制回 TaroBird。应用授权则按配置工具的提示和回调完成；主机的 Google Docs 授权须在运行该主机的电脑上完成。</p>
 <h3>断开与删除</h3>
 <p>先在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中移除对应应用的访问权限，再断开主机工具。Google Docs 使用 <code>tarobot gdocs logout</code>，gws 使用 <code>gws auth logout</code>。按需清理主机、设备、下载目录和备份中的已保存内容。撤销授权不会删除之前保存的副本，也不会删除 Google 中的邮件或文档。网页 Cookie、网站数据和历史记录通过对应浏览器的“清除浏览数据”单独管理。</p>
+<div lang="ja">
+<h2 id="ja">Google 連携について</h2>
+<p class="muted">この日本語版は参考訳です。内容に相違がある場合は英語版が優先されます。</p>
+<p>TaroBird はセルフホスト型の AI ワークスペースです。Google へのアクセスはオプションで、ホストの所有者が設定します。利用できる操作は、そのホストにインストールされたツールと、あなたが付与する権限によって異なります。通常の TaroBird のチャットを使うのに、Google 連携は必要ありません。</p>
+<h3>ツールでできること</h3>
+<ul>
+<li><strong>Gmail：</strong>Google Workspace CLI（gws）など、別途設定したメールツールは、あなたが依頼したときに、メッセージの検索と読み取り、依頼されたメールの要約、下書きの作成、メールの送信、ラベルやメッセージの管理を行えます。</li>
+<li><strong>Calendar：</strong>別途設定したカレンダーツールは、あなたの依頼に応じて、予定の検索、スケジュールの確認、予定の作成・更新・削除を行えます。</li>
+<li><strong>Google Docs：</strong>ホストの所有者が Google Docs の認可を設定すると、TaroBird のドキュメントエクスポート機能で、回答から Google ドキュメントを作成したり、エクスポート済みのドキュメントを更新したりできます。</li>
+</ul>
+<p>これらは別々の接続です。1 つにアクセスを許可しても、ほかが自動的に接続されることはありません。OAuth のアプリ名は、設定したツールが使うプロジェクトに属します。古い開発者向けの構成では <code>gws-client</code> と表示される場合があります。公開向けの OAuth 検証はまだ完了していません。このページは、Google の承認を受けていることを主張するものではありません。</p>
+<h3>接続する前に</h3>
+<p><a href="privacy.html#google-ja">プライバシーポリシーの Google データに関するセクション</a>をお読みください。Google が表示するアカウントと権限を確認してください。AI エージェントに返されたメールやカレンダーの内容は会話に含まれ、そのエージェント用に選ばれたモデル提供元に送信されることがあります。ホストの運用者を信頼し、その提供元のデータ利用と保持の設定を確認した場合を除き、アカウントを接続しないでください。</p>
+<p>Google のデータは、ユーザーが依頼した機能のためにのみ使用してください。広告、転売、汎用 AI モデルのトレーニングに使用してはなりません。クラウドでの処理は Google の Limited Use 要件を満たす必要があります。ある提供元が TaroBird で利用できるからといって、その提供元が Google のデータを受け取る適格性があることにはなりません。</p>
+<p>計画中の公開連携は、ローカル推論または審査済みのクラウド API 構成のみをサポートします。その処理制限と、Google のデータアクセス審査はまだ完了していません。既存の自己設定ツールを、承認済みの公開接続として扱ったり、選択可能なすべてのモデルが Google のデータを処理できることの証明として扱ったりしてはなりません。</p>
+<h3>Google の Web サイトへのサインインと App の認可</h3>
+<p>Google の Web サイトへのサインインは、サインインしたブラウザ内にセッションを確立するものです。Gmail や Calendar の API を認可するものではありません。Google OAuth の認可は、App が制御する組み込みブラウザではなく、普段お使いの Chrome や Safari などの対応する外部ブラウザで行う必要があります。</p>
+<p>Google の Web サイトは、その外部ブラウザで引き続きご利用ください。その Cookie とサインイン済みのセッションは TaroBird にコピーされません。App の認可フローでは、セットアップツールの手順とコールバックに従ってください。Google Docs のホスト認可は、そのホストを実行しているコンピュータ上で完了する必要があります。</p>
+<h3>接続解除とデータの削除</h3>
+<ol>
+<li><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>で、認可に使ったアプリを見つけ、そのアクセス権を削除します。</li>
+<li>対応するホストツールの接続を解除します。Google Docs の場合、ホストの所有者は <code>tarobot gdocs logout</code> を実行できます。gws の場合は <code>gws auth logout</code> を使います。その他のコネクタには、それぞれ独自の接続解除の機能があります。</li>
+<li>保存された会話のコピー、ダウンロードしたファイル、バックアップを、それらが保存されているホストとデバイスから削除します。アクセス権を取り消しても、以前のコピー、Google のメールボックス内のアイテム、Google のドキュメントは消去されません。</li>
+<li>該当するブラウザの<strong>閲覧データを消去</strong>機能を使って、Cookie、Web サイトのデータ、閲覧履歴を削除します。ブラウザからのサインアウトと API の取り消しは別のものです。</li>
+</ol>
+<p>ヘルプは<a href="support.html#ja">サポート</a>をご覧ください。メール、トークン、認可コード、接続情報を公開の issue に絶対に書き込まないでください。</p>
+</div>
 </main></body></html>
