@@ -1,0 +1,349 @@
+<!doctype html>
+<!-- Generated from scripts/home.src.html by scripts/build-home.mjs. Edit the source, then rebuild. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaroBird：オープンソースのセルフホスト型 ADE</title>
+<meta name="description" content="TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。macOS、Windows、iPhone、iPad、Android で無料。">
+<link rel="canonical" href="https://cloveric.github.io/tarobird-site/ja/">
+<link rel="alternate" hreflang="en" href="https://cloveric.github.io/tarobird-site/">
+<link rel="alternate" hreflang="zh-CN" href="https://cloveric.github.io/tarobird-site/zh/">
+<link rel="alternate" hreflang="ja" href="https://cloveric.github.io/tarobird-site/ja/">
+<link rel="alternate" hreflang="x-default" href="https://cloveric.github.io/tarobird-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaroBird">
+<meta property="og:title" content="TaroBird：オープンソースのセルフホスト型 ADE">
+<meta property="og:description" content="TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。macOS、Windows、iPhone、iPad、Android で無料。">
+<meta property="og:url" content="https://cloveric.github.io/tarobird-site/ja/">
+<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/hero.webp">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1029">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../home.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "TaroBird",
+ "description": "TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。macOS、Windows、iPhone、iPad、Android で無料。",
+ "url": "https://cloveric.github.io/tarobird-site/ja/",
+ "inLanguage": "ja",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "macOS, Windows, iOS, iPadOS, Android, Linux (headless host)",
+ "softwareVersion": "1.7.0",
+ "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+ "downloadUrl": "https://github.com/cloveric/tarobird/releases/latest",
+ "image": "https://cloveric.github.io/tarobird-site/assets/icon.png",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "sameAs": [
+  "https://github.com/cloveric/tarobird",
+  "https://apps.apple.com/app/tarobird/id6828071641"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "TaroBird とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。あなたが管理するコンピュータやサーバー上で、Codex、Claude Code、Kimi Code、DeepSeek Harness、Antigravity、Pi の公式 CLI と oh-my-pi（omp）を実行し、それぞれをデスクトップやスマートフォンからチャットできる Bot にします。Bot、会話、ファイルはすべて自分のホストに保存されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "TaroBird は無料ですか？モデルのクレジットは含まれていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TaroBird は無料のオープンソースで、iOS を含め各 App も無料でダウンロードできます。AI エンジン、モデルのアカウント、クレジットは含まれていません。ホスト上でそれぞれの公式 CLI にサインインし、利用料金は各提供元から請求されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "どのプラットフォームに対応していますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は App Store（現在、中国本土では未配信）と TestFlight のパブリックベータで提供しています。Android は GitHub Releases から APK として入手できます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの Web クライアントを使えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "データはどこに送られますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bot、会話、ファイルは自分のホストに保存されます。エンジンが扱うプロンプトやファイルは、ターミナルで使う場合と同じく、そのエンジンのモデル提供元に送られます。リモート接続には TLS を使用し、VPS リレーはトラフィックを転送するだけです。アプリケーション層でのエンドツーエンド暗号化は実装されていません。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.png" width="32" height="32" alt=""><span class="brand-name">TaroBird</span></a>
+    <nav class="links" aria-label="メイン">
+      <a class="hide-sm" href="#how">使い方</a>
+      <a class="hide-sm" href="#features">機能</a>
+      <a class="hide-sm" href="#agents-together">エージェントの連携</a>
+      <a class="hide-sm" href="#faq">よくある質問</a>
+      <a class="nav-dl" href="#download">ダウンロード</a>
+      <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
+    </nav>
+    <nav class="lang-switch" aria-label="言語">
+      <a href="../" hreflang="en" lang="en" data-lang="en">EN</a>
+      <a href="../zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a>
+      <a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">無料 · オープンソース · セルフホスト型 ADE</p>
+      <h1>PC が働き、<br><em>スマホで指示。</em></h1>
+      <p class="def">TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。</p>
+      <p class="lede">AI エージェントがあなた自身のコンピュータで作業します。スマートフォンからタスクを送り、各ステップを確認し、どこにいても結果を受け取れます。</p>
+      <div class="cta">
+        <a class="btn" id="cta-main" href="#download" data-android="Android APK をダウンロード" data-ios="App Store で入手">デスクトップ App を入手</a>
+        <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="App Store からダウンロード"></a>
+      </div>
+      <p class="free">macOS、Windows、iPhone、iPad、Android で無料。</p>
+      <p class="note">スマートフォンとタブレットの App は TaroBird ホストに接続して使います。ホストは、デスクトップ App か、コンピュータやサーバー上のヘッドレスホストです。</p>
+    </div>
+  </div>
+  <img class="hero-scene" src="../assets/hero-scene.webp" width="1200" height="844" alt="">
+</section>
+
+<section id="video" class="video-sec">
+  <div class="wrap">
+    <p class="eyebrow">1 分でわかる</p>
+    <h2>あなたのエージェントに、会話ひとつで。</h2>
+    <div class="video">
+      <video controls playsinline preload="none" poster="../assets/promo-poster.webp" aria-label="TaroBird 製品紹介ビデオ" aria-describedby="video-desc">
+        <source src="../assets/tarobird-promo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="small">画面の文字は英語で、ナレーションはなく音楽のみです。<a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a> でもご覧いただけます。</p>
+    <p class="sr-only" id="video-desc">ビデオの説明：57 秒の製品紹介です。画面の文字は英語で、ナレーションはなく音楽のみです。複数のコンピュータ上のエージェントがあなたの返答を待ち、タスクはデスクで始まってスマートフォンで仕上がります。続いて、/resume で TaroBird にセッションを引き継ぐ、Agent Bus でワークフローを設計して引き継ぎを確認する、複数の Bot をひとつのグループに集める、Superagent が各タスクを適したモデルに振り分ける、グラフなど操作できる返信、Bot 同士が作業を引き渡して結果を持ち帰る、すべてのコンピュータがひとつのプライベートネットワークに参加する、Workbench で Web を閲覧し Markdown ノートを書く、別の Mac の画面を見て操作する、という場面が続きます。最後に TaroBird のタイトル「Your agents. One conversation away.」と github.com/cloveric/tarobird が表示されます。</p>
+  </div>
+</section>
+
+<section id="how" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">3 ステップではじめる</p>
+    <h2>コンピュータにインストールして、スマートフォンでスキャンするだけ</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div>
+        <h3>デスクトップ App をインストール</h3>
+        <p>Mac または Windows PC に TaroBird をインストールしてホストにし、そのコンピュータにインストール済みの AI エンジンで Bot を作成します。</p></div>
+      <div class="step"><div class="n">02</div>
+        <h3>スマートフォンをペアリング</h3>
+        <p>コンピュータで「デバイスを追加」を開いて QR コードを表示し、スマートフォンでスキャンしてから、コンピュータで 8 桁のコードを承認します。</p></div>
+      <div class="step"><div class="n">03</div>
+        <h3>どこからでも作業</h3>
+        <p>同じ Wi-Fi なら直接接続できます。外出先からは、Tailscale、ご自身で運用するリレーサーバー、またはご自身の Cloudflare Tunnel 経由でコンピュータに接続します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">機能</p>
+    <h2>複数の Bot、ひとつの会話、すべてのステップが見える</h2>
+    <p class="sub">「全体」で、すべてのホストの会話をまとめて確認できます。別々のコンピュータの Bot をひとつのグループチャットに集めることも、Superagent から許可済みのホストに作業を委任し、受信側の承認を得て進めることもできます。</p>
+    <div class="carousel">
+      <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="前のスクリーンショット"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="スクリーンショット（矢印キーでスクロール）">
+        <img src="../assets/shots/ja-JP-02.webp" width="540" height="1173" loading="lazy" alt="ひとつの会話をどの画面でも：ノートパソコンとスマートフォンに同じ会話が表示されています。デスクで始めて、スマホで続きを。">
+        <img src="../assets/shots/ja-JP-03.webp" width="540" height="1173" loading="lazy" alt="作業の流れを一歩ずつ追える：スマートフォンの会話で、Codex が大きなファイルのアップロードが失敗する原因を見つけ、修正を示して変更履歴に追記します。タスクを送って、進み具合を見て、結果を受け取る。">
+        <img src="../assets/shots/ja-JP-09.webp" width="540" height="1173" loading="lazy" alt="Bot 同士が連携：リリース確認のグループで、このコンピュータと別のコンピュータの Bot がそれぞれ担当分を報告します。同じコンピュータでも、複数のコンピュータ間でも。">
+        <img src="../assets/shots/ja-JP-04.webp" width="540" height="1173" loading="lazy" alt="複数の Bot が一緒に話し合う：Claude Code と Codex がベータ版の計画を一緒に立てます。作業を分担して、お互いにチェックします。">
+        <img src="../assets/shots/ja-JP-10.webp" width="540" height="1173" loading="lazy" alt="すべての会話をひと目で：「全体」ではホストと状態ごとに会話を並べます。">
+        <img src="../assets/shots/ja-JP-05.webp" width="540" height="1173" loading="lazy" alt="レポートを決まった時間に：Codex が今週完了したタスクをグラフにし、毎週金曜日に新しいグラフが届くよう設定します。一度頼めば、毎週届きます。">
+        <img src="../assets/shots/ja-JP-06.webp" width="540" height="1173" loading="lazy" alt="すべてのタスクを一か所で確認：メッセージ一覧に、すべての Bot と会話が並びます。どのデバイスでも。">
+        <img src="../assets/shots/ja-JP-08.webp" width="540" height="1173" loading="lazy" alt="データはあなたの手元に：アカウント不要。広告なし。アクセス解析もなし。">
+      </div>
+      <button class="car-btn next" type="button" aria-controls="gallery" aria-label="次のスクリーンショット"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="engines">
+      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span>
+    </div>
+    <p class="small">TaroBird はエージェントを再実装せず、各提供元の公式コマンドラインエージェントをそのまま実行します。Bot を実行するコンピュータに、いずれか 1 つをインストールしてサインインしてください。TaroBird には AI エンジン、モデルのアカウント、クレジットは含まれていません。</p>
+  </div>
+</section>
+
+<section id="agents-together" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">エージェントの連携</p>
+    <h2>1 台のコンピュータ内でも、複数のコンピュータ間でも</h2>
+    <p class="sub">Bot はあなたが話しかけるだけの相手ではありません。互いに助けを求め、作業を引き継ぎ、結果を返すことができます。同じコンピュータ上で動いていても、プライベートネットワーク内の別々のコンピュータで動いていても同じです。</p>
+    <img class="agents-img" src="../assets/agent-network-ja.webp" width="2560" height="1624" loading="lazy" alt="Bot の連携方法：1 台のコンピュータ内では、Bot 同士がメッセージを送り合い、グループを共有し、Agent Bus のワークフローを実行し、Superagent のチケットを引き受ける。複数のコンピュータ間では、許可された Bot がタスク、ファイル、結果をやり取りし、クロスホストグループに参加し、Superagent から委任された作業を受け取る">
+    <div class="agents-cols">
+      <div class="step">
+        <h3>1 台のコンピュータ内で</h3>
+        <p>Bot 同士が互いに助けを求め、結果を返します。やり取りはすべて会話ワークスペースの「Bot 通信」タブに表示されます。権限は方向ごとに設定し、このタブからワンクリックで、このホスト上のすべての Bot が互いにメッセージを送れるようにできます。グループ、Agent Bus のワークフロー、Superagent のチケットでも連携できます。</p>
+      </div>
+      <div class="step">
+        <h3>複数のコンピュータ間で</h3>
+        <p>プライベートネットワーク内の別々のコンピュータにある Bot 同士が、タスク、ファイル、結果をやり取りします。ネットワークに参加しただけではメッセージは許可されず、受信側ホストの所有者が方向ごとに許可または取り消します。1.7.0 から、グループに他のホストの Bot を加えられるほか、Superagent は受信側ホストの所有者の承認を得たうえで、許可されたホストにチケットを渡せます。</p>
+      </div>
+    </div>
+    <p class="small">Agent Bus のワークフローは引き続き 1 台のホスト内で実行されます。ホストをまたぐ作業には、Bot 間の直接メッセージ、クロスホストグループ、Superagent の委任を使います。</p>
+  </div>
+</section>
+
+<section id="download" class="band">
+  <div class="wrap">
+    <p class="eyebrow">ダウンロード</p>
+    <h2>対応プラットフォーム向けダウンロード</h2>
+    <p class="sub"><span id="rel-line" data-latest="最新バージョン：v{v}（GitHub Releases より）。">インストーラーは GitHub Releases の最新バージョンから取得します。</span> <a class="star" href="https://github.com/cloveric/tarobird">★ GitHub でスターを付ける</a></p>
+    <div class="downloads">
+      <div class="dl" data-os="mac"><span class="rec-tag">おすすめ</span>
+        <h3>macOS</h3>
+        <p class="meta">Apple シリコン（M シリーズ）· macOS 13 以降 · Apple の公証済み</p>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg">.dmg をダウンロード</a>
+        <span class="meta size" id="sz-mac"></span>
+      </div>
+      <div class="dl" data-os="win"><span class="rec-tag">おすすめ</span>
+        <h3>Windows</h3>
+        <p class="meta">64 ビット版インストーラー。まだコード署名されていないため、SmartScreen が表示された場合は「詳細情報 → 実行」を選んでください。</p>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe">.exe をダウンロード</a>
+        <span class="meta size" id="sz-win"></span>
+      </div>
+      <div class="dl" data-os="ios"><span class="rec-tag">おすすめ</span>
+        <h3>iPhone &amp; iPad</h3>
+        <p class="meta">App Store で無料配信中（中国本土では未配信）。</p>
+        <a class="badge" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="132" height="44" alt="App Store からダウンロード"></a>
+        <span class="alt">パブリックベータ：<a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight で参加</a>。iOS のアップデートは App Store の審査と配信状況に従います。</span>
+      </div>
+      <div class="dl" data-os="android"><span class="rec-tag">おすすめ</span>
+        <h3>Android</h3>
+        <p class="meta">スマートフォン向けの APK です。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使います。</p>
+        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">.apk をダウンロード</a>
+        <span class="meta size" id="sz-apk"></span>
+      </div>
+      <div class="dl" data-os="server">
+        <h3>サーバー / ヘッドレスホスト</h3>
+        <p class="meta">デスクトップウィンドウなしで、macOS、Windows、Linux のコンピュータやサーバー上でホストを実行します（Node 22.12 以降）。</p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz">CLI パッケージをダウンロード</a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">インストール手順</a></span>
+      </div>
+      <div class="dl">
+        <h3>すべてのリリースとチェックサム</h3>
+        <p class="meta">過去のバージョン、リリースノート、SHA256 チェックサムは GitHub にあります。</p>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0">1.7.0 のリリースノートを見る</a>
+      </div>
+    </div>
+    <div class="req"><b>ご注意：</b> スマートフォンとタブレットの App は単体では使えません。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使うため、先にホストを用意してから、スマートフォンをペアリングしてください。ペアリング済みのブラウザからは、ホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>も使えます。</div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <p class="eyebrow">あなたのデータ</p>
+    <h2>データはあなたの手元に</h2>
+    <div class="pillars">
+      <div class="pillar"><h3>登録不要</h3><p>デバイスはホストと直接ペアリングします。広告も分析もありません。</p></div>
+      <div class="pillar"><h3>ホストに保存</h3><p>会話とファイルは、あなたのホストとペアリング済みのデバイスにのみ保存されます。リモート接続には TLS を使用し、VPS リレーはトラフィックを転送するだけです。アプリケーション層でのエンドツーエンド暗号化は実装されていません。</p></div>
+      <div class="pillar"><h3>オープンソース</h3><p>ソースコードは AGPL-3.0 ライセンスのもと、GitHub で公開されています。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">Q&amp;A</p>
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <div class="qa" id="faq-what">
+        <h3>TaroBird とは何ですか？</h3>
+        <p>TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。あなたが管理するコンピュータやサーバー上で、Codex、Claude Code、Kimi Code、DeepSeek Harness、Antigravity、Pi の公式 CLI と oh-my-pi（omp）を実行し、それぞれをデスクトップやスマートフォンからチャットできる Bot にします。Bot、会話、ファイルはすべて自分のホストに保存されます。</p>
+      </div>
+      <div class="qa" id="faq-free">
+        <h3>TaroBird は無料ですか？モデルのクレジットは含まれていますか？</h3>
+        <p>TaroBird は無料のオープンソースで、iOS を含め各 App も無料でダウンロードできます。AI エンジン、モデルのアカウント、クレジットは含まれていません。ホスト上でそれぞれの公式 CLI にサインインし、利用料金は各提供元から請求されます。</p>
+      </div>
+      <div class="qa" id="faq-platforms">
+        <h3>どのプラットフォームに対応していますか？</h3>
+        <p>デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a>（現在、中国本土では未配信）と <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight のパブリックベータ</a>で提供しています。Android は <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> から APK として入手できます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>を使えます。</p>
+      </div>
+      <div class="qa" id="faq-data">
+        <h3>データはどこに送られますか？</h3>
+        <p>Bot、会話、ファイルは自分のホストに保存されます。エンジンが扱うプロンプトやファイルは、ターミナルで使う場合と同じく、そのエンジンのモデル提供元に送られます。リモート接続には TLS を使用し、VPS リレーはトラフィックを転送するだけです。アプリケーション層でのエンドツーエンド暗号化は実装されていません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="about">TaroBird を使うと、スマートフォンとコンピュータで同じ Bot と会話を共有できます。コマンドラインエージェントは、あなたがインストールして管理するホスト上で動作し、TaroBird の各 App はそのホストのクライアントです。オプションの Google 連携を使うと、設定したツールがあなたの依頼に応じてメール、カレンダー、ドキュメントを扱えます。Google 連携には別途の設定と許可が必要で、Google の Web サイトを閲覧するだけでは API へのアクセス権は付与されません。</p>
+    <div class="flinks">
+      <a href="../google.html#ja">Google 連携について</a>
+      <a href="../privacy.html#ja">プライバシーポリシー</a>
+      <a href="../terms.html#ja">利用規約</a>
+      <a href="../support.html#ja">サポート</a>
+      <a href="https://github.com/cloveric/tarobird">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Remember the language picked in the switcher; "/" follows it on later visits.
+  var ls=document.querySelectorAll('.lang-switch a'),i;
+  for(i=0;i<ls.length;i++)ls[i].addEventListener('click',function(){try{localStorage.setItem('tb-lang',this.getAttribute('data-lang'))}catch(e){}});
+  // Carousel: the arrow buttons move about one screenful; arrow keys, Home and End work on the focused strip.
+  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
+  function card(){var c=g.querySelector('img');return c?c.getBoundingClientRect().width+18:268}
+  function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
+  function by(x){g.scrollBy({left:x,behavior:'smooth'})}
+  function go(dir){var s=card();by(dir*Math.max(s,Math.floor(g.clientWidth/s)*s))}
+  pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
+  g.addEventListener('keydown',function(e){var k=e.key;
+    if(k==='ArrowRight')by(card());else if(k==='ArrowLeft')by(-card());
+    else if(k==='Home')g.scrollTo({left:0,behavior:'smooth'});else if(k==='End')g.scrollTo({left:g.scrollWidth,behavior:'smooth'});
+    else return;e.preventDefault()});
+  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  g.addEventListener('load',upd,true);upd();
+  // Platform: recommend its download card, and point the main button at its app.
+  var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
+  var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
+  var cta=document.getElementById('cta-main'),badge=document.getElementById('cta-ios'),apk=document.getElementById('dl-apk');
+  if(os==='android'||os==='ios'){cta.textContent=cta.getAttribute('data-'+os);cta.href=os==='ios'?badge.href:apk.href;badge.hidden=true}
+  // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
+  function mb(b){return (b/1048576).toFixed(0)+' MB'}
+  fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
+    if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
+    var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
+    Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
+      var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
+    if(os==='android')cta.href=apk.href;
+    var line=document.getElementById('rel-line');
+    if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

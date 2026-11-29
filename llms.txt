@@ -1,0 +1,43 @@
+# TaroBird
+
+> TaroBird is an open-source, self-hosted ADE (agentic development environment) where desktop and phone share one IM-style chat interface.
+
+TaroBird runs the official command-line agents of Codex, Claude Code, Kimi Code, DeepSeek Harness, Antigravity and Pi, plus oh-my-pi (omp), on computers or servers you control, and turns each one into a Bot you chat with from desktop or phone. Bots, conversations and files stay on your own hosts. It is free and licensed under AGPL-3.0; it does not include AI engines, model accounts or credits.
+
+Apps: macOS (Apple silicon, macOS 13 or later), Windows (x64), iPhone and iPad, Android. The phone and tablet apps connect to a TaroBird host: the desktop app, or the headless TaroBird CLI on a computer or server, including Linux (Node 22.12+). A paired browser can use the host's web client.
+
+## Get TaroBird
+
+- [Latest release](https://github.com/cloveric/tarobird/releases/latest): desktop installers, Android APK, headless CLI package and checksums
+- [App Store](https://apps.apple.com/app/tarobird/id6828071641): iPhone and iPad (not available in mainland China)
+- [TestFlight public beta](https://testflight.apple.com/join/ByFWEfFW): iOS beta builds
+
+## Source and docs
+
+- [GitHub repository](https://github.com/cloveric/tarobird): source code, README and issues
+- [Documentation index](https://github.com/cloveric/tarobird/blob/main/docs/README.en.md)
+- [Details](https://github.com/cloveric/tarobird/blob/main/docs/details.md): features, engines, permissions, private network, data handling
+- [Headless host (TaroBird CLI)](https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md): install and commands (Chinese)
+- [Web client](https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md): use a host from a paired browser
+
+## Website
+
+- [English](https://cloveric.github.io/tarobird-site/)
+- [简体中文](https://cloveric.github.io/tarobird-site/zh/)
+- [日本語](https://cloveric.github.io/tarobird-site/ja/)
+
+## FAQ
+
+- [What is TaroBird?](https://cloveric.github.io/tarobird-site/#faq-what)
+- [Is TaroBird free? Does it include model credits?](https://cloveric.github.io/tarobird-site/#faq-free)
+- [Which platforms are supported?](https://cloveric.github.io/tarobird-site/#faq-platforms)
+- [Where does my data go?](https://cloveric.github.io/tarobird-site/#faq-data)
+- [常见问题（中文）](https://cloveric.github.io/tarobird-site/zh/#faq)
+- [よくある質問（日本語）](https://cloveric.github.io/tarobird-site/ja/#faq)
+
+## Optional
+
+- [Privacy Policy](https://cloveric.github.io/tarobird-site/privacy.html)
+- [Terms](https://cloveric.github.io/tarobird-site/terms.html)
+- [Support](https://cloveric.github.io/tarobird-site/support.html)
+- [Google connections](https://cloveric.github.io/tarobird-site/google.html)

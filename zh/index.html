@@ -1,0 +1,349 @@
+<!doctype html>
+<!-- Generated from scripts/home.src.html by scripts/build-home.mjs. Edit the source, then rebuild. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaroBird：开源、自托管的 ADE</title>
+<meta name="description" content="TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。免费，支持 macOS、Windows、iPhone、iPad、Android。">
+<link rel="canonical" href="https://cloveric.github.io/tarobird-site/zh/">
+<link rel="alternate" hreflang="en" href="https://cloveric.github.io/tarobird-site/">
+<link rel="alternate" hreflang="zh-CN" href="https://cloveric.github.io/tarobird-site/zh/">
+<link rel="alternate" hreflang="ja" href="https://cloveric.github.io/tarobird-site/ja/">
+<link rel="alternate" hreflang="x-default" href="https://cloveric.github.io/tarobird-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaroBird">
+<meta property="og:title" content="TaroBird：开源、自托管的 ADE">
+<meta property="og:description" content="TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。免费，支持 macOS、Windows、iPhone、iPad、Android。">
+<meta property="og:url" content="https://cloveric.github.io/tarobird-site/zh/">
+<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/hero.webp">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1029">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../home.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "TaroBird",
+ "description": "TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。免费，支持 macOS、Windows、iPhone、iPad、Android。",
+ "url": "https://cloveric.github.io/tarobird-site/zh/",
+ "inLanguage": "zh-CN",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "macOS, Windows, iOS, iPadOS, Android, Linux (headless host)",
+ "softwareVersion": "1.7.0",
+ "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+ "downloadUrl": "https://github.com/cloveric/tarobird/releases/latest",
+ "image": "https://cloveric.github.io/tarobird-site/assets/icon.png",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "sameAs": [
+  "https://github.com/cloveric/tarobird",
+  "https://apps.apple.com/app/tarobird/id6828071641"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zh-CN",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "TaroBird 是什么？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。它在你自己的电脑或服务器上运行 Codex、Claude Code、Kimi Code、DeepSeek Harness、Antigravity、Pi 的官方 CLI，以及 oh-my-pi（omp），把每个 CLI 变成一个 Bot，在桌面或手机上像聊天一样使用。Bot、对话和文件都留在你自己的主机上。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "TaroBird 免费吗？包含模型额度吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TaroBird 免费且开源，各端 App 都可以免费下载，包括 iOS。它不包含 AI 引擎、模型账号或额度：你在主机上自行登录各家官方 CLI，用量由对应服务商计费。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "支持哪些平台？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 App Store 下载（目前中国大陆商店未上架），也有 TestFlight 公测。Android 在 GitHub Releases 提供 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的网页版。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "数据会去哪里？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bot、对话和文件保存在你自己的主机上。引擎处理的提示词和文件会发给该引擎的模型服务商，和在终端里使用时一样。远程连接使用 TLS，VPS 中转只转发流量。目前没有实现应用层端到端加密。"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.png" width="32" height="32" alt=""><span class="brand-name">TaroBird</span></a>
+    <nav class="links" aria-label="主导航">
+      <a class="hide-sm" href="#how">怎么用</a>
+      <a class="hide-sm" href="#features">功能</a>
+      <a class="hide-sm" href="#agents-together">Agent 协作</a>
+      <a class="hide-sm" href="#faq">常见问题</a>
+      <a class="nav-dl" href="#download">下载</a>
+      <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
+    </nav>
+    <nav class="lang-switch" aria-label="语言">
+      <a href="../" hreflang="en" lang="en" data-lang="en">EN</a>
+      <a href="../zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" aria-current="page">中文</a>
+      <a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">免费 · 开源 · 自托管的 ADE</p>
+      <h1>电脑干活，<br><em>手机指挥。</em></h1>
+      <p class="def">TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。</p>
+      <p class="lede">AI 智能体在你自己的电脑上干活。在手机上派任务、看每一步进度、随时收结果。</p>
+      <div class="cta">
+        <a class="btn" id="cta-main" href="#download" data-android="下载 Android APK" data-ios="在 App Store 下载">下载桌面端</a>
+        <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="在 App Store 下载"></a>
+      </div>
+      <p class="free">免费，支持 macOS、Windows、iPhone、iPad、Android。</p>
+      <p class="note">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</p>
+    </div>
+  </div>
+  <img class="hero-scene" src="../assets/hero-scene.webp" width="1200" height="844" alt="">
+</section>
+
+<section id="video" class="video-sec">
+  <div class="wrap">
+    <p class="eyebrow">一分钟看懂</p>
+    <h2>你的智能体，一个对话就能找到</h2>
+    <div class="video">
+      <video controls playsinline preload="none" poster="../assets/promo-poster.webp" aria-label="TaroBird 产品介绍视频" aria-describedby="video-desc">
+        <source src="../assets/tarobird-promo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="small">画面文字为英文，只有配乐。也可以 <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">在 YouTube 观看</a>。</p>
+    <p class="sr-only" id="video-desc">视频说明：57 秒产品介绍，画面文字为英文，只有配乐，没有旁白。几台电脑上的智能体都在等你回复；任务在电脑上开始，在手机上完成。随后依次是：用 /resume 在 TaroBird 里接着之前的会话；用 Agent Bus 设计流程、看工作交接；把多个 Bot 拉进一个群；幕僚长把每项任务分给合适的模型；可以展开查看的回复，例如图表；Bot 之间互相交接工作并带回结果；每台电脑加入同一个私有网络；在 Workbench 里浏览网页、写 Markdown 笔记；查看并控制另一台 Mac。结尾是 TaroBird 标题「Your agents. One conversation away.」和 github.com/cloveric/tarobird。</p>
+  </div>
+</section>
+
+<section id="how" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">三步开始</p>
+    <h2>装好电脑端，手机扫一扫就能用</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div>
+        <h3>安装桌面端</h3>
+        <p>在 Mac 或 Windows 上安装 TaroBird，设为主机，新建 Bot 并选择电脑上已装好的 AI 引擎。</p></div>
+      <div class="step"><div class="n">02</div>
+        <h3>手机扫码配对</h3>
+        <p>在电脑上打开「添加设备」显示二维码，手机扫一下，再在电脑上确认 8 位配对码。</p></div>
+      <div class="step"><div class="n">03</div>
+        <h3>随时随地派任务</h3>
+        <p>同一 Wi-Fi 直接连；外出时通过 Tailscale、你自己部署的中转服务器，或你自己的 Cloudflare Tunnel 连回电脑。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">功能</p>
+    <h2>多个 Bot，一个对话，进度一目了然</h2>
+    <p class="sub">在全览里查看各台主机的对话，把不同电脑上的 Bot 加入同一个群聊。幕僚长可以把工作派给已授权的主机，由接收方批准。</p>
+    <div class="carousel">
+      <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="上一组截图"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="截图，可用方向键左右滚动">
+        <img src="../assets/shots/zh-Hans-02.webp" width="540" height="1173" loading="lazy" alt="同一个对话，电脑手机接着聊：同一段对话同时显示在笔记本电脑和手机上。在电脑上开始，在手机上继续。">
+        <img src="../assets/shots/zh-Hans-03.webp" width="540" height="1173" loading="lazy" alt="每一步都看得见：手机对话里，Codex 找到大文件上传失败的原因，给出修复并补上更新日志。派任务、看进度、收结果。">
+        <img src="../assets/shots/zh-Hans-09.webp" width="540" height="1173" loading="lazy" alt="Bot 之间互相协作：在发布检查群里，本机和另一台电脑上的 Bot 各自汇报负责的部分。互相求助、交接任务，同一台电脑或跨电脑都行。">
+        <img src="../assets/shots/zh-Hans-04.webp" width="540" height="1173" loading="lazy" alt="多个 Bot 一起讨论：Claude Code 和 Codex 一起规划测试版，分工协作，互相把关。">
+        <img src="../assets/shots/zh-Hans-10.webp" width="540" height="1173" loading="lazy" alt="全部对话，一眼看清：全览按主机和状态排好每个对话。">
+        <img src="../assets/shots/zh-Hans-05.webp" width="540" height="1173" loading="lazy" alt="图表报告定时送达：Codex 把本周完成的任务做成图表，并设好每周五自动发来。说一声，每周自动发来。">
+        <img src="../assets/shots/zh-Hans-06.webp" width="540" height="1173" loading="lazy" alt="所有任务一目了然：消息列表里是所有 Bot 与对话，多端同步。">
+        <img src="../assets/shots/zh-Hans-08.webp" width="540" height="1173" loading="lazy" alt="数据留在自己手里：没有账号，没有广告，没有统计分析。">
+      </div>
+      <button class="car-btn next" type="button" aria-controls="gallery" aria-label="下一组截图"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="engines">
+      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span>
+    </div>
+    <p class="small">TaroBird 直接调用各家官方命令行工具，不重新实现智能体。在运行 Bot 的电脑上安装并登录任意一种即可；TaroBird 不附带 AI 引擎、模型账号或额度。</p>
+  </div>
+</section>
+
+<section id="agents-together" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">Agent 协作</p>
+    <h2>同一台电脑，或跨多台电脑</h2>
+    <p class="sub">Bot 不只是陪你聊天。它们可以互相求助、把工作交出去、再把结果带回来，无论是在同一台电脑上，还是分布在你私有网络里的不同电脑上。</p>
+    <img class="agents-img" src="../assets/agent-network-zh.webp" width="2560" height="1624" loading="lazy" alt="Bot 如何协作：同一台电脑上，Bot 之间互发消息、同在一个群组、跑 Agent Bus 流程、接幕僚长的工单；跨电脑时，获授权的 Bot 之间传递任务、文件与结果，加入跨主机群组，接收幕僚长委派的工作">
+    <div class="agents-cols">
+      <div class="step">
+        <h3>同一台电脑</h3>
+        <p>Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Agent Bus 流程和幕僚长工单，是更多的协作方式。</p>
+      </div>
+      <div class="step">
+        <h3>跨多台电脑</h3>
+        <p>你私有网络里不同电脑上的 Bot 可以互相传递任务、文件和结果。组网不等于允许通信：由接收方主机的拥有者按方向允许或撤销。从 1.7.0 起，群组可以加入其他主机上的 Bot，幕僚长也可以把工单交给已授权的主机执行，需要接收方主机的拥有者同意。</p>
+      </div>
+    </div>
+    <p class="small">Agent Bus 流程仍在同一台主机内运行；跨主机协作通过 Bot 直接互发消息、跨主机群组和幕僚长委派完成。</p>
+  </div>
+</section>
+
+<section id="download" class="band">
+  <div class="wrap">
+    <p class="eyebrow">下载</p>
+    <h2>支持的平台下载</h2>
+    <p class="sub"><span id="rel-line" data-latest="当前最新版本：v{v}（来自 GitHub Releases）。">安装包来自 GitHub Releases 的最新版本。</span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
+    <div class="downloads">
+      <div class="dl" data-os="mac"><span class="rec-tag">推荐</span>
+        <h3>macOS</h3>
+        <p class="meta">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</p>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg">下载 .dmg</a>
+        <span class="meta size" id="sz-mac"></span>
+      </div>
+      <div class="dl" data-os="win"><span class="rec-tag">推荐</span>
+        <h3>Windows</h3>
+        <p class="meta">64 位安装程序。安装包暂未代码签名，若出现 SmartScreen 提示，请点「更多信息 → 仍要运行」。</p>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe">下载 .exe</a>
+        <span class="meta size" id="sz-win"></span>
+      </div>
+      <div class="dl" data-os="ios"><span class="rec-tag">推荐</span>
+        <h3>iPhone &amp; iPad</h3>
+        <p class="meta">免费，App Store 下载。中国大陆 App Store 暂未上架。</p>
+        <a class="badge" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="132" height="44" alt="在 App Store 下载"></a>
+        <span class="alt">公开测试版：<a href="https://testflight.apple.com/join/ByFWEfFW">加入 TestFlight</a>。iOS 更新以 App Store 审核与发布进度为准。</span>
+      </div>
+      <div class="dl" data-os="android"><span class="rec-tag">推荐</span>
+        <h3>Android</h3>
+        <p class="meta">手机 APK 安装包，需连接一台 TaroBird 主机：桌面端或无界面主机。</p>
+        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">下载 .apk</a>
+        <span class="meta size" id="sz-apk"></span>
+      </div>
+      <div class="dl" data-os="server">
+        <h3>服务器 / 无界面主机</h3>
+        <p class="meta">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz">下载 CLI 包</a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">安装说明</a></span>
+      </div>
+      <div class="dl">
+        <h3>所有版本与校验</h3>
+        <p class="meta">历史版本、发布说明和 SHA256 校验值都在 GitHub。</p>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0">查看 1.7.0 发布说明</a>
+      </div>
+    </div>
+    <div class="req"><b>提示：</b> 手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <p class="eyebrow">你的数据</p>
+    <h2>数据留在你自己手里</h2>
+    <div class="pillars">
+      <div class="pillar"><h3>无需注册</h3><p>设备直接和你的主机配对。没有广告，没有统计分析。</p></div>
+      <div class="pillar"><h3>存在你的主机上</h3><p>对话和文件只保存在你的主机和已配对的设备上。远程连接使用 TLS，VPS 中转只转发流量；目前没有实现应用层端到端加密。</p></div>
+      <div class="pillar"><h3>开源</h3><p>源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="flush">
+  <div class="wrap">
+    <p class="eyebrow">问答</p>
+    <h2>常见问题</h2>
+    <div class="faq">
+      <div class="qa" id="faq-what">
+        <h3>TaroBird 是什么？</h3>
+        <p>TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。它在你自己的电脑或服务器上运行 Codex、Claude Code、Kimi Code、DeepSeek Harness、Antigravity、Pi 的官方 CLI，以及 oh-my-pi（omp），把每个 CLI 变成一个 Bot，在桌面或手机上像聊天一样使用。Bot、对话和文件都留在你自己的主机上。</p>
+      </div>
+      <div class="qa" id="faq-free">
+        <h3>TaroBird 免费吗？包含模型额度吗？</h3>
+        <p>TaroBird 免费且开源，各端 App 都可以免费下载，包括 iOS。它不包含 AI 引擎、模型账号或额度：你在主机上自行登录各家官方 CLI，用量由对应服务商计费。</p>
+      </div>
+      <div class="qa" id="faq-platforms">
+        <h3>支持哪些平台？</h3>
+        <p>桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a> 下载（目前中国大陆商店未上架），也有 <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight 公测</a>。Android 在 <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> 提供 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</p>
+      </div>
+      <div class="qa" id="faq-data">
+        <h3>数据会去哪里？</h3>
+        <p>Bot、对话和文件保存在你自己的主机上。引擎处理的提示词和文件会发给该引擎的模型服务商，和在终端里使用时一样。远程连接使用 TLS，VPS 中转只转发流量。目前没有实现应用层端到端加密。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="about">TaroBird 让你的手机和电脑共用同一套 Bot 与对话。命令行智能体运行在你自己安装和控制的主机上，TaroBird 各端 App 都是这台主机的客户端。可选的 Google 连接可以让你配置的工具在你要求时处理邮件、日历和文档；Google 连接需要单独设置和授权，浏览 Google 网站本身不会授予 API 访问权限。</p>
+    <div class="flinks">
+      <a href="../google.html#zh">Google 连接说明</a>
+      <a href="../privacy.html#zh">隐私政策</a>
+      <a href="../terms.html#zh">使用条款</a>
+      <a href="../support.html#zh">技术支持</a>
+      <a href="https://github.com/cloveric/tarobird">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Remember the language picked in the switcher; "/" follows it on later visits.
+  var ls=document.querySelectorAll('.lang-switch a'),i;
+  for(i=0;i<ls.length;i++)ls[i].addEventListener('click',function(){try{localStorage.setItem('tb-lang',this.getAttribute('data-lang'))}catch(e){}});
+  // Carousel: the arrow buttons move about one screenful; arrow keys, Home and End work on the focused strip.
+  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
+  function card(){var c=g.querySelector('img');return c?c.getBoundingClientRect().width+18:268}
+  function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
+  function by(x){g.scrollBy({left:x,behavior:'smooth'})}
+  function go(dir){var s=card();by(dir*Math.max(s,Math.floor(g.clientWidth/s)*s))}
+  pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
+  g.addEventListener('keydown',function(e){var k=e.key;
+    if(k==='ArrowRight')by(card());else if(k==='ArrowLeft')by(-card());
+    else if(k==='Home')g.scrollTo({left:0,behavior:'smooth'});else if(k==='End')g.scrollTo({left:g.scrollWidth,behavior:'smooth'});
+    else return;e.preventDefault()});
+  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  g.addEventListener('load',upd,true);upd();
+  // Platform: recommend its download card, and point the main button at its app.
+  var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
+  var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
+  var cta=document.getElementById('cta-main'),badge=document.getElementById('cta-ios'),apk=document.getElementById('dl-apk');
+  if(os==='android'||os==='ios'){cta.textContent=cta.getAttribute('data-'+os);cta.href=os==='ios'?badge.href:apk.href;badge.hidden=true}
+  // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
+  function mb(b){return (b/1048576).toFixed(0)+' MB'}
+  fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
+    if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
+    var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
+    Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
+      var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
+    if(os==='android')cta.href=apk.href;
+    var line=document.getElementById('rel-line');
+    if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
