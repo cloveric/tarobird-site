@@ -83,7 +83,7 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
   <div class="wrap">
     <p class="eyebrow"><span class="zh">功能</span><span class="en">Features</span></p>
     <h2><span class="zh">多个 Bot，一个对话，进度一目了然</span><span class="en">Several Bots, one conversation, every step visible</span></h2>
-    <p class="sub"><span class="zh">手机、平板和电脑共用同一套 Bot 与对话。群聊里让不同的智能体分工协作；任务完成或需要你确认时，手机会收到通知。</span><span class="en">Your phone, tablet and computers share the same Bots and conversations. Let different agents split the work in a group chat, and get a notification when a task finishes or needs your confirmation.</span></p>
+    <p class="sub"><span class="zh">在全览里查看各台主机的对话，把不同电脑上的 Bot 加入同一个群聊。Superagent 可以把工作派给已授权的主机，由接收方批准。</span><span class="en">Use Overview to see conversations across your hosts. Bring Bots from different computers into one group chat, or let Superagent delegate work to an authorized host for approval.</span></p>
     <div class="carousel">
       <button class="car-btn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="gallery" id="gallery"></div>
@@ -105,13 +105,13 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
       <div class="dl" data-os="mac"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
         <h3>macOS</h3>
         <p class="meta"><span class="zh">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</span><span class="en">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</span></p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.6.0/TaroBird_1.6.0_aarch64.dmg"><span class="zh">下载 .dmg</span><span class="en">Download .dmg</span></a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg"><span class="zh">下载 .dmg</span><span class="en">Download .dmg</span></a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
         <h3>Windows</h3>
         <p class="meta"><span class="zh">64 位安装程序。安装包暂未代码签名，若出现 SmartScreen 提示，请点「更多信息 → 仍要运行」。</span><span class="en">64-bit installer. Not code-signed yet: if SmartScreen appears, choose More info → Run anyway.</span></p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.6.0/TaroBird_1.6.0_x64-setup.exe"><span class="zh">下载 .exe</span><span class="en">Download .exe</span></a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe"><span class="zh">下载 .exe</span><span class="en">Download .exe</span></a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
@@ -123,19 +123,19 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
       <div class="dl" data-os="android"><span class="rec-tag"><span class="zh">推荐</span><span class="en">For you</span></span>
         <h3>Android</h3>
         <p class="meta"><span class="zh">APK 安装包，手机端，需配合电脑上的桌面端使用。</span><span class="en">APK for phones; works together with the desktop app on your computer.</span></p>
-        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.6.0/TaroBird_1.6.0_android.apk"><span class="zh">下载 .apk</span><span class="en">Download .apk</span></a>
+        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk"><span class="zh">下载 .apk</span><span class="en">Download .apk</span></a>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
         <h3><span class="zh">服务器 / 无界面主机</span><span class="en">Server / headless host</span></h3>
         <p class="meta"><span class="zh">不开桌面窗口，在电脑或服务器上作为主机运行（需要 Node 22.12+）。</span><span class="en">Run the host without a desktop window on a computer or server (Node 22.12+).</span></p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.6.0/tarobird-1.6.0.tgz"><span class="zh">下载 CLI 包</span><span class="en">Download CLI package</span></a>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz"><span class="zh">下载 CLI 包</span><span class="en">Download CLI package</span></a>
         <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md"><span class="zh">安装说明</span><span class="en">Install guide</span></a></span>
       </div>
       <div class="dl">
         <h3><span class="zh">所有版本与校验</span><span class="en">All releases &amp; checksums</span></h3>
         <p class="meta"><span class="zh">历史版本、发布说明和 SHA256 校验值都在 GitHub。</span><span class="en">Older versions, release notes and SHA256 checksums are on GitHub.</span></p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases"><span class="zh">打开 GitHub Releases</span><span class="en">Open GitHub Releases</span></a>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0"><span class="zh">查看 1.7.0 发布说明</span><span class="en">Read the 1.7.0 release notes</span></a>
       </div>
     </div>
     <div class="req"><b><span class="zh">提示：</span><span class="en">Note:</span></b> <span class="zh">手机端（iPhone、iPad、Android）不能单独使用，请先在电脑上安装 TaroBird 桌面端，再用手机扫码配对。</span><span class="en">The phone and tablet apps do not work on their own. Install the TaroBird desktop app on your computer first, then scan its QR code with your phone to pair.</span></div>
@@ -185,7 +185,7 @@ document.documentElement.lang=/^zh/i.test(l)?'zh-CN':'en';})();
   // Recommend the card for this visitor's platform.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
-  // Point the buttons at the newest release (static 1.6.0 links stay if this fails).
+  // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
     if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
