@@ -1,6 +1,6 @@
 # TaroBird
 
-> TaroBird is an open-source, self-hosted ADE (agentic development environment) where desktop and phone share one IM-style chat interface.
+> TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve. Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.
 
 TaroBird runs the official command-line agents of Codex, Claude Code, Kimi Code, DeepSeek Harness, Antigravity and Pi, plus oh-my-pi (omp), on computers or servers you control, and turns each one into a Bot you chat with from desktop or phone. Bots, conversations and files stay on your own hosts. It is free and licensed under AGPL-3.0; it does not include AI engines, model accounts or credits.
 

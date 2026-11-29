@@ -19,17 +19,17 @@ const PAGES = {
   en: {
     file: 'index.html', lang: 'en', path: '', root: './', shot: 'en-US', locale: 'en_US', sub: '',
     title: 'TaroBird: an open-source, self-hosted ADE',
-    description: 'TaroBird is an open-source, self-hosted ADE (agentic development environment) where desktop and phone share one IM-style chat interface. Free on macOS, Windows, iPhone, iPad and Android.',
+    description: 'TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve. Your phone can pick up any task from your computer at any time. Free on macOS, Windows, iPhone, iPad and Android.',
   },
   zh: {
     file: 'zh/index.html', lang: 'zh-CN', path: 'zh/', root: '../', shot: 'zh-Hans', locale: 'zh_CN', sub: '#zh',
     title: 'TaroBird：开源、自托管的 ADE',
-    description: 'TaroBird 是开源、自托管的 ADE（智能体开发环境），桌面和手机共用一个 IM 式对话界面。免费，支持 macOS、Windows、iPhone、iPad、Android。',
+    description: 'TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。电脑上的任务，手机随时接得上。免费，支持 macOS、Windows、iPhone、iPad、Android。',
   },
   ja: {
     file: 'ja/index.html', lang: 'ja', path: 'ja/', root: '../', shot: 'ja-JP', locale: 'ja_JP', sub: '#ja',
     title: 'TaroBird：オープンソースのセルフホスト型 ADE',
-    description: 'TaroBird は、オープンソースでセルフホスト型の ADE（エージェント開発環境）です。デスクトップとスマートフォンが、ひとつの IM 型チャット画面を共有します。macOS、Windows、iPhone、iPad、Android で無料。',
+    description: 'TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。コンピュータのタスクはスマホでいつでも引き継げます。macOS、Windows、iPhone、iPad、Android で無料。',
   },
 };
 const APP = {
