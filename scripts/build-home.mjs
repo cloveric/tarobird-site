@@ -36,6 +36,7 @@ const APP = {
   version: '1.7.0',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.tarobot.client',
   releases: 'https://github.com/cloveric/tarobird/releases/latest',
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   os: 'macOS, Windows, iOS, iPadOS, Android, Linux (headless host)',
@@ -101,7 +102,7 @@ function jsonld(p, html) {
     downloadUrl: APP.releases,
     image: SITE + 'assets/icon.png',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    sameAs: [APP.repo, APP.appStore],
+    sameAs: [APP.repo, APP.appStore, APP.googlePlay],
   };
   const page = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: p.lang, mainEntity: faq };
   const block = o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 1).replace(/</g, '\\u003c')}\n</script>`;

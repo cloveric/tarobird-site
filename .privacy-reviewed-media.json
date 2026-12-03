@@ -23,6 +23,27 @@
       "note": "Reviewed website artwork for the 2026-11-30 homepage review: WebP (quality 85) conversion of the reviewed Agents-together diagram (authored illustration with fictional hosts), compared with its PNG source. No personal account, device, chat, path, address or credential data."
     },
     {
+      "path": "assets/google-play-en.png",
+      "sha256": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849",
+      "reviewer": "codex",
+      "method": "visual-review",
+      "note": "Official Google Play badge (en) from play.google.com. Visually inspected the original PNG; it contains the localized store label and logo."
+    },
+    {
+      "path": "assets/google-play-ja.png",
+      "sha256": "2b1b4ff5b79346bcfc5a78e760e781a5161202adb9884c58f142b457b4bc0a9c",
+      "reviewer": "codex",
+      "method": "visual-review",
+      "note": "Official Google Play badge (ja) from play.google.com. Visually inspected the original PNG; it contains the localized store label and logo."
+    },
+    {
+      "path": "assets/google-play-zh.png",
+      "sha256": "e1522865b98e6969d1af792f0878df36fc09b81d68f043236eb3db462e0a6a68",
+      "reviewer": "codex",
+      "method": "visual-review",
+      "note": "Official Google Play badge (zh-cn) from play.google.com. Visually inspected the original PNG; it contains the localized store label and logo."
+    },
+    {
       "path": "assets/shots/en-US-02.webp",
       "sha256": "b5b16206eb8cdc24f12bc904327b69312730b94ba87b69e9cdc167f249bc55c9",
       "reviewer": "claude",

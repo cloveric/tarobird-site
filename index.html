@@ -56,7 +56,8 @@ if(p)location.replace(p+location.search+location.hash)})();
  },
  "sameAs": [
   "https://github.com/cloveric/tarobird",
-  "https://apps.apple.com/app/tarobird/id6828071641"
+  "https://apps.apple.com/app/tarobird/id6828071641",
+  "https://play.google.com/store/apps/details?id=com.tarobot.client"
  ]
 }
 </script>
@@ -87,7 +88,7 @@ if(p)location.replace(p+location.search+location.hash)})();
    "name": "Which platforms are supported?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Desktop apps for macOS (Apple silicon, macOS 13 or later) and Windows (x64). iPhone and iPad on the App Store (not currently listed in mainland China) and as a public TestFlight beta. Android as an APK from GitHub Releases. The headless TaroBird CLI runs a host on computers and servers, including Linux (Node 22.12+), and a paired browser can use the host's web client."
+    "text": "Desktop apps for macOS (Apple silicon, macOS 13 or later) and Windows (x64). iPhone and iPad on the App Store (not currently listed in mainland China) and as a public TestFlight beta. Android on Google Play and as an APK from GitHub Releases. The headless TaroBird CLI runs a host on computers and servers, including Linux (Node 22.12+), and a paired browser can use the host's web client."
    }
   },
   {
@@ -132,8 +133,9 @@ if(p)location.replace(p+location.search+location.hash)})();
       <p class="def">TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve.</p>
       <p class="lede">Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.</p>
       <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="Download the Android APK" data-ios="Download on the App Store">Get the desktop app</a>
+        <a class="btn" id="cta-main" href="#download" data-android="Get it on Google Play" data-ios="Download on the App Store">Get the desktop app</a>
         <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="./assets/appstore-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
       </div>
       <p class="free">Free on macOS, Windows, iPhone, iPad and Android.</p>
       <p class="note">The phone and tablet apps connect to a TaroBird host: the desktop app, or a headless host on a computer or server.</p>
@@ -246,8 +248,9 @@ if(p)location.replace(p+location.search+location.hash)})();
       </div>
       <div class="dl" data-os="android"><span class="rec-tag">For you</span>
         <h3>Android</h3>
-        <p class="meta">APK for phones. Connects to a TaroBird host: the desktop app or a headless host.</p>
-        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">Download .apk</a>
+        <p class="meta">Connect your Android device to the TaroBird desktop app or a headless host.</p>
+        <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">Download APK from GitHub</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
@@ -293,7 +296,7 @@ if(p)location.replace(p+location.search+location.hash)})();
       </div>
       <div class="qa" id="faq-platforms">
         <h3>Which platforms are supported?</h3>
-        <p>Desktop apps for macOS (Apple silicon, macOS 13 or later) and Windows (x64). iPhone and iPad on the <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a> (not currently listed in mainland China) and as a <a href="https://testflight.apple.com/join/ByFWEfFW">public TestFlight beta</a>. Android as an APK from <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a>. The headless TaroBird CLI runs a host on computers and servers, including Linux (Node 22.12+), and a paired browser can use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</p>
+        <p>Desktop apps for macOS (Apple silicon, macOS 13 or later) and Windows (x64). iPhone and iPad on the <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a> (not currently listed in mainland China) and as a <a href="https://testflight.apple.com/join/ByFWEfFW">public TestFlight beta</a>. Android on <a href="https://play.google.com/store/apps/details?id=com.tarobot.client">Google Play</a> and as an APK from <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a>. The headless TaroBird CLI runs a host on computers and servers, including Linux (Node 22.12+), and a paired browser can use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</p>
       </div>
       <div class="qa" id="faq-data">
         <h3>Where does my data go?</h3>
@@ -338,8 +341,13 @@ if(p)location.replace(p+location.search+location.hash)})();
   // Platform: recommend its download card, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
-  var cta=document.getElementById('cta-main'),badge=document.getElementById('cta-ios'),apk=document.getElementById('dl-apk');
-  if(os==='android'||os==='ios'){cta.textContent=cta.getAttribute('data-'+os);cta.href=os==='ios'?badge.href:apk.href;badge.hidden=true}
+  if(os==='android'||os==='ios'){
+    var cta=document.getElementById('cta-main');
+    cta.textContent=cta.getAttribute('data-'+os);
+    cta.href=document.getElementById('cta-'+os).href;
+    document.getElementById('cta-ios').hidden=true;
+    document.getElementById('cta-android').hidden=true;
+  }
   // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
@@ -347,7 +355,6 @@ if(p)location.replace(p+location.search+location.hash)})();
     var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
     Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
       var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
-    if(os==='android')cta.href=apk.href;
     var line=document.getElementById('rel-line');
     if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
   }).catch(function(){});

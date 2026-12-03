@@ -10,6 +10,7 @@ Apps: macOS (Apple silicon, macOS 13 or later), Windows (x64), iPhone and iPad, 
 
 - [Latest release](https://github.com/cloveric/tarobird/releases/latest): desktop installers, Android APK, headless CLI package and checksums
 - [App Store](https://apps.apple.com/app/tarobird/id6828071641): iPhone and iPad (not available in mainland China)
+- [Google Play](https://play.google.com/store/apps/details?id=com.tarobot.client): Android phones and tablets
 - [TestFlight public beta](https://testflight.apple.com/join/ByFWEfFW): iOS beta builds
 
 ## Source and docs

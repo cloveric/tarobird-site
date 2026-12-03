@@ -92,6 +92,11 @@ h2{font-size:42px;line-height:1.2;margin:0 0 16px;letter-spacing:-.01em}
 .dl .alt a{color:var(--orange)}
 .dl .badge{align-self:flex-start}
 .dl .badge img{height:44px}
+/* The official Play files include transparent clearance around the mark. */
+.play-badge img{height:65px}
+.dl .play-badge img{height:57px}
+:lang(en) .play-badge img{height:74px}
+:lang(en) .dl .play-badge img{height:65px}
 .req{margin-top:28px;background:#fff;border:1px dashed #e2cdb9;border-radius:16px;padding:16px 20px;color:var(--muted);font-size:15px}
 .req b{color:var(--ink)}
 .req a{color:var(--ink)}

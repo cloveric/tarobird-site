@@ -48,7 +48,8 @@
  },
  "sameAs": [
   "https://github.com/cloveric/tarobird",
-  "https://apps.apple.com/app/tarobird/id6828071641"
+  "https://apps.apple.com/app/tarobird/id6828071641",
+  "https://play.google.com/store/apps/details?id=com.tarobot.client"
  ]
 }
 </script>
@@ -79,7 +80,7 @@
    "name": "どのプラットフォームに対応していますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は App Store（現在、中国本土では未配信）と TestFlight のパブリックベータで提供しています。Android は GitHub Releases から APK として入手できます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの Web クライアントを使えます。"
+    "text": "デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は App Store（現在、中国本土では未配信）と TestFlight のパブリックベータで提供しています。Android は Google Play で配信しています。GitHub Releases から APK をダウンロードすることもできます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの Web クライアントを使えます。"
    }
   },
   {
@@ -124,8 +125,9 @@
       <p class="def">TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。</p>
       <p class="lede">コンピュータのタスクはスマホでいつでも引き継げ、席を離れていても、タスクの依頼、進み具合の確認、結果の受け取りができます。</p>
       <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="Android APK をダウンロード" data-ios="App Store で入手">デスクトップ App を入手</a>
+        <a class="btn" id="cta-main" href="#download" data-android="Google Play で入手" data-ios="App Store で入手">デスクトップ App を入手</a>
         <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="App Store からダウンロード"></a>
+        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-ja.png" width="646" height="250" alt="Google Play で入手"></a>
       </div>
       <p class="free">macOS、Windows、iPhone、iPad、Android で無料。</p>
       <p class="note">スマートフォンとタブレットの App は TaroBird ホストに接続して使います。ホストは、デスクトップ App か、コンピュータやサーバー上のヘッドレスホストです。</p>
@@ -238,8 +240,9 @@
       </div>
       <div class="dl" data-os="android"><span class="rec-tag">おすすめ</span>
         <h3>Android</h3>
-        <p class="meta">スマートフォン向けの APK です。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使います。</p>
-        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">.apk をダウンロード</a>
+        <p class="meta">Android 端末から TaroBird のデスクトップ App またはヘッドレスホストに接続して使います。</p>
+        <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-ja.png" width="646" height="250" alt="Google Play で入手"></a>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">GitHub から APK をダウンロード</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
@@ -285,7 +288,7 @@
       </div>
       <div class="qa" id="faq-platforms">
         <h3>どのプラットフォームに対応していますか？</h3>
-        <p>デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a>（現在、中国本土では未配信）と <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight のパブリックベータ</a>で提供しています。Android は <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> から APK として入手できます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>を使えます。</p>
+        <p>デスクトップ App は macOS（Apple シリコン、macOS 13 以降）と Windows（x64）に対応しています。iPhone と iPad は <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a>（現在、中国本土では未配信）と <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight のパブリックベータ</a>で提供しています。Android は <a href="https://play.google.com/store/apps/details?id=com.tarobot.client">Google Play</a> で配信しています。<a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> から APK をダウンロードすることもできます。ヘッドレスの TaroBird CLI は Linux を含むコンピュータやサーバーでホストを実行でき（Node 22.12 以降）、ペアリング済みのブラウザからはホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>を使えます。</p>
       </div>
       <div class="qa" id="faq-data">
         <h3>データはどこに送られますか？</h3>
@@ -330,8 +333,13 @@
   // Platform: recommend its download card, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
-  var cta=document.getElementById('cta-main'),badge=document.getElementById('cta-ios'),apk=document.getElementById('dl-apk');
-  if(os==='android'||os==='ios'){cta.textContent=cta.getAttribute('data-'+os);cta.href=os==='ios'?badge.href:apk.href;badge.hidden=true}
+  if(os==='android'||os==='ios'){
+    var cta=document.getElementById('cta-main');
+    cta.textContent=cta.getAttribute('data-'+os);
+    cta.href=document.getElementById('cta-'+os).href;
+    document.getElementById('cta-ios').hidden=true;
+    document.getElementById('cta-android').hidden=true;
+  }
   // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
@@ -339,7 +347,6 @@
     var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
     Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
       var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
-    if(os==='android')cta.href=apk.href;
     var line=document.getElementById('rel-line');
     if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
   }).catch(function(){});

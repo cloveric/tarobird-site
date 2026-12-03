@@ -48,7 +48,8 @@
  },
  "sameAs": [
   "https://github.com/cloveric/tarobird",
-  "https://apps.apple.com/app/tarobird/id6828071641"
+  "https://apps.apple.com/app/tarobird/id6828071641",
+  "https://play.google.com/store/apps/details?id=com.tarobot.client"
  ]
 }
 </script>
@@ -79,7 +80,7 @@
    "name": "支持哪些平台？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 App Store 下载（目前中国大陆商店未上架），也有 TestFlight 公测。Android 在 GitHub Releases 提供 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的网页版。"
+    "text": "桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 App Store 下载（目前中国大陆商店未上架），也有 TestFlight 公测。Android 可从 Google Play 安装，也可从 GitHub Releases 下载 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的网页版。"
    }
   },
   {
@@ -124,8 +125,9 @@
       <p class="def">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</p>
       <p class="lede">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</p>
       <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="下载 Android APK" data-ios="在 App Store 下载">下载桌面端</a>
+        <a class="btn" id="cta-main" href="#download" data-android="在 Google Play 下载" data-ios="在 App Store 下载">下载桌面端</a>
         <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="在 App Store 下载"></a>
+        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
       </div>
       <p class="free">免费，支持 macOS、Windows、iPhone、iPad、Android。</p>
       <p class="note">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</p>
@@ -238,8 +240,9 @@
       </div>
       <div class="dl" data-os="android"><span class="rec-tag">推荐</span>
         <h3>Android</h3>
-        <p class="meta">手机 APK 安装包，需连接一台 TaroBird 主机：桌面端或无界面主机。</p>
-        <a class="go" id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">下载 .apk</a>
+        <p class="meta">在 Android 设备上连接 TaroBird 桌面端或无界面主机。</p>
+        <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">从 GitHub 下载 APK</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
@@ -285,7 +288,7 @@
       </div>
       <div class="qa" id="faq-platforms">
         <h3>支持哪些平台？</h3>
-        <p>桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a> 下载（目前中国大陆商店未上架），也有 <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight 公测</a>。Android 在 <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> 提供 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</p>
+        <p>桌面 App 有 macOS（Apple 芯片，macOS 13 及以上）和 Windows（x64）版。iPhone、iPad 可在 <a href="https://apps.apple.com/app/tarobird/id6828071641">App Store</a> 下载（目前中国大陆商店未上架），也有 <a href="https://testflight.apple.com/join/ByFWEfFW">TestFlight 公测</a>。Android 可从 <a href="https://play.google.com/store/apps/details?id=com.tarobot.client">Google Play</a> 安装，也可从 <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> 下载 APK。无界面的 TaroBird CLI 可以把电脑或服务器（包括 Linux，需要 Node 22.12+）作为主机运行，配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</p>
       </div>
       <div class="qa" id="faq-data">
         <h3>数据会去哪里？</h3>
@@ -330,8 +333,13 @@
   // Platform: recommend its download card, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
-  var cta=document.getElementById('cta-main'),badge=document.getElementById('cta-ios'),apk=document.getElementById('dl-apk');
-  if(os==='android'||os==='ios'){cta.textContent=cta.getAttribute('data-'+os);cta.href=os==='ios'?badge.href:apk.href;badge.hidden=true}
+  if(os==='android'||os==='ios'){
+    var cta=document.getElementById('cta-main');
+    cta.textContent=cta.getAttribute('data-'+os);
+    cta.href=document.getElementById('cta-'+os).href;
+    document.getElementById('cta-ios').hidden=true;
+    document.getElementById('cta-android').hidden=true;
+  }
   // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
@@ -339,7 +347,6 @@
     var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
     Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
       var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
-    if(os==='android')cta.href=apk.href;
     var line=document.getElementById('rel-line');
     if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
   }).catch(function(){});
