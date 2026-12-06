@@ -45,7 +45,7 @@ if(p)location.replace(p+location.search+location.hash)})();
  "inLanguage": "en",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "macOS, Windows, iOS, iPadOS, Android, Linux (headless host)",
- "softwareVersion": "1.7.0",
+ "softwareVersion": "1.8.0",
  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
  "downloadUrl": "https://github.com/cloveric/tarobird/releases/latest",
  "image": "https://cloveric.github.io/tarobird-site/assets/icon.png",
@@ -231,13 +231,13 @@ if(p)location.replace(p+location.search+location.hash)})();
       <div class="dl" data-os="mac"><span class="rec-tag">For you</span>
         <h3>macOS</h3>
         <p class="meta">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg">Download .dmg</a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_aarch64.dmg">Download .dmg</a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag">For you</span>
         <h3>Windows</h3>
         <p class="meta">64-bit installer. Not code-signed yet: if SmartScreen appears, choose More info → Run anyway.</p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe">Download .exe</a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_x64-setup.exe">Download .exe</a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag">For you</span>
@@ -250,19 +250,19 @@ if(p)location.replace(p+location.search+location.hash)})();
         <h3>Android</h3>
         <p class="meta">Connect your Android device to the TaroBird desktop app or a headless host.</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">Download APK from GitHub</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_android.apk">Download APK from GitHub</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
         <h3>Server / headless host</h3>
         <p class="meta">Run the host without a desktop window on a macOS, Windows or Linux computer or server (Node 22.12+).</p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz">Download CLI package</a>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/tarobird-1.8.0.tgz">Download CLI package</a>
         <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">Install guide</a></span>
       </div>
       <div class="dl">
         <h3>All releases &amp; checksums</h3>
         <p class="meta">Older versions, release notes and SHA256 checksums are on GitHub.</p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0">Read the 1.7.0 release notes</a>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.8.0">Read the 1.8.0 release notes</a>
       </div>
     </div>
     <div class="req"><b>Note:</b> The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</div>
@@ -348,7 +348,7 @@ if(p)location.replace(p+location.search+location.hash)})();
     document.getElementById('cta-ios').hidden=true;
     document.getElementById('cta-android').hidden=true;
   }
-  // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
+  // Point the buttons at the newest release (static 1.8.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
     if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');

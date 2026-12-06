@@ -37,7 +37,7 @@
  "inLanguage": "ja",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "macOS, Windows, iOS, iPadOS, Android, Linux (headless host)",
- "softwareVersion": "1.7.0",
+ "softwareVersion": "1.8.0",
  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
  "downloadUrl": "https://github.com/cloveric/tarobird/releases/latest",
  "image": "https://cloveric.github.io/tarobird-site/assets/icon.png",
@@ -223,13 +223,13 @@
       <div class="dl" data-os="mac"><span class="rec-tag">おすすめ</span>
         <h3>macOS</h3>
         <p class="meta">Apple シリコン（M シリーズ）· macOS 13 以降 · Apple の公証済み</p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_aarch64.dmg">.dmg をダウンロード</a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_aarch64.dmg">.dmg をダウンロード</a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag">おすすめ</span>
         <h3>Windows</h3>
         <p class="meta">64 ビット版インストーラー。まだコード署名されていないため、SmartScreen が表示された場合は「詳細情報 → 実行」を選んでください。</p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_x64-setup.exe">.exe をダウンロード</a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_x64-setup.exe">.exe をダウンロード</a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag">おすすめ</span>
@@ -242,19 +242,19 @@
         <h3>Android</h3>
         <p class="meta">Android 端末から TaroBird のデスクトップ App またはヘッドレスホストに接続して使います。</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-ja.png" width="646" height="250" alt="Google Play で入手"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/TaroBird_1.7.0_android.apk">GitHub から APK をダウンロード</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/TaroBird_1.8.0_android.apk">GitHub から APK をダウンロード</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
         <h3>サーバー / ヘッドレスホスト</h3>
         <p class="meta">デスクトップウィンドウなしで、macOS、Windows、Linux のコンピュータやサーバー上でホストを実行します（Node 22.12 以降）。</p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.7.0/tarobird-1.7.0.tgz">CLI パッケージをダウンロード</a>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.8.0/tarobird-1.8.0.tgz">CLI パッケージをダウンロード</a>
         <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">インストール手順</a></span>
       </div>
       <div class="dl">
         <h3>すべてのリリースとチェックサム</h3>
         <p class="meta">過去のバージョン、リリースノート、SHA256 チェックサムは GitHub にあります。</p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.7.0">1.7.0 のリリースノートを見る</a>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.8.0">1.8.0 のリリースノートを見る</a>
       </div>
     </div>
     <div class="req"><b>ご注意：</b> スマートフォンとタブレットの App は単体では使えません。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使うため、先にホストを用意してから、スマートフォンをペアリングしてください。ペアリング済みのブラウザからは、ホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>も使えます。</div>
@@ -340,7 +340,7 @@
     document.getElementById('cta-ios').hidden=true;
     document.getElementById('cta-android').hidden=true;
   }
-  // Point the buttons at the newest release (static 1.7.0 links stay if this fails).
+  // Point the buttons at the newest release (static 1.8.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
     if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');

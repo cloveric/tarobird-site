@@ -33,7 +33,7 @@ const PAGES = {
   },
 };
 const APP = {
-  version: '1.7.0',
+  version: '1.8.0',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.tarobot.client',
