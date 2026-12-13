@@ -115,6 +115,7 @@ function build(k, src) {
     .replace(/<!--src-only-->[\s\S]*?<!--\/src-only-->\n?/g, '')
     .replace(/<!--only:(en|zh|ja)-->\n?([\s\S]*?)<!--\/only-->\n?/g, (_, only, body) => (only === k ? body : ''));
   html = pickSpans(html, k)
+    .replaceAll('{{version}}', APP.version)
     .replace(/\{\{en:(.*?)\|zh:(.*?)\|ja:(.*?)\}\}/gs, (_, en, zh, ja) => ({ en, zh, ja })[k])
     .replace(/\{\{cur:(en|zh|ja)\}\}/g, (_, c) => (c === k ? ' aria-current="page"' : ''))
     .replace(/\{\{(root|lang|shot|sub)\}\}/g, (_, v) => p[v])
