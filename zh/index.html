@@ -37,7 +37,7 @@
  "inLanguage": "zh-CN",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "macOS, Windows, iOS, iPadOS, Android, Linux (headless host)",
- "softwareVersion": "1.10.3",
+ "softwareVersion": "1.11.0",
  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
  "downloadUrl": "https://github.com/cloveric/tarobird/releases/latest",
  "image": "https://cloveric.github.io/tarobird-site/assets/icon.png",
@@ -120,7 +120,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <p class="eyebrow">开源 · 自托管的 ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.10.3" aria-label="查看 TaroBird 1.10.3 发布说明">v1.10.3 <span aria-hidden="true">↗</span></a></p>
+      <p class="eyebrow">开源 · 自托管的 ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.11.0" aria-label="查看 TaroBird 1.11.0 发布说明">v1.11.0 <span aria-hidden="true">↗</span></a></p>
       <h1>电脑干活，<br><em>手机指挥。</em></h1>
       <p class="def">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</p>
       <p class="lede">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</p>
@@ -172,7 +172,7 @@
   <div class="wrap">
     <p class="eyebrow">功能</p>
     <h2>多个 Bot，一个对话，进度一目了然</h2>
-    <p class="sub">在全览里查看各台主机的对话，把不同电脑上的 Bot 加入同一个群聊。幕僚长可以把工作派给已授权的主机，由接收方批准。</p>
+    <p class="sub">在桌面侧栏固定常用对话。在手机上启动已保存的团队工作流，随时查看每一步的进度。你还可以把不同电脑上的 Bot 加入同一个群聊。</p>
     <div class="carousel">
       <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="上一组截图"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="截图，可用方向键左右滚动">
@@ -218,18 +218,18 @@
   <div class="wrap">
     <p class="eyebrow">下载</p>
     <h2>支持的平台下载</h2>
-    <p class="sub"><span id="rel-line" data-latest="下载 TaroBird v{v} 桌面版、Android 安装包和独立主机（CLI）。">下载 TaroBird 1.10.3 桌面版、Android 安装包和独立主机（CLI）。</span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
+    <p class="sub"><span id="rel-line" data-latest="下载 TaroBird v{v} 桌面版、Android 安装包和独立主机（CLI）。">下载 TaroBird 1.11.0 桌面版、Android 安装包和独立主机（CLI）。</span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
     <div class="downloads">
       <div class="dl" data-os="mac"><span class="rec-tag">推荐</span>
         <h3>macOS</h3>
         <p class="meta">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.10.3/TaroBird_1.10.3_aarch64.dmg">下载 .dmg</a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.11.0/TaroBird_1.11.0_aarch64.dmg">下载 .dmg</a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag">推荐</span>
         <h3>Windows</h3>
         <p class="meta">64 位安装程序。安装包暂未代码签名，若出现 SmartScreen 提示，请点「更多信息 → 仍要运行」。</p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.10.3/TaroBird_1.10.3_x64-setup.exe">下载 .exe</a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.11.0/TaroBird_1.11.0_x64-setup.exe">下载 .exe</a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag">推荐</span>
@@ -242,20 +242,20 @@
         <h3>Android</h3>
         <p class="meta">Google Play 可下载的版本以审核和分批发布进度为准。</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.10.3/TaroBird_1.10.3_android.apk">下载 Android 1.10.3 APK</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.11.0/TaroBird_1.11.0_android.apk">下载 Android 1.11.0 APK</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
         <h3>服务器 / 无界面主机</h3>
         <p class="meta">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.10.3/tarobird-1.10.3.tgz">下载 CLI 包</a>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.11.0/tarobird-1.11.0.tgz">下载 CLI 包</a>
         <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">安装说明</a></span>
       </div>
       <div class="dl">
         <h3>所有版本与校验</h3>
         <p class="meta">每一档证书风险提示都可以关闭，收起后不遮挡消息。风险升级时会再次提醒，你仍可关闭。关闭只影响当前设备上的显示。</p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.10.3">查看 1.10.3 发布说明</a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/releases/download/v1.10.3/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">所有版本</a></span>
+        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.11.0">查看 1.11.0 发布说明</a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/releases/download/v1.11.0/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">所有版本</a></span>
       </div>
     </div>
     <div class="req"><b>提示：</b> 手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</div>
@@ -341,7 +341,7 @@
     document.getElementById('cta-ios').hidden=true;
     document.getElementById('cta-android').hidden=true;
   }
-  // Point the buttons at the newest release (static 1.10.3 links stay if this fails).
+  // Point the buttons at the newest release (static 1.11.0 links stay if this fails).
   function mb(b){return (b/1048576).toFixed(0)+' MB'}
   fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
     if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
