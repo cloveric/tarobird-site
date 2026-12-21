@@ -16,9 +16,9 @@
 <meta property="og:title" content="TaroBird: an open-source, self-hosted ADE">
 <meta property="og:description" content="TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve. Your phone can pick up any task from your computer at any time. Free on macOS, Windows, iPhone, iPad and Android.">
 <meta property="og:url" content="https://cloveric.github.io/tarobird-site/">
-<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/hero.webp">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1029">
+<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -26,7 +26,8 @@
 <link rel="icon" href="./favicon.ico" sizes="48x48">
 <link rel="icon" href="./assets/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./assets/icon.png">
-<link rel="stylesheet" href="./home.css">
+<link rel="preload" href="./assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./home.css?v=365a91c6">
 <script>
 // "/" only: follow a saved language choice; without one, the browser's first ja/zh/en preference.
 (function(){var l=null,a,i,p;try{l=localStorage.getItem('tb-lang')}catch(e){}
@@ -104,16 +105,14 @@ if(p)location.replace(p+location.search+location.hash)})();
 </script>
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="./assets/icon.png" width="32" height="32" alt=""><span class="brand-name">TaroBird</span></a>
+    <a class="brand" href="./"><img src="./assets/icon.png" width="34" height="34" alt=""><span class="brand-name">TaroBird</span></a>
     <nav class="links" aria-label="Main">
-      <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#agents-together">Agents together</a>
+      <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="nav-dl" href="#download">Download</a>
       <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
     </nav>
     <nav class="lang-switch" aria-label="Language">
@@ -121,113 +120,173 @@ if(p)location.replace(p+location.search+location.hash)})();
       <a href="./zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a>
       <a href="./ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a>
     </nav>
+    <a class="nav-dl" href="#download">Download</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="sky day hero">
   <div class="wrap">
-    <div class="hero-text">
-      <p class="eyebrow">Open-source · Self-hosted ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2" aria-label="TaroBird 1.12.2 release notes">v1.12.2 <span aria-hidden="true">↗</span></a></p>
-      <h1>Your computer works.<br><em>Your phone directs.</em></h1>
-      <p class="def">TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve.</p>
-      <p class="lede">Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.</p>
-      <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="Get it on Google Play" data-ios="Download on the App Store">Get the desktop app</a>
-        <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="./assets/appstore-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
-        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
+    <p class="eyebrow">Open-source · Self-hosted ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2" aria-label="TaroBird 1.12.2 release notes">v1.12.2 <span aria-hidden="true">↗</span></a></p>
+    <h1 class="duo"><span>Your computer<br>works.</span> <span>Your phone<br>directs.</span></h1>
+    <div class="duo hero-copy">
+      <div class="c1">
+        <p class="def">TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve.</p>
+        <div class="cta"><a class="btn" id="cta-main" href="#download" data-android="Get it on Google Play" data-ios="Download on the App Store">Get the desktop app</a><p class="free">Free on macOS, Windows, iPhone, iPad and Android.</p><img class="bird" src="./assets/bird.webp" width="600" height="335" alt=""></div>
       </div>
-      <p class="free">Free on macOS, Windows, iPhone, iPad and Android.</p>
-      <p class="note">The phone and tablet apps connect to a TaroBird host: the desktop app, or a headless host on a computer or server.</p>
+      <div class="c2">
+        <p class="lede">Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.</p>
+        <div class="badges">
+          <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="./assets/appstore-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+          <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+    </div>
+    <div class="duo stage" id="demo">
+      <div class="clouds" aria-hidden="true"></div>
+      <div class="c1">
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames" data-dev="pc"><img src="./assets/ui/en/desk-1.webp" width="1770" height="1080" data-f="1" class=on fetchpriority=high alt="TaroBird on the computer: the chat list on the left, and a new request to Codex being typed"><img data-src="./assets/ui/en/desk-2.webp" width="1770" height="1080" data-f="2" aria-hidden=true alt="Codex is editing settings.tsx"><img data-src="./assets/ui/en/desk-3.webp" width="1770" height="1080" data-f="3" aria-hidden=true alt="Codex asks for approval before running git push"><img data-src="./assets/ui/en/desk-4.webp" width="1770" height="1080" data-f="4" aria-hidden=true alt="Dark mode is on: 24 tests passed, pushed to the dark-mode branch"><img data-src="./assets/ui/en/desk-5.webp" width="1770" height="1080" data-f="5" aria-hidden=true alt="The follow-up sent from the phone shows on the computer"><span class="tap t-send" data-on="1" aria-hidden="true"></span></div></div>
+        <div class="run">
+          <ol>
+<li><button type="button" data-step="1" data-dev="pc" data-d="1" data-p="1" aria-current=step><i aria-hidden="true"></i><b>Ask at your desk</b><span>Dark mode for the settings page, then push.</span></button></li>
+<li><button type="button" data-step="2" data-dev="pc" data-d="2" data-p="1"><i aria-hidden="true"></i><b>Codex gets to work</b><span>It reads and edits the files on your computer.</span></button></li>
+<li><button type="button" data-step="3" data-dev="ph" data-d="3" data-p="3"><i aria-hidden="true"></i><b>Out already? Tap Allow</b><span>It waits for you before pushing.</span></button></li>
+<li><button type="button" data-step="4" data-dev="pc" data-d="4" data-p="4"><i aria-hidden="true"></i><b>Done and pushed</b><span>24 tests passed. Both screens show it.</span></button></li>
+<li><button type="button" data-step="5" data-dev="ph" data-d="5" data-p="5"><i aria-hidden="true"></i><b>Ask for the next thing</b><span>“Ask Antigravity to check it.”</span></button></li>
+          </ol>
+          <button class="pause" type="button" aria-pressed="false" aria-label="Pause the demo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" fill="currentColor" d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <p class="note">The phone and tablet apps connect to a TaroBird host: the desktop app, or a headless host on a computer or server.</p>
+      </div>
+      <div class="c2">
+        <div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames" data-dev="ph"><img src="./assets/ui/en/phone-1.webp" width="720" height="1440" data-f="1" class=on alt="The same chat list on the phone"><img data-src="./assets/ui/en/phone-3.webp" width="720" height="1440" data-f="3" aria-hidden=true alt="The approval request on the phone, with Allow once and Deny"><img data-src="./assets/ui/en/phone-4.webp" width="720" height="1440" data-f="4" aria-hidden=true alt="The finished result on the phone"><img data-src="./assets/ui/en/phone-5.webp" width="720" height="1440" data-f="5" aria-hidden=true alt="Sending the next request from the phone"><span class="tap t-allow" data-on="3" aria-hidden="true"></span></div><div class="p-home" aria-hidden="true"></div></div>
+      </div>
     </div>
   </div>
-  <img class="hero-scene" src="./assets/hero-scene.webp" width="1200" height="844" alt="">
 </section>
 
-<section id="video" class="video-sec">
+<section id="features">
   <div class="wrap">
-    <p class="eyebrow">See it in a minute</p>
-    <h2>Your agents. One conversation away.</h2>
+    <div class="duo head">
+      <h2>Every agent is a contact</h2>
+      <p class="sub">The command-line agents on your computer each become a Bot in TaroBird. Pick a name in the list to see what each one is doing.</p>
+    </div>
+    <div class="win live" id="contacts"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames"><img loading=lazy src="./assets/ui/en/bot-codex.webp" width="1770" height="1080" data-f="codex" class=on alt="Codex lists the pages that still need dark mode"><img data-src="./assets/ui/en/bot-claude.webp" width="1770" height="1080" data-f="claude" aria-hidden=true alt="Claude writes the 2.4 release notes"><img data-src="./assets/ui/en/bot-agy.webp" width="1770" height="1080" data-f="agy" aria-hidden=true alt="Antigravity makes the launch banner in three sizes"><img data-src="./assets/ui/en/bot-kimi.webp" width="1770" height="1080" data-f="kimi" aria-hidden=true alt="Kimi sums up what users ask for most"><img data-src="./assets/ui/en/bot-deepseek.webp" width="1770" height="1080" data-f="deepseek" aria-hidden=true alt="DeepSeek puts the search numbers in a table"><img data-src="./assets/ui/en/bot-opencode.webp" width="1770" height="1080" data-f="opencode" aria-hidden=true alt="OpenCode makes search faster"><img data-src="./assets/ui/en/bot-pi.webp" width="1770" height="1080" data-f="pi" aria-hidden=true alt="Pi turns a recording into a to-do list"><img data-src="./assets/ui/en/bot-omp.webp" width="1770" height="1080" data-f="omp" aria-hidden=true alt="omp reports the nightly build"><button type="button" class="hot" data-bot="codex" style="top:21.667%" aria-pressed="true" aria-label="Codex"></button><button type="button" class="hot" data-bot="claude" style="top:30.694%" aria-pressed="false" aria-label="Claude Code"></button><button type="button" class="hot" data-bot="agy" style="top:39.722%" aria-pressed="false" aria-label="Antigravity"></button><button type="button" class="hot" data-bot="kimi" style="top:48.750%" aria-pressed="false" aria-label="Kimi Code"></button><button type="button" class="hot" data-bot="deepseek" style="top:57.778%" aria-pressed="false" aria-label="DeepSeek Harness"></button><button type="button" class="hot" data-bot="opencode" style="top:66.806%" aria-pressed="false" aria-label="OpenCode"></button><button type="button" class="hot" data-bot="pi" style="top:75.833%" aria-pressed="false" aria-label="Pi"></button><button type="button" class="hot" data-bot="omp" style="top:84.861%" aria-pressed="false" aria-label="oh-my-pi"></button></div></div>
+    <ul class="engines" aria-label="Supported engines">
+<li><button type="button" data-bot="codex" aria-pressed="true"><img src="./assets/brand/openai.svg" width="22" height="22" alt="">Codex</button></li>
+<li><button type="button" data-bot="claude" aria-pressed="false"><img src="./assets/brand/claude.svg" width="22" height="22" alt="">Claude Code</button></li>
+<li><button type="button" data-bot="agy" aria-pressed="false"><img src="./assets/brand/antigravity.svg" width="22" height="22" alt="">Antigravity</button></li>
+<li><button type="button" data-bot="kimi" aria-pressed="false"><img src="./assets/brand/kimi.svg" width="22" height="22" alt="">Kimi Code</button></li>
+<li><button type="button" data-bot="deepseek" aria-pressed="false"><img src="./assets/brand/deepseek.svg" width="22" height="22" alt="">DeepSeek Harness</button></li>
+<li><button type="button" data-bot="opencode" aria-pressed="false"><img src="./assets/brand/opencode.svg" width="22" height="22" alt="">OpenCode</button></li>
+<li><button type="button" data-bot="pi" aria-pressed="false"><img src="./assets/brand/pi.svg" width="22" height="22" alt="">Pi</button></li>
+<li><button type="button" data-bot="omp" aria-pressed="false"><img src="./assets/brand/omp-color.svg" width="22" height="22" alt="">oh-my-pi</button></li>
+    </ul>
+    <p class="small">Install and sign in to a CLI on the computer that runs your Bots. In the desktop workspace, you can check for updates and install them for supported CLIs. TaroBird does not include model accounts or credits.</p>
+    <div class="facts">
+      <div><h3>Connect in one scan</h3><p>Scan a QR code or enter a short code to connect your computer, and manage every connection in Devices &amp; network.</p></div>
+      <div><h3>Files open beside the chat</h3><p>Preview files in separate tabs without leaving your chat.</p></div>
+      <div><h3>Reports, right on schedule</h3><p>Ask once, and a fresh chart of this week’s work arrives every Friday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents-together" class="sky dusk">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>Say it once. They work it out together.</h2>
+      <p class="sub">You asked Codex to have its work checked. It messages Antigravity, gets two notes back and fixes both.</p>
+    </div>
+    <div class="win only-lg w-bots"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-bots"><img class="on" loading="lazy" src="./assets/ui/en/bots.webp" width="2200" height="1257" alt="Codex messages Antigravity for a check; the Bot Comms panel on the right shows the request and the reply"></div></div>
+    <div class="phone only-sm"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" loading="lazy" src="./assets/ui/en/phone-bots.webp" width="720" height="1440" alt="The same exchange on the phone"></div><div class="p-home" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <div class="same"><h3>Every exchange is on record</h3><p>Bots ask one another for help and hand back results, and every exchange is listed in the Bot Comms tab of the conversation workspace. Permissions are per direction; one click there lets every Bot on this host message every other one. Groups, Team work workflows and Superagent tickets are more ways to team up.</p></div>
+    <div class="duo team">
+      <div class="c1"><div class="win flat" id="team"><div class="frames r-team"><img loading=lazy src="./assets/ui/en/team-1.webp" width="1900" height="1481" data-f="1" class=on alt="Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check"><img data-src="./assets/ui/en/team-2.webp" width="1900" height="1481" data-f="2" aria-hidden=true alt="Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check"><img data-src="./assets/ui/en/team-3.webp" width="1900" height="1481" data-f="3" aria-hidden=true alt="Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check"><img data-src="./assets/ui/en/team-4.webp" width="1900" height="1481" data-f="4" aria-hidden=true alt="Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check"><img data-src="./assets/ui/en/team-5.webp" width="1900" height="1481" data-f="5" aria-hidden=true alt="Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check"></div></div></div>
+      <div class="c2">
+        <h2>Link the steps, then press run</h2>
+        <p class="sub">Team work connects conversations on a canvas. You can see which step is done and who takes over next.</p>
+      </div>
+    </div>
+    <div class="duo head board-head">
+      <h2>Twelve conversations on one screen</h2>
+      <p class="sub">ADHD mode puts up to 12 conversations side by side on the desktop, and you can reply in any of them.</p>
+    </div>
+    <div class="win board"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-board"><img class="on" loading="lazy" src="./assets/ui/en/board.webp" width="2560" height="1315" alt="ADHD mode with 12 conversations from different Bots side by side"></div></div>
+  </div>
+</section>
+
+<section class="sky night" id="data">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>Several computers, one team</h2>
+      <p class="sub">Put your computers and servers in one private network, and the Bots on them can work together too.</p>
+    </div>
+    <div class="hosts">
+      <figure>
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-net"><img class="on" loading="lazy" src="./assets/ui/en/net-mac.webp" width="1760" height="1100" alt="On the Mac, Codex sends the installer to Claude on Windows and gets a test report back"></div></div>
+        <figcaption><b>Mac mini</b>You ask for a test on Windows. Codex sends the installer over.</figcaption>
+      </figure>
+      <figure>
+        <div class="win plain"><div class="frames r-net"><img class="on" loading="lazy" src="./assets/ui/en/net-win.webp" width="1760" height="1100" alt="On Windows, Claude tests the build and attaches a PDF report"></div></div>
+        <figcaption><b>Windows PC</b>Claude tests it there and returns the report.</figcaption>
+      </figure>
+    </div>
+    <div class="cross"><p>You can authorize individual Bots or enable two-way messaging between two hosts. With two-way messaging on, ordinary Bots on either host can exchange tasks, files and results, including Bots you add later.</p><p>Groups can include Bots from several hosts. A Superagent can delegate a ticket to another host with that host owner’s approval.</p></div>
+    <h2 class="own">Your data stays in your hands</h2>
+    <div class="pillars">
+      <div class="pillar"><h3>No sign-up</h3><p>Devices pair with your host directly. No ads, no analytics.</p></div>
+      <div class="pillar"><h3>Stored on your host</h3><p>Conversations and files live only on your host and paired devices. Remote connections use TLS, and a VPS relay only forwards traffic.</p></div>
+      <div class="pillar"><h3>Open source</h3><p>The source code is public on GitHub under the AGPL-3.0 license.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>Your agents. One conversation away.</h2>
+      <p class="sub">A 66-second look at the real app. Music only, no narration. Also on <a href="https://www.youtube.com/watch?v=RGYrekG6z58">YouTube</a>.</p>
+    </div>
     <div class="video">
-      <video controls playsinline preload="none" poster="./assets/promo-poster.webp" aria-label="TaroBird product overview video" aria-describedby="video-desc">
-        <source src="./assets/tarobird-promo.mp4" type="video/mp4">
+      <video controls playsinline preload="none" poster="./assets/promo-poster-en.webp" aria-label="TaroBird product overview video" aria-describedby="video-desc">
+        <source src="./assets/tarobird-promo-en.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="small">On-screen text is in English. Music only, no narration. Also on <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a>.</p>
-    <p class="sr-only" id="video-desc">Video description: a 57-second overview with on-screen English text and music, no narration. Agents on several computers wait for your input; a task starts at your desk and finishes on your phone. Then: pick up a session in TaroBird with /resume; design an Agent Bus workflow and watch the handoffs; put your Bots in one group; a Superagent routes each task to the right model; replies you can explore, such as a chart; Bots hand work to each other and bring back results; every computer joins one private network; browse the web and write Markdown notes in Workbench; see and control another Mac. It ends on the TaroBird title, “Your agents. One conversation away.”, and github.com/cloveric/tarobird.</p>
+    <p class="sr-only" id="video-desc">Video description: a 66-second overview with music and no narration. Eight AI agents wait in eight separate terminal windows, then gather in one TaroBird list like contacts. A chat is dragged to the sidebar to keep it one click away. A task starts at the desk and is approved on the phone, in sync on both. Codex messages Antigravity for a check, and every word can be read in Bot Comms. Several computers join one network: Codex on the Mac mini sends a build to Claude on the Windows PC, and the test report comes back. A Team work canvas runs step by step, then conversations fill the screen side by side. It ends on “Open source.”, the TaroBird title and github.com/cloveric/tarobird.</p>
   </div>
 </section>
 
-<section id="how" class="flush">
+<section id="how">
   <div class="wrap">
-    <p class="eyebrow">Get started</p>
     <h2>Install on your computer, scan once with your phone</h2>
     <div class="steps">
-      <div class="step"><div class="n">01</div>
+      <div class="step"><div class="n">1</div>
         <h3>Install the desktop app</h3>
         <p>Install TaroBird on your Mac or Windows PC, make it your host, and create a Bot with an AI engine already installed on that computer.</p></div>
-      <div class="step"><div class="n">02</div>
+      <div class="step"><div class="n">2</div>
         <h3>Pair your phone</h3>
         <p>Open Add device on the computer to show a QR code, scan it with your phone, then confirm the 8-digit code on the computer.</p></div>
-      <div class="step"><div class="n">03</div>
+      <div class="step"><div class="n">3</div>
         <h3>Work from anywhere</h3>
         <p>Connect directly on the same Wi-Fi; when you are out, reach your computer through Tailscale, a relay server you run yourself, or your own Cloudflare Tunnel.</p></div>
     </div>
   </div>
 </section>
 
-<section id="features" class="flush">
-  <div class="wrap">
-    <p class="eyebrow">Features</p>
-    <h2>Several Bots, one conversation, every step visible</h2>
-    <p class="sub">Scan a QR code or enter a short code to connect your computer. Manage connections in Devices &amp; network, and preview files in separate tabs without leaving your chat.</p>
-    <div class="carousel">
-      <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Screenshots, use the arrow keys to scroll">
-        <img src="./assets/shots/en-US-02.webp" width="540" height="1173" loading="lazy" alt="One conversation, every screen: the same chat on a laptop and a phone. Start at your desk, pick it up on your phone.">
-        <img src="./assets/shots/en-US-03.webp" width="540" height="1173" loading="lazy" alt="Follow every step: in a phone chat, Codex finds why large uploads fail, shows the fix and adds a changelog line. Send a task, watch it run, get the result.">
-        <img src="./assets/shots/en-US-09.webp" width="540" height="1173" loading="lazy" alt="Bots work together: in a release-check group, Bots on this computer and on another computer each report on their part. They ask each other for help, on one computer or across computers.">
-        <img src="./assets/shots/en-US-04.webp" width="540" height="1173" loading="lazy" alt="Several Bots, one conversation: Claude Code and Codex plan a beta together. They split the work and check each other.">
-        <img src="./assets/shots/en-US-10.webp" width="540" height="1173" loading="lazy" alt="Every chat at a glance: Overview groups every conversation by host and state.">
-        <img src="./assets/shots/en-US-05.webp" width="540" height="1173" loading="lazy" alt="Reports, right on schedule: Codex charts this week's finished tasks and schedules a fresh chart every Friday. Ask once, get it every week.">
-        <img src="./assets/shots/en-US-06.webp" width="540" height="1173" loading="lazy" alt="Every task, one inbox: the message list with every Bot and conversation, on every device.">
-        <img src="./assets/shots/en-US-08.webp" width="540" height="1173" loading="lazy" alt="Your data stays home: no account, no ads, no analytics.">
-      </div>
-      <button class="car-btn next" type="button" aria-controls="gallery" aria-label="Next screenshots"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <div class="engines">
-      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span><span class="chip">OpenCode</span>
-    </div>
-    <p class="small">Install and sign in to a CLI on the computer that runs your Bots. In the desktop workspace, you can check for updates and install them for supported CLIs. TaroBird does not include model accounts or credits.</p>
-  </div>
-</section>
-
-<section id="agents-together" class="flush">
-  <div class="wrap">
-    <p class="eyebrow">Agents working together</p>
-    <h2>On one computer and across your computers</h2>
-    <p class="sub">Bots are not only for you to talk to. They can ask one another for help, hand off work and send results back, whether they run on the same computer or on different computers in your private network.</p>
-    <img class="agents-img" src="./assets/agent-network-en.webp" width="2560" height="1624" loading="lazy" alt="How Bots work together: on one computer, Bots message each other, share groups, run Teamwork workflows and take Superagent tickets; across computers, authorized Bots exchange tasks, files and results, join cross-host groups and receive delegated Superagent work">
-    <div class="agents-cols">
-      <div class="step">
-        <h3>On one computer</h3>
-        <p>Bots ask one another for help and hand back results, and every exchange is listed in the Bot Comms tab of the conversation workspace. Permissions are per direction; one click there lets every Bot on this host message every other one. Groups, Teamwork workflows and Superagent tickets are more ways to team up.</p>
-      </div>
-      <div class="step">
-        <h3>Across your computers</h3>
-        <p>You can authorize individual Bots or enable two-way messaging between two hosts. With two-way messaging on, ordinary Bots on either host can exchange tasks, files and results, including Bots you add later.</p>
-      </div>
-    </div>
-    <p class="small">Groups can include Bots from several hosts. A Superagent can delegate a ticket to another host with that host owner’s approval.</p>
-  </div>
-</section>
-
 <section id="download" class="band">
   <div class="wrap">
-    <p class="eyebrow">Download</p>
-    <h2>Downloads for supported platforms</h2>
-    <p class="sub"><span id="rel-line">Desktop and CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
-    <div class="downloads">
+    <div class="duo head">
+      <h2>Get TaroBird</h2>
+      <p class="rel"><span id="rel-line">Desktop and CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
+    </div>
+    <div class="duo downloads">
+      <div class="c1">
+      <p class="dl-group">On your computer</p>
       <div class="dl" data-os="mac"><span class="rec-tag">For you</span>
         <h3>macOS</h3>
         <p class="meta">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</p>
@@ -240,6 +299,15 @@ if(p)location.replace(p+location.search+location.hash)})();
         <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.12.2/TaroBird_1.12.2_x64-setup.exe">Download .exe</a>
         <span class="meta size" id="sz-win"></span>
       </div>
+      <div class="dl" data-os="server">
+        <h3>Server / headless host</h3>
+        <p class="meta">Run the host without a desktop window on a macOS, Windows or Linux computer or server (Node 22.12+).</p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/tarobird-1.12.2.tgz">Download CLI package</a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">Install guide</a></span>
+      </div>
+      </div>
+      <div class="c2">
+      <p class="dl-group">On your phone</p>
       <div class="dl" data-os="ios"><span class="rec-tag">For you</span>
         <h3>iPhone &amp; iPad</h3>
         <p class="meta">Free on the App Store (not available in mainland China).</p>
@@ -253,39 +321,23 @@ if(p)location.replace(p+location.search+location.hash)})();
         <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/TaroBird_1.12.2_android.apk">Download Android <span data-android>1.12.2</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
-      <div class="dl" data-os="server">
-        <h3>Server / headless host</h3>
-        <p class="meta">Run the host without a desktop window on a macOS, Windows or Linux computer or server (Node 22.12+).</p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/tarobird-1.12.2.tgz">Download CLI package</a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">Install guide</a></span>
       </div>
+    </div>
+    <div class="dl-foot">
       <div class="dl">
         <h3>All releases &amp; checksums</h3>
         <p class="meta">Find recent chats across hosts when sharing from your phone. On desktop, photo controls stay in place as you browse and fade when idle.</p>
         <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">Read the 1.12.2 release notes</a>
         <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">All releases</a></span>
       </div>
-    </div>
-    <div class="req"><b>Note:</b> The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</div>
-  </div>
-</section>
-
-<section id="data">
-  <div class="wrap">
-    <p class="eyebrow">Your data</p>
-    <h2>Your data stays with you</h2>
-    <div class="pillars">
-      <div class="pillar"><h3>No sign-up</h3><p>Devices pair with your host directly. No ads, no analytics.</p></div>
-      <div class="pillar"><h3>Stored on your host</h3><p>Conversations and files live only on your host and paired devices. Remote connections use TLS, and a VPS relay only forwards traffic.</p></div>
-      <div class="pillar"><h3>Open source</h3><p>The source code is public on GitHub under the AGPL-3.0 license.</p></div>
+      <div class="req"><b>Note:</b> The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="flush">
+<section id="faq">
   <div class="wrap">
-    <p class="eyebrow">FAQ</p>
-    <h2>Common questions</h2>
+    <h2>Questions and answers</h2>
     <div class="faq">
       <div class="qa" id="faq-what">
         <h3>What is TaroBird?</h3>
@@ -306,6 +358,13 @@ if(p)location.replace(p+location.search+location.hash)})();
     </div>
   </div>
 </section>
+
+<section class="sky day dawn">
+  <div class="wrap">
+    <h2>Ask tonight. Read the results in the morning.</h2>
+    <div class="cta"><a class="btn" href="#download">Get TaroBird</a><a class="ghost" href="https://github.com/cloveric/tarobird">View the source on GitHub</a></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -323,31 +382,61 @@ if(p)location.replace(p+location.search+location.hash)})();
 
 <script>
 (function(){
+  var d=document,q=function(s,r){return (r||d).querySelector(s)},qa=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   // Remember the language picked in the switcher; "/" follows it on later visits.
-  var ls=document.querySelectorAll('.lang-switch a'),i;
-  for(i=0;i<ls.length;i++)ls[i].addEventListener('click',function(){try{localStorage.setItem('tb-lang',this.getAttribute('data-lang'))}catch(e){}});
-  // Carousel: the arrow buttons move about one screenful; arrow keys, Home and End work on the focused strip.
-  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
-  function card(){var c=g.querySelector('img');return c?c.getBoundingClientRect().width+18:268}
-  function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
-  function by(x){g.scrollBy({left:x,behavior:'smooth'})}
-  function go(dir){var s=card();by(dir*Math.max(s,Math.floor(g.clientWidth/s)*s))}
-  pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
-  g.addEventListener('keydown',function(e){var k=e.key;
-    if(k==='ArrowRight')by(card());else if(k==='ArrowLeft')by(-card());
-    else if(k==='Home')g.scrollTo({left:0,behavior:'smooth'});else if(k==='End')g.scrollTo({left:g.scrollWidth,behavior:'smooth'});
-    else return;e.preventDefault()});
-  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
-  g.addEventListener('load',upd,true);upd();
-  // Platform: recommend its download card, and point the main button at its app.
+  qa('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}})});
+  // The bar turns white once the page moves off the top.
+  var nav=q('.nav');function bar(){nav.classList.toggle('on',window.scrollY>24)}
+  window.addEventListener('scroll',bar,{passive:true});bar();
+
+  // Screens are stacked images. Later ones load after the page, or just before they are needed.
+  function load(box){qa('img[data-src]',box).forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  function show(box,f){qa('img',box).forEach(function(i){var on=i.getAttribute('data-f')===String(f);
+    if(on&&i.hasAttribute('data-src')){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}
+    i.classList.toggle('on',on);if(on)i.removeAttribute('aria-hidden');else i.setAttribute('aria-hidden','true')})}
+  function near(el,fn,m){if(!('IntersectionObserver' in window))return fn(true);
+    new IntersectionObserver(function(e,o){e.forEach(function(x){if(fn(x.isIntersecting)===true&&x.isIntersecting)o.disconnect()})},{rootMargin:m||'0px'}).observe(el)}
+
+  // Hero: one task, moving between the computer and the phone.
+  var demo=q('#demo'),pc=q('.frames[data-dev=pc]',demo),ph=q('.frames[data-dev=ph]',demo),bs=qa('[data-step]',demo),pause=q('.pause',demo),
+      time=[3400,3000,4200,3600,4200],cur=1,timer=0,seen=false,held=calm;
+  function step(n){cur=n;var b=bs[n-1];
+    bs.forEach(function(x,i){if(i===n-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current');x.classList.toggle('past',i<n-1)});
+    demo.style.setProperty('--t',time[n-1]+'ms');
+    show(pc,b.getAttribute('data-d'));show(ph,b.getAttribute('data-p'));
+    qa('.tap',demo).forEach(function(t){t.classList.toggle('go',t.getAttribute('data-on')===String(n))});go()}
+  function go(){clearTimeout(timer);var run=seen&&!held&&!d.hidden;demo.classList.toggle('playing',run);
+    if(run)timer=setTimeout(function(){step(cur%5+1)},time[cur-1])}
+  function hold(h){held=h;pause.setAttribute('aria-pressed',h?'true':'false');go()}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){hold(true);step(i+1)})});
+  pause.addEventListener('click',function(){hold(!held)});
+  d.addEventListener('visibilitychange',go);
+  near(demo,function(v){seen=v;go()});
+  if(calm){hold(true);step(3)}
+  window.addEventListener('load',function(){load(demo)});
+
+  // Contacts: click a name in the real window, or an engine below it.
+  var box=q('#contacts'),pick=qa('[data-bot]');
+  if(!calm)box.classList.add('hint');
+  pick.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-bot');box.classList.remove('hint');
+    show(q('.frames',box),k);pick.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bot')===k?'true':'false')})})});
+  near(box,function(v){if(v)load(box);return v},'400px');
+
+  // Team work runs once when it comes into view.
+  var team=q('#team');near(team,function(v){if(v)load(team);return v},'400px');
+  near(team,function(v){if(!v)return;if(calm){show(team,5);return true}
+    [2,3,4,5].forEach(function(f,i){setTimeout(function(){show(team,f)},900+i*1300)});return true},'-35% 0px');
+
+  // Platform: recommend its download, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
-  var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
+  var rec=os&&q('.dl[data-os="'+os+'"]');if(rec)rec.classList.add('rec');
   if(os==='android'||os==='ios'){
-    var cta=document.getElementById('cta-main');
+    var cta=q('#cta-main');
     cta.textContent=cta.getAttribute('data-'+os);
-    cta.href=document.getElementById('cta-'+os).href;
-    document.getElementById('cta-ios').hidden=true;
-    document.getElementById('cta-android').hidden=true;
+    cta.href=q('#cta-'+os).href;
+    q('#cta-ios').hidden=true;
+    q('#cta-android').hidden=true;
   }
 })();
 </script>

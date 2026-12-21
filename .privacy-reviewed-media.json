@@ -2,25 +2,95 @@
   "format": 1,
   "entries": [
     {
-      "path": "assets/agent-network-en.webp",
-      "sha256": "a4dadb11eb1817c1e69f642858e011f3fe85e9f41ccf6fd2e212af90b19ab0c9",
+      "path": "assets/bird.webp",
+      "sha256": "114deaf65cc6f88f64f50f7fc39dc9c34c6fd8fe91f751463a8f37f44dfacd8c",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-30 homepage review: WebP (quality 85) conversion of the reviewed Agents-together diagram (authored illustration with fictional hosts), compared with its PNG source. No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/agent-network-ja.webp",
-      "sha256": "f51e63eca65f23a0525cd87cf780f6ada90f293ce0e880d6421a19fd62949447",
+      "path": "assets/brand/antigravity.svg",
+      "sha256": "49eb7c05ff20684d1b2d8709a1e1ef6f845daeed964ee1f7f32b2ac8c3585769",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-30 homepage review: WebP (quality 85) conversion of the reviewed Agents-together diagram (authored illustration with fictional hosts), compared with its PNG source. No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/agent-network-zh.webp",
-      "sha256": "a4538f7e96e410be79c7fe58f0463d6d15c16fa0e1a0deb4cac589e19d368589",
+      "path": "assets/brand/claude.svg",
+      "sha256": "8e63e8d2f553c41ed3ab240d4a1f086ae7e4e87e9ade8b66c8b1f819d27eda47",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-30 homepage review: WebP (quality 85) conversion of the reviewed Agents-together diagram (authored illustration with fictional hosts), compared with its PNG source. No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/deepseek.svg",
+      "sha256": "c029c47e7e1189ed4a5b1affe1c0e081e0dacdffbc1824310355a84348a397c9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/kimi.svg",
+      "sha256": "668c1c41a19f02abe6025e506126059ec884dbd291d1bfdf7cd8ac8213a54e10",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/omp-color.svg",
+      "sha256": "d66cd359fe20f0fe8768082dfa741ee85fadd1d28145b5d2cf9d2243625265e9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/openai.svg",
+      "sha256": "85210174d1b405ce2bb2c37c29b706f7f503538fcf4a6dc2eef716b701fc0515",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/opencode.svg",
+      "sha256": "8fb1cffb7171c85d4c12a8219250f31a397e316b53e94ca14c171452eb3efed7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/brand/pi.svg",
+      "sha256": "f3d267fcef20d39070cd899a69a3644477fda23bd8ab1dfcdbb052d1578bc998",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed public product logo used to name the supported CLI. No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/fonts/bricolage-bold.woff2",
+      "sha256": "acc164465b2e31257e8a67357922c643d8c9c6f1b9c7737477286419f3b1dbf4",
+      "reviewer": "claude",
+      "method": "generated-from-reviewed-source",
+      "note": "Subset of a public SIL OFL typeface built by scripts/subset-fonts.py; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
+    },
+    {
+      "path": "assets/fonts/instrument-bold.woff2",
+      "sha256": "b0750ea18f031cf5d8300e15472148047cd2cf884884ddb781d79158624beb1a",
+      "reviewer": "claude",
+      "method": "generated-from-reviewed-source",
+      "note": "Subset of a public SIL OFL typeface built by scripts/subset-fonts.py; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
+    },
+    {
+      "path": "assets/fonts/instrument-regular.woff2",
+      "sha256": "f7cc4673f003895632bbf015c6ce5c50ca43d9eb0ee1fd10cccacec1725190ae",
+      "reviewer": "claude",
+      "method": "generated-from-reviewed-source",
+      "note": "Subset of a public SIL OFL typeface built by scripts/subset-fonts.py; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
+    },
+    {
+      "path": "assets/fonts/tb-display-zh.woff2",
+      "sha256": "0983bce10909b71abfe6b2184982c837395779454b3809bd0f4142c2fbae7986",
+      "reviewer": "claude",
+      "method": "generated-from-reviewed-source",
+      "note": "Subset of a public SIL OFL typeface built by scripts/subset-fonts.py; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
     },
     {
       "path": "assets/google-play-en.png",
@@ -44,172 +114,669 @@
       "note": "Official Google Play badge (zh-cn) from play.google.com. Visually inspected the original PNG; it contains the localized store label and logo."
     },
     {
-      "path": "assets/shots/en-US-02.webp",
-      "sha256": "b5b16206eb8cdc24f12bc904327b69312730b94ba87b69e9cdc167f249bc55c9",
+      "path": "assets/og-en.jpg",
+      "sha256": "87ec9ea2577ed0fa089a47a852a490fac988e5f72548c3b84a51c38b5fb8af6c",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed social card for the 2026-12-22 homepage: screenshot of the page's own first screen with fictional demo conversations. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-03.webp",
-      "sha256": "47554674c7645a93bfa68d5734a7427adc8de39d7a91efc9163f18f3cfcbacc3",
+      "path": "assets/og-ja.jpg",
+      "sha256": "3baad7d73df227548bb84db747155dadd34fa16af21db079803b53e88bbffec4",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed social card for the 2026-12-22 homepage: screenshot of the page's own first screen with fictional demo conversations. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-04.webp",
-      "sha256": "a068250da88b7bac4b02b378ee491719a2906c08803f73530cca8f11884fe877",
+      "path": "assets/og-zh.jpg",
+      "sha256": "1fe90d10a7f37cce3798dfdffd60efbe351e612a1f22d8025e3128512ddfc97e",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed social card for the 2026-12-22 homepage: screenshot of the page's own first screen with fictional demo conversations. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-05.webp",
-      "sha256": "08f4eac9c65a71472f7eab70e15b3041fb5682d239f6d774e2aa4f843f2b896f",
+      "path": "assets/promo-poster-en.webp",
+      "sha256": "1b0a753fba8d53507aed5faa570ab98894f08858909b648ecf02df00ddd5eb7b",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed 66 s product film (music and on-screen text only) and its poster, recorded from disposable demo Hubs with fictional data; same film as the public GitHub README. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-06.webp",
-      "sha256": "ea0e8c9e7307acc8eb5f83ced00b53d691ecd083026a615e556bfd111ed431f0",
+      "path": "assets/promo-poster-zh.webp",
+      "sha256": "c311d6b36f752d3be6d0124844279ec6dc4f29863473b3f6f76df396739b1a16",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed 66 s product film (music and on-screen text only) and its poster, recorded from disposable demo Hubs with fictional data; same film as the public GitHub README. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-08.webp",
-      "sha256": "eeb69f74eb63c78e012283c1514d0302bd4b5e15bbbf30f4e0f064a1f634d666",
+      "path": "assets/sky/clouds.webp",
+      "sha256": "7ff09db5596f04fb9bc33362d8c6f09e94f95df5b81898487f49d8c2664cee62",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-09.webp",
-      "sha256": "62332ec592ab424362fc1353c47f4a50043b7e0071ea8afdedfab2fbc836c126",
+      "path": "assets/sky/day-m.webp",
+      "sha256": "cbb941d9dca7b137148c72fb4d0f2ca2634792cda3d0ea9bb9c5b2fe8032f28c",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/en-US-10.webp",
-      "sha256": "a67bdc6550c7c26f4bc1d795a8536980f7f01f5623590b9c201b48bab3cca113",
+      "path": "assets/sky/day.webp",
+      "sha256": "8c7fa37e33978e285153028c6df76ac1c38255212b39992210f33893eb2511c1",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-02.webp",
-      "sha256": "a0c54f5373e14d82f763bb7ca1e5e247dfd757cbbe5ce659510e9b1663f70ab8",
+      "path": "assets/sky/dusk-m.webp",
+      "sha256": "ad1df0e9f79392fe5c2da26486a4f4804289912b24832e0ac941e53dfdcf3635",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-03.webp",
-      "sha256": "7395097ba7d58ca6136d024e9303743d8423bf61fd44dda5426c4c460104a5fc",
+      "path": "assets/sky/dusk.webp",
+      "sha256": "87af8cb09c8d99ac4e9cf4cf6efd7d2fec4921444e84b0be2fd7092224a0e163",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-04.webp",
-      "sha256": "9e71853d128741fd90cb633e32f67ea502d099e449c89b0109f50598674eb5e3",
+      "path": "assets/sky/night-m.webp",
+      "sha256": "aa56e500b93f0130a5698a1865f4ed0680d1275d10fc5a5ec6c8279138e0b89f",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-05.webp",
-      "sha256": "2da5a896101fccb1f999fe6acd33ba1cda9d9cddedbd80c988bc2e449c2e649c",
+      "path": "assets/sky/night.webp",
+      "sha256": "9be5d8c304e6f4913eeca5b36fc4fee42f6b73ceab304f7b578c83c2c568d78b",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed website artwork for the 2026-12-22 homepage: AI-generated fictional seaside town, clouds and TaroBird mascot. No real place, person or text. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-06.webp",
-      "sha256": "7578007413148cde360ab71dd4dc54408f15ce9bfb4fddbf321f3db51255965b",
+      "path": "assets/tarobird-promo-en.mp4",
+      "sha256": "c53cfc016e6708d7decd5edae6469f36e02e7426cc5f74ffade93230f7a48dc8",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed 66 s product film (music and on-screen text only) and its poster, recorded from disposable demo Hubs with fictional data; same film as the public GitHub README. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-08.webp",
-      "sha256": "8ecfa4aaf25cf0fd802ba91b855557e86bf7fb185237444ba647a1ce222b67da",
+      "path": "assets/tarobird-promo-zh.mp4",
+      "sha256": "7935201223592bb4ff86014c01043d716ffb33a5cd2d1ee08b693abb2f88d9e7",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed 66 s product film (music and on-screen text only) and its poster, recorded from disposable demo Hubs with fictional data; same film as the public GitHub README. No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-09.webp",
-      "sha256": "14ddcc90eaa33da1dd0eff9744458b9a4876550509a6650c4aff64af3049b28e",
+      "path": "assets/ui/en/board.webp",
+      "sha256": "58e4d8eeb36ecbfd4ae8b8beb26c5395b404a20a38f1730c243aed6d638565d8",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/ja-JP-10.webp",
-      "sha256": "fccc92c4c7e53307724017227f5a9cf38a53d6ffb94fa5fc796fb6be6c8cefc7",
+      "path": "assets/ui/en/bot-agy.webp",
+      "sha256": "36ae111b79e092902637a00941e8f8f9c94c8ddeddc6c7a4677f2145b7238d78",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-02.webp",
-      "sha256": "2e7a13ae0d03c48d3290e00cfdd7e4f7ec2a12fd427e6eee3aaa5525a011f6f2",
+      "path": "assets/ui/en/bot-claude.webp",
+      "sha256": "9b1a854dfa6c72ec1c532f25b426c59098408301e8de75dcf1d665b89987957a",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-03.webp",
-      "sha256": "42c72f6838860d39287246af9e400f3560a4bb2b43aa13339eed6ee2c28252b9",
+      "path": "assets/ui/en/bot-codex.webp",
+      "sha256": "359b69d8a8eff447f5b8801880adfff58a9d159e532532d903ba8ecf52855e9f",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-04.webp",
-      "sha256": "b9cb3c017e888db6928df1887a29aca23e37ae12acb83417084e8054eec299b9",
+      "path": "assets/ui/en/bot-deepseek.webp",
+      "sha256": "0eeaab3fb4cd7756259f0590537d7c226d620dac91c1e8cd78b6c458d3164e6b",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-05.webp",
-      "sha256": "3791e4577cab3ad296c74c92f3bc2a7bd60c305fae87b8a2b3be1c5eb5024b07",
+      "path": "assets/ui/en/bot-kimi.webp",
+      "sha256": "5b36c39d37792f1d216b3f94b3121ce927db76305802a776149d6cff5257d55f",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-06.webp",
-      "sha256": "ff1b12307760b757984df47a1ffbeabaf305f9b473740f582b45fee13f086364",
+      "path": "assets/ui/en/bot-omp.webp",
+      "sha256": "728215d42f21823727ad137478386a099607804e2d92170fd136b3c1b80b74a3",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-08.webp",
-      "sha256": "c35a7c8153cf776fd37f8e7d19a62183a9548d06d26dbc9457e86efe78ab7564",
+      "path": "assets/ui/en/bot-opencode.webp",
+      "sha256": "cb0215d3181852eb8f55f99c2599babd2de8885dc41cb84d7fc6ab73bcbb55cd",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-09.webp",
-      "sha256": "2d789fea9267775257b55bc17b6b9804d470041a4736be49df0697dd7426b4b2",
+      "path": "assets/ui/en/bot-pi.webp",
+      "sha256": "0f0e8a939afc6760c0cc4696cdf1627a651236c71a362dbfc10ebb7b77a6f72f",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
-      "path": "assets/shots/zh-Hans-10.webp",
-      "sha256": "918b723b16b52a999b7fa41e9e55cbd52acb8e30effe9a7bca414c20947567af",
+      "path": "assets/ui/en/bots.webp",
+      "sha256": "04bc30229b1eea5f46d6bf1bb9fe444c7fa59b61bfc579e60caaa5114639812e",
       "reviewer": "claude",
       "method": "visual-review",
-      "note": "Reviewed website artwork for the 2026-11-29 Japanese homepage: phone-frame screenshots re-made from TaroBird 1.7.0 with disposable demo Hubs and fictional data (review sheets per locale, OCR), and the Agents-together diagram (authored illustration with fictional hosts). No personal account, device, chat, path, address or credential data."
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/desk-1.webp",
+      "sha256": "d580cb878d90fbc11d535121dabdc6ce169d59f884238670081c1d3dcf4e6ef2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/desk-2.webp",
+      "sha256": "8fbe4c6c2391cd65e8d59ad740317d768e4eb66ef98bb200540545a34a9e6657",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/desk-3.webp",
+      "sha256": "f87c02c5e8b2f1d2c86f54ceff27f747e8418049ba3ef2a8eef33f0797adb3c0",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/desk-4.webp",
+      "sha256": "4e9c9cf6d6b172f16c6eb3b672a349034a80c630f6dc285b31484bc76e2cc1cc",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/desk-5.webp",
+      "sha256": "20b0980e28e26ba81c2ac1cc1e14a2866b89f3dfe18fff91a66ddaec09ae4ef2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/net-mac.webp",
+      "sha256": "a0b6d1fc141b5bfc77e478be3aadcf3e2c24fda72e3ebebb1f8e492bb141c5ac",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/net-win.webp",
+      "sha256": "072f9172990cf958a3401be41fa2f51d524f0e3fc87ab853c768036c771e7717",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/phone-1.webp",
+      "sha256": "beeb37f121fa034418c66b75cca7c2a615720e5fe5a91a263cff02ecc0608d54",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/phone-3.webp",
+      "sha256": "5610b9c0766c81c80ce88aa4f1a210e4c9aa12048f7d1f70725ce31aceea8776",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/phone-4.webp",
+      "sha256": "8595e6a3268f1514fc9d4e704ffc45ddafac0be834191cc0d81f6308aa5d629c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/phone-5.webp",
+      "sha256": "d0f3ed8689e858c0c649f442179df9f0a14f944204f57c9d4e194a5ec2d30431",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/phone-bots.webp",
+      "sha256": "a31918d69811c5535a7e3ab28bc0320ed580610d21780829d5fb2924f3820719",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/team-1.webp",
+      "sha256": "c438834114d277b15f60b5669b2a6b2407ea99e38cfadc8ce7b0c715cdc8c6cd",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/team-2.webp",
+      "sha256": "75ef7598fa17418c672c6178ceb589741b1076c49ecf1172019fe8cce84920d7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/team-3.webp",
+      "sha256": "3e649f499f0f83d67ad87fcfb7dbf2c3c98e77fda2c488699f119c118bf7f7f2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/team-4.webp",
+      "sha256": "a07aa0ff7cf4eeca3120c02126327f1219baefc4d030e3b219989e71ca017b98",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/en/team-5.webp",
+      "sha256": "e2e92ca69b53ee23ad7e16e18aaa335ff91f0431f62ffc8a9abef538a7e55ee4",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/board.webp",
+      "sha256": "2ccc99dfb7b7d0413cdd0fd227360954154271fa9ec9be56c99901d32b5014f4",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-agy.webp",
+      "sha256": "aa9b63a49decefbc7b6926def345eb02d6878d7db95d513813922aae9996c932",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-claude.webp",
+      "sha256": "be9b355e12a48a863f5335cf942d0f30532b7f182934930b940f0c4749935f2d",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-codex.webp",
+      "sha256": "2a3ab597cb9175e16b3c3a3121334b9e7cdb51ffe707ff819d9ec53529541ff8",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-deepseek.webp",
+      "sha256": "e5b78cf5da6ba56950d88992990ca91c1b389d75d9d0db718260c63336c480f1",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-kimi.webp",
+      "sha256": "fdc02241cd42cd24c27baa138ef953e9b71905402c54c1e2ab12a658a7fd681f",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-omp.webp",
+      "sha256": "4460548e3325f55321093ae2525223d5d14eed1d3a97d8e1952a7ed525f91163",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-opencode.webp",
+      "sha256": "5a570294a2d4f02c0c1a80d3324e643392f6975f3fc577297d1c117af073cccf",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bot-pi.webp",
+      "sha256": "0ffbe3b01c7c1d56209924ea17ce6dd2d3a461022eea5e970e32132b96e2c557",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/bots.webp",
+      "sha256": "a7b38c55fdc24ba7759ad1e85227f563018bab4bd9467ea1e03b4d7700499bb1",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/desk-1.webp",
+      "sha256": "66d41335261a437e0bc6692705c8be70ea4e7b7a4ee6b479133ec4d12af33338",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/desk-2.webp",
+      "sha256": "e0b96a34e584b204c96f9a5fa90b111bd571e60da62f225cbc91705b6d546987",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/desk-3.webp",
+      "sha256": "f85c6c8d5a0c8aa1ba304e2701911ed8aeb49d83d044c99acb642eca737413da",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/desk-4.webp",
+      "sha256": "cdfd0b70bbdab9d9659f6d22b3360336d09420d2f840b18749b033ab66bc5ad6",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/desk-5.webp",
+      "sha256": "38af9e9deddf1e8422d8f9919f22a5ee78e67ee2d0677af3b1e4525cb1511532",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/net-mac.webp",
+      "sha256": "9f2a94e9ba5889278f7c2d78c2a63d310df82e2e7910b27ec2c37998783fa77d",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/net-win.webp",
+      "sha256": "a65b010b947ed94b0aa1bac783fb2acdb8eb31af3b90ffdd39620092256f2b6b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/phone-1.webp",
+      "sha256": "6f65ee3e7a05a5be91258c877ca14e9070ff7f152a34e15299ba9f7376f84727",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/phone-3.webp",
+      "sha256": "a7b45f43136246177c7656f64c5a9d5b09f43ed9423bb47adf20fb4a3405adf5",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/phone-4.webp",
+      "sha256": "cf424783dc39fc4bc6bf2e7f481cc064cc1f00a131810dbf8588164f045bb3db",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/phone-5.webp",
+      "sha256": "29636a7b246bc9b7b0fef1fc25a6db1e455b5672a376be2083193a37d79c0364",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/phone-bots.webp",
+      "sha256": "6e88030a14cee2079102529b7395c457a2485cfe6cc35d86539c2df05eb6bef3",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/team-1.webp",
+      "sha256": "d1254df686b4593517b349c9702f970482353b634140f30278d759399938df18",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/team-2.webp",
+      "sha256": "fd1e0a57f15bb7ff70fc127fd8b03e4a1a313932970d981f41cbb762211ff63a",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/team-3.webp",
+      "sha256": "f77c55922b13bb3d2552b834fc8362e6e55abf481d316c8bda8a7b7d8013ecb4",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/team-4.webp",
+      "sha256": "c7a7ca77f9579520a3b989756d91270c45160da3df0ad65e716096d5b4e2d036",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/ja/team-5.webp",
+      "sha256": "4927f879702d37aa7f254849bd28144423c4ee425ebd6540117454e37e4c2673",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/board.webp",
+      "sha256": "10a29a0d3266538e93bc7b13be75cb5a8d66bcc5eb7da0948130168bfa86216a",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-agy.webp",
+      "sha256": "7c60df3458da4b0aa276d1d8f932d71231446a7c0fbfeecd2fe82bec11c0a470",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-claude.webp",
+      "sha256": "c7b1c317642aee3f663b31de706bf9d2c083d15d33a10931d411da440b6368b7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-codex.webp",
+      "sha256": "2063860da6fb104dcf8fe30c3671e65b93c33b3706efc81691b6c78d56d16898",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-deepseek.webp",
+      "sha256": "ebee5b7f62a1617f8795ba6c98173d93bb935a3e385bd4e8b85de1101c7164f8",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-kimi.webp",
+      "sha256": "2ba8277fcf381214a89855189a0ddef2168a855ff8b4c160634f51b474d48e8c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-omp.webp",
+      "sha256": "067a031b1a3b6cdc2ea64b0d08fac07bf698829c8c7ac4ee9a336f8c9ebdd559",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-opencode.webp",
+      "sha256": "d516aa63ac13aa48b7711af315ab5d84608d5cfed93c2f533d079ac8f8403946",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bot-pi.webp",
+      "sha256": "6020cd8c132d14b4baf9d1ba3953867fee80f88e576461c9700b40ae1c8fa9af",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/bots.webp",
+      "sha256": "78f764d48d2d663ba77066a310b1fee180f9cd6137a310f7c406ab0a06e09e31",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/desk-1.webp",
+      "sha256": "2bae971eb43a34f71b37877954a7ee4adc7d28d8ea5cc0303682d4930b77643b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/desk-2.webp",
+      "sha256": "f290dce17f54f3d001bd96a3903de8bdbcaea778f692389a9d5c26a3f1206b53",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/desk-3.webp",
+      "sha256": "031971f690cd97ccc6cac423617b002198e6ef9b82aef5faaaf726da57899ec7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/desk-4.webp",
+      "sha256": "455473bd579369b39d283a4c7fb9bfb51c2485e13fa7ba970b63e6844f555ca6",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/desk-5.webp",
+      "sha256": "c77410738a5cae4d1446d0c4fd2f94a0294ed67674e538818c3984dcd0e52f36",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/net-mac.webp",
+      "sha256": "6dfffd0443a7a31e4c2937c58136040fa21b4c02f62949391ecb49be104dc913",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/net-win.webp",
+      "sha256": "dbe697743c7840253bdbf2fa2328616ccca18acfa6c89ab3ab993df6cdc87142",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/phone-1.webp",
+      "sha256": "7ba2f2210eacd0bd97db80b728a2bc27d21a30a1d49e557eb2a3a4711b70b2dd",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/phone-3.webp",
+      "sha256": "0750c8aa894fc97afcf2deb2c4a295fb057d20385629e434e1ee04004197175c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/phone-4.webp",
+      "sha256": "729b720d0bdd6637248cdd360f54f349b6d50360e7a07a76c8595e8c9a45063b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/phone-5.webp",
+      "sha256": "55cb53429899e594fa2f359d640b94cbf207b34143b22a8acff8de0ff395cf23",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/phone-bots.webp",
+      "sha256": "10198091db768f7898eef52742df7bbc26a3bfee9939fa2869689c1ef85d621d",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/team-1.webp",
+      "sha256": "727dcf963f462a37811f0c6fb931fa5c902ee1fdddcbcea07716cdcca605c3a9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/team-2.webp",
+      "sha256": "af06153cf5458fa8ca6a531b9ed3b3ffc923cf9a8b9e002375e549bdda273cf9",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/team-3.webp",
+      "sha256": "b67a086db3384761ea827a5fe0b1bcae1d95202d2b61af767976c077f421d316",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/team-4.webp",
+      "sha256": "0f25252145ae317ccf2a144e67eff708c2da7d3407e56375e7e158e2ec946e79",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/ui/zh/team-5.webp",
+      "sha256": "1e4c29af934f87e7cd36eb84c1301d61527b99bbf55fc69498daf9645fed8462",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-22 homepage: real TaroBird UI rendered from a disposable demo Hub with fictional conversations (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
       "path": "favicon.ico",
