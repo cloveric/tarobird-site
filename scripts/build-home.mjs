@@ -34,6 +34,7 @@ const PAGES = {
 };
 const APP = {
   version: '1.12.2',
+  androidVersion: '1.12.2',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.tarobot.client',
@@ -116,6 +117,7 @@ function build(k, src) {
     .replace(/<!--only:(en|zh|ja)-->\n?([\s\S]*?)<!--\/only-->\n?/g, (_, only, body) => (only === k ? body : ''));
   html = pickSpans(html, k)
     .replaceAll('{{version}}', APP.version)
+    .replaceAll('{{androidVersion}}', APP.androidVersion)
     .replace(/\{\{en:(.*?)\|zh:(.*?)\|ja:(.*?)\}\}/gs, (_, en, zh, ja) => ({ en, zh, ja })[k])
     .replace(/\{\{cur:(en|zh|ja)\}\}/g, (_, c) => (c === k ? ' aria-current="page"' : ''))
     .replace(/\{\{(root|lang|shot|sub)\}\}/g, (_, v) => p[v])
