@@ -226,18 +226,18 @@ if(p)location.replace(p+location.search+location.hash)})();
   <div class="wrap">
     <p class="eyebrow">Download</p>
     <h2>Downloads for supported platforms</h2>
-    <p class="sub"><span id="rel-line" data-latest="Desktop, CLI and Android APK · v{v}">Desktop, CLI and Android APK · v1.12.2</span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
+    <p class="sub"><span id="rel-line">Desktop and CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
     <div class="downloads">
       <div class="dl" data-os="mac"><span class="rec-tag">For you</span>
         <h3>macOS</h3>
         <p class="meta">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_aarch64.dmg">Download .dmg</a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/macos-tarobot-v1.12.2/TaroBird_1.12.2_aarch64.dmg">Download .dmg</a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag">For you</span>
         <h3>Windows</h3>
         <p class="meta">64-bit installer. Not code-signed yet: if SmartScreen appears, choose More info → Run anyway.</p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_x64-setup.exe">Download .exe</a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.12.2/TaroBird_1.12.2_x64-setup.exe">Download .exe</a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag">For you</span>
@@ -250,7 +250,7 @@ if(p)location.replace(p+location.search+location.hash)})();
         <h3>Android</h3>
         <p class="meta">The version available on Google Play depends on review and rollout.</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_android.apk">Download Android 1.12.2 APK</a> · <a href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/TaroBird_1.12.2_android.apk">Download Android <span data-android>1.12.2</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
@@ -262,8 +262,8 @@ if(p)location.replace(p+location.search+location.hash)})();
       <div class="dl">
         <h3>All releases &amp; checksums</h3>
         <p class="meta">Find recent chats across hosts when sharing from your phone. On desktop, photo controls stay in place as you browse and fade when idle.</p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">Read the 1.12.2 release notes</a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">All releases</a></span>
+        <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">Read the 1.12.2 release notes</a>
+        <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">All releases</a></span>
       </div>
     </div>
     <div class="req"><b>Note:</b> The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</div>
@@ -349,17 +349,36 @@ if(p)location.replace(p+location.search+location.hash)})();
     document.getElementById('cta-ios').hidden=true;
     document.getElementById('cta-android').hidden=true;
   }
-  // Point the buttons at the newest release (static 1.12.2 links stay if this fails).
-  function mb(b){return (b/1048576).toFixed(0)+' MB'}
-  fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
-    if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
-    var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
-    Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
-      var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
-    var line=document.getElementById('rel-line');
-    if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
-  }).catch(function(){});
 })();
+</script>
+<script type="module">
+import { downloads } from './scripts/downloads.mjs';
+const api = 'https://api.github.com/repos/cloveric/tarobird/releases';
+async function get(suffix) {
+  const r = await fetch(api + suffix);
+  if (r.ok) return r.json();
+}
+// Keep the complete static index if GitHub throttles either read or a release is incomplete.
+try {
+  const [latest, channels] = await Promise.all([get('/latest'), get('?per_page=8')]);
+  const index = downloads(latest, channels, '1.12.2', '1.12.2');
+  if (index) {
+    for (const [key, file] of Object.entries(index.files)) {
+      document.getElementById('dl-' + key).href = file.url;
+      const label = document.getElementById('sz-' + key);
+      if (label) label.textContent = (file.size / 1048576).toFixed(0) + ' MB';
+    }
+    if (index.files.apk) document.getElementById('apk-sums').href = index.files.apk.sums;
+    document.getElementById('release-sums').href = index.sums;
+    document.querySelectorAll('[data-desktop]').forEach(el => el.textContent = index.version);
+    document.querySelectorAll('span[data-android]').forEach(el => el.textContent = index.android);
+    document.querySelectorAll('.hero-release,.release-notes').forEach(el => {
+      el.href = index.notes;
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute('aria-label').replace('1.12.2', index.version));
+      el.firstChild.nodeValue = el.firstChild.nodeValue.replace('1.12.2', index.version);
+    });
+  }
+} catch { /* The static links also work offline or without JavaScript. */ }
 </script>
 </body>
 </html>

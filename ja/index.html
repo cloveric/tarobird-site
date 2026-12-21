@@ -218,18 +218,18 @@
   <div class="wrap">
     <p class="eyebrow">ダウンロード</p>
     <h2>対応プラットフォーム向けダウンロード</h2>
-    <p class="sub"><span id="rel-line" data-latest="デスクトップ版、CLI、Android APK · v{v}">デスクトップ版、CLI、Android APK · v1.12.2</span> <a class="star" href="https://github.com/cloveric/tarobird">★ GitHub でスターを付ける</a></p>
+    <p class="sub"><span id="rel-line">デスクトップ版と CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ GitHub でスターを付ける</a></p>
     <div class="downloads">
       <div class="dl" data-os="mac"><span class="rec-tag">おすすめ</span>
         <h3>macOS</h3>
         <p class="meta">Apple シリコン（M シリーズ）· macOS 13 以降 · Apple の公証済み</p>
-        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_aarch64.dmg">.dmg をダウンロード</a>
+        <a class="go" id="dl-mac" href="https://github.com/cloveric/tarobird/releases/download/macos-tarobot-v1.12.2/TaroBird_1.12.2_aarch64.dmg">.dmg をダウンロード</a>
         <span class="meta size" id="sz-mac"></span>
       </div>
       <div class="dl" data-os="win"><span class="rec-tag">おすすめ</span>
         <h3>Windows</h3>
         <p class="meta">64 ビット版インストーラー。まだコード署名されていないため、SmartScreen が表示された場合は「詳細情報 → 実行」を選んでください。</p>
-        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_x64-setup.exe">.exe をダウンロード</a>
+        <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.12.2/TaroBird_1.12.2_x64-setup.exe">.exe をダウンロード</a>
         <span class="meta size" id="sz-win"></span>
       </div>
       <div class="dl" data-os="ios"><span class="rec-tag">おすすめ</span>
@@ -242,7 +242,7 @@
         <h3>Android</h3>
         <p class="meta">Google Play で入手できるバージョンは、審査と段階的な配信の進み具合によって異なります。</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-ja.png" width="646" height="250" alt="Google Play で入手"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/TaroBird_1.12.2_android.apk">Android 1.12.2 の APK をダウンロード</a> · <a href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/TaroBird_1.12.2_android.apk">Android <span data-android>1.12.2</span> の APK をダウンロード</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       <div class="dl" data-os="server">
@@ -254,8 +254,8 @@
       <div class="dl">
         <h3>すべてのリリースとチェックサム</h3>
         <p class="meta">スマホから共有するときに、ホストをまたいで最近の会話を探せます。デスクトップの画像操作ボタンは、画像を切り替えても位置が変わらず、操作を止めると消えます。</p>
-        <a class="go" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">1.12.2 のリリースノートを見る</a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">すべてのリリース</a></span>
+        <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">1.12.2 のリリースノートを見る</a>
+        <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">すべてのリリース</a></span>
       </div>
     </div>
     <div class="req"><b>ご注意：</b> スマートフォンとタブレットの App は単体では使えません。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使うため、先にホストを用意してから、スマートフォンをペアリングしてください。ペアリング済みのブラウザからは、ホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>も使えます。</div>
@@ -341,17 +341,36 @@
     document.getElementById('cta-ios').hidden=true;
     document.getElementById('cta-android').hidden=true;
   }
-  // Point the buttons at the newest release (static 1.12.2 links stay if this fails).
-  function mb(b){return (b/1048576).toFixed(0)+' MB'}
-  fetch('https://api.github.com/repos/cloveric/tarobird/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
-    if(!rel||!rel.assets) return; var v=(rel.tag_name||'').replace(/^v/,'');
-    var map={mac:/_aarch64\.dmg$/,win:/_x64-setup\.exe$/,apk:/_android\.apk$/,cli:/^tarobird-[\d.]+\.tgz$/};
-    Object.keys(map).forEach(function(k){var a=rel.assets.filter(function(x){return map[k].test(x.name)})[0];if(!a)return;
-      var el=document.getElementById('dl-'+k);if(el)el.href=a.browser_download_url;var s=document.getElementById('sz-'+k);if(s)s.textContent='v'+v+' · '+mb(a.size)});
-    var line=document.getElementById('rel-line');
-    if(line&&v) line.textContent=line.getAttribute('data-latest').replace('{v}',v);
-  }).catch(function(){});
 })();
+</script>
+<script type="module">
+import { downloads } from '../scripts/downloads.mjs';
+const api = 'https://api.github.com/repos/cloveric/tarobird/releases';
+async function get(suffix) {
+  const r = await fetch(api + suffix);
+  if (r.ok) return r.json();
+}
+// Keep the complete static index if GitHub throttles either read or a release is incomplete.
+try {
+  const [latest, channels] = await Promise.all([get('/latest'), get('?per_page=8')]);
+  const index = downloads(latest, channels, '1.12.2', '1.12.2');
+  if (index) {
+    for (const [key, file] of Object.entries(index.files)) {
+      document.getElementById('dl-' + key).href = file.url;
+      const label = document.getElementById('sz-' + key);
+      if (label) label.textContent = (file.size / 1048576).toFixed(0) + ' MB';
+    }
+    if (index.files.apk) document.getElementById('apk-sums').href = index.files.apk.sums;
+    document.getElementById('release-sums').href = index.sums;
+    document.querySelectorAll('[data-desktop]').forEach(el => el.textContent = index.version);
+    document.querySelectorAll('span[data-android]').forEach(el => el.textContent = index.android);
+    document.querySelectorAll('.hero-release,.release-notes').forEach(el => {
+      el.href = index.notes;
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute('aria-label').replace('1.12.2', index.version));
+      el.firstChild.nodeValue = el.firstChild.nodeValue.replace('1.12.2', index.version);
+    });
+  }
+} catch { /* The static links also work offline or without JavaScript. */ }
 </script>
 </body>
 </html>
