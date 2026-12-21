@@ -16,9 +16,9 @@
 <meta property="og:title" content="TaroBird：开源、自托管的 ADE">
 <meta property="og:description" content="TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。电脑上的任务，手机随时接得上。免费，支持 macOS、Windows、iPhone、iPad、Android。">
 <meta property="og:url" content="https://cloveric.github.io/tarobird-site/zh/">
-<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/hero.webp">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1029">
+<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/og-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -26,7 +26,8 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../home.css">
+<link rel="preload" href="../assets/fonts/tb-display-zh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../home.css?v=365a91c6">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,16 +97,14 @@
 </script>
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/icon.png" width="32" height="32" alt=""><span class="brand-name">TaroBird</span></a>
+    <a class="brand" href="./"><img src="../assets/icon.png" width="34" height="34" alt=""><span class="brand-name">TaroBird</span></a>
     <nav class="links" aria-label="主导航">
-      <a class="hide-sm" href="#how">怎么用</a>
       <a class="hide-sm" href="#features">功能</a>
       <a class="hide-sm" href="#agents-together">Agent 协作</a>
+      <a class="hide-sm" href="#how">怎么用</a>
       <a class="hide-sm" href="#faq">常见问题</a>
-      <a class="nav-dl" href="#download">下载</a>
       <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
     </nav>
     <nav class="lang-switch" aria-label="语言">
@@ -113,113 +112,173 @@
       <a href="../zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" aria-current="page">中文</a>
       <a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a>
     </nav>
+    <a class="nav-dl" href="#download">下载</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="sky day hero">
   <div class="wrap">
-    <div class="hero-text">
-      <p class="eyebrow">开源 · 自托管的 ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2" aria-label="查看 TaroBird 1.12.2 发布说明">v1.12.2 <span aria-hidden="true">↗</span></a></p>
-      <h1>电脑干活，<br><em>手机指挥。</em></h1>
-      <p class="def">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</p>
-      <p class="lede">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</p>
-      <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="在 Google Play 下载" data-ios="在 App Store 下载">下载桌面端</a>
-        <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="在 App Store 下载"></a>
-        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
+    <p class="eyebrow">开源 · 自托管的 ADE <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2" aria-label="查看 TaroBird 1.12.2 发布说明">v1.12.2 <span aria-hidden="true">↗</span></a></p>
+    <h1 class="duo"><span>电脑干活，</span> <span>手机指挥。</span></h1>
+    <div class="duo hero-copy">
+      <div class="c1">
+        <p class="def">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</p>
+        <div class="cta"><a class="btn" id="cta-main" href="#download" data-android="在 Google Play 下载" data-ios="在 App Store 下载">下载桌面端</a><p class="free">免费，支持 macOS、Windows、iPhone、iPad、Android。</p><img class="bird" src="../assets/bird.webp" width="600" height="335" alt=""></div>
       </div>
-      <p class="free">免费，支持 macOS、Windows、iPhone、iPad、Android。</p>
-      <p class="note">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</p>
+      <div class="c2">
+        <p class="lede">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</p>
+        <div class="badges">
+          <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="../assets/appstore-badge.svg" width="150" height="50" alt="在 App Store 下载"></a>
+          <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
+        </div>
+      </div>
+    </div>
+    <div class="duo stage" id="demo">
+      <div class="clouds" aria-hidden="true"></div>
+      <div class="c1">
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames" data-dev="pc"><img src="../assets/ui/zh/desk-1.webp" width="1770" height="1080" data-f="1" class=on fetchpriority=high alt="电脑上的 TaroBird：左侧是会话列表，正在给 Codex 输入一条新要求"><img data-src="../assets/ui/zh/desk-2.webp" width="1770" height="1080" data-f="2" aria-hidden=true alt="Codex 正在修改 settings.tsx"><img data-src="../assets/ui/zh/desk-3.webp" width="1770" height="1080" data-f="3" aria-hidden=true alt="运行 git push 之前，Codex 请求批准"><img data-src="../assets/ui/zh/desk-4.webp" width="1770" height="1080" data-f="4" aria-hidden=true alt="深色模式加好了：24 项测试通过，已推送到 dark-mode 分支"><img data-src="../assets/ui/zh/desk-5.webp" width="1770" height="1080" data-f="5" aria-hidden=true alt="手机上发出的下一句话，电脑上同步出现"><span class="tap t-send" data-on="1" aria-hidden="true"></span></div></div>
+        <div class="run">
+          <ol>
+<li><button type="button" data-step="1" data-dev="pc" data-d="1" data-p="1" aria-current=step><i aria-hidden="true"></i><b>在电脑前说一句</b><span>给设置页加上深色模式，改好就推送。</span></button></li>
+<li><button type="button" data-step="2" data-dev="pc" data-d="2" data-p="1"><i aria-hidden="true"></i><b>Codex 动手改</b><span>在你的电脑上读文件、改代码。</span></button></li>
+<li><button type="button" data-step="3" data-dev="ph" data-d="3" data-p="3"><i aria-hidden="true"></i><b>出门了，手机点「允许」</b><span>推送前先等你点头。</span></button></li>
+<li><button type="button" data-step="4" data-dev="pc" data-d="4" data-p="4"><i aria-hidden="true"></i><b>改好了，已推送</b><span>24 项测试通过，两边同时看到。</span></button></li>
+<li><button type="button" data-step="5" data-dev="ph" data-d="5" data-p="5"><i aria-hidden="true"></i><b>手机上再说下一句</b><span>「让 Antigravity 检查一下。」</span></button></li>
+          </ol>
+          <button class="pause" type="button" aria-pressed="false" aria-label="暂停演示"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" fill="currentColor" d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <p class="note">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</p>
+      </div>
+      <div class="c2">
+        <div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames" data-dev="ph"><img src="../assets/ui/zh/phone-1.webp" width="720" height="1440" data-f="1" class=on alt="手机上是同样的会话列表"><img data-src="../assets/ui/zh/phone-3.webp" width="720" height="1440" data-f="3" aria-hidden=true alt="手机上收到批准请求，可以点「允许一次」或「拒绝」"><img data-src="../assets/ui/zh/phone-4.webp" width="720" height="1440" data-f="4" aria-hidden=true alt="手机上看到完成的结果"><img data-src="../assets/ui/zh/phone-5.webp" width="720" height="1440" data-f="5" aria-hidden=true alt="在手机上发出下一句要求"><span class="tap t-allow" data-on="3" aria-hidden="true"></span></div><div class="p-home" aria-hidden="true"></div></div>
+      </div>
     </div>
   </div>
-  <img class="hero-scene" src="../assets/hero-scene.webp" width="1200" height="844" alt="">
 </section>
 
-<section id="video" class="video-sec">
+<section id="features">
   <div class="wrap">
-    <p class="eyebrow">一分钟看懂</p>
-    <h2>你的智能体，一个对话就能找到</h2>
+    <div class="duo head">
+      <h2>每个智能体，都是你的联系人</h2>
+      <p class="sub">装在你电脑上的命令行智能体，在 TaroBird 里各是一个 Bot。点左边的名字，看看它们都在忙什么。</p>
+    </div>
+    <div class="win live" id="contacts"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames"><img loading=lazy src="../assets/ui/zh/bot-codex.webp" width="1770" height="1080" data-f="codex" class=on alt="Codex 列出还没有深色模式的页面"><img data-src="../assets/ui/zh/bot-claude.webp" width="1770" height="1080" data-f="claude" aria-hidden=true alt="Claude 写好 2.4 的发布说明"><img data-src="../assets/ui/zh/bot-agy.webp" width="1770" height="1080" data-f="agy" aria-hidden=true alt="Antigravity 把发布横幅做成三个尺寸"><img data-src="../assets/ui/zh/bot-kimi.webp" width="1770" height="1080" data-f="kimi" aria-hidden=true alt="Kimi 总结用户呼声最高的三项"><img data-src="../assets/ui/zh/bot-deepseek.webp" width="1770" height="1080" data-f="deepseek" aria-hidden=true alt="DeepSeek 把搜索次数整理成表格"><img data-src="../assets/ui/zh/bot-opencode.webp" width="1770" height="1080" data-f="opencode" aria-hidden=true alt="OpenCode 把搜索提速一倍"><img data-src="../assets/ui/zh/bot-pi.webp" width="1770" height="1080" data-f="pi" aria-hidden=true alt="Pi 把录音整理成待办"><img data-src="../assets/ui/zh/bot-omp.webp" width="1770" height="1080" data-f="omp" aria-hidden=true alt="omp 汇报夜间构建结果"><button type="button" class="hot" data-bot="codex" style="top:21.667%" aria-pressed="true" aria-label="Codex"></button><button type="button" class="hot" data-bot="claude" style="top:30.694%" aria-pressed="false" aria-label="Claude Code"></button><button type="button" class="hot" data-bot="agy" style="top:39.722%" aria-pressed="false" aria-label="Antigravity"></button><button type="button" class="hot" data-bot="kimi" style="top:48.750%" aria-pressed="false" aria-label="Kimi Code"></button><button type="button" class="hot" data-bot="deepseek" style="top:57.778%" aria-pressed="false" aria-label="DeepSeek Harness"></button><button type="button" class="hot" data-bot="opencode" style="top:66.806%" aria-pressed="false" aria-label="OpenCode"></button><button type="button" class="hot" data-bot="pi" style="top:75.833%" aria-pressed="false" aria-label="Pi"></button><button type="button" class="hot" data-bot="omp" style="top:84.861%" aria-pressed="false" aria-label="oh-my-pi"></button></div></div>
+    <ul class="engines" aria-label="支持的引擎">
+<li><button type="button" data-bot="codex" aria-pressed="true"><img src="../assets/brand/openai.svg" width="22" height="22" alt="">Codex</button></li>
+<li><button type="button" data-bot="claude" aria-pressed="false"><img src="../assets/brand/claude.svg" width="22" height="22" alt="">Claude Code</button></li>
+<li><button type="button" data-bot="agy" aria-pressed="false"><img src="../assets/brand/antigravity.svg" width="22" height="22" alt="">Antigravity</button></li>
+<li><button type="button" data-bot="kimi" aria-pressed="false"><img src="../assets/brand/kimi.svg" width="22" height="22" alt="">Kimi Code</button></li>
+<li><button type="button" data-bot="deepseek" aria-pressed="false"><img src="../assets/brand/deepseek.svg" width="22" height="22" alt="">DeepSeek Harness</button></li>
+<li><button type="button" data-bot="opencode" aria-pressed="false"><img src="../assets/brand/opencode.svg" width="22" height="22" alt="">OpenCode</button></li>
+<li><button type="button" data-bot="pi" aria-pressed="false"><img src="../assets/brand/pi.svg" width="22" height="22" alt="">Pi</button></li>
+<li><button type="button" data-bot="omp" aria-pressed="false"><img src="../assets/brand/omp-color.svg" width="22" height="22" alt="">oh-my-pi</button></li>
+    </ul>
+    <p class="small">在运行 Bot 的电脑上安装并登录任一 CLI。在桌面端工作区可以检查 CLI 更新，部分 CLI 支持直接升级。模型账号和额度由你自行准备。</p>
+    <div class="facts">
+      <div><h3>扫一下就连上</h3><p>扫描二维码或输入短码就能连接电脑，所有连接都在「设备与网络」里管理。</p></div>
+      <div><h3>附件单独打开</h3><p>点开附件就能在独立标签页预览，随时回到原来的对话。</p></div>
+      <div><h3>报告定时送达</h3><p>说一声，每周五自动把本周的图表发给你。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents-together" class="sky dusk">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>你说一句，它们自己商量</h2>
+      <p class="sub">你让 Codex 找人检查，它就给 Antigravity 发消息，拿回两条意见，改好了再告诉你。</p>
+    </div>
+    <div class="win only-lg w-bots"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-bots"><img class="on" loading="lazy" src="../assets/ui/zh/bots.webp" width="2200" height="1257" alt="Codex 请 Antigravity 检查，右侧「Bot 通信」里能看到发出的话和收到的回复"></div></div>
+    <div class="phone only-sm"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" loading="lazy" src="../assets/ui/zh/phone-bots.webp" width="720" height="1440" alt="手机上看到的同一段往来"></div><div class="p-home" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <div class="same"><h3>每次往来都看得见</h3><p>Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Team work 流程和幕僚长工单，是更多的协作方式。</p></div>
+    <div class="duo team">
+      <div class="c1"><div class="win flat" id="team"><div class="frames r-team"><img loading=lazy src="../assets/ui/zh/team-1.webp" width="1900" height="1481" data-f="1" class=on alt="Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查"><img data-src="../assets/ui/zh/team-2.webp" width="1900" height="1481" data-f="2" aria-hidden=true alt="Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查"><img data-src="../assets/ui/zh/team-3.webp" width="1900" height="1481" data-f="3" aria-hidden=true alt="Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查"><img data-src="../assets/ui/zh/team-4.webp" width="1900" height="1481" data-f="4" aria-hidden=true alt="Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查"><img data-src="../assets/ui/zh/team-5.webp" width="1900" height="1481" data-f="5" aria-hidden=true alt="Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查"></div></div></div>
+      <div class="c2">
+        <h2>把步骤连起来，点一下就跑</h2>
+        <p class="sub">Team work 把几个会话连成一张图。哪一步做完了、下一步交给谁，画布上看得清清楚楚。</p>
+      </div>
+    </div>
+    <div class="duo head board-head">
+      <h2>十二个会话，一屏看完</h2>
+      <p class="sub">ADHD 模式把最多 12 个会话并排放在桌面上，每一格都能直接回复。</p>
+    </div>
+    <div class="win board"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-board"><img class="on" loading="lazy" src="../assets/ui/zh/board.webp" width="2560" height="1315" alt="ADHD 模式：不同 Bot 的 12 个会话并排显示"></div></div>
+  </div>
+</section>
+
+<section class="sky night" id="data">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>几台电脑，一个团队</h2>
+      <p class="sub">把你的电脑和服务器连进同一个私有网络，不同电脑上的 Bot 也能一起做事。</p>
+    </div>
+    <div class="hosts">
+      <figure>
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-net"><img class="on" loading="lazy" src="../assets/ui/zh/net-mac.webp" width="1760" height="1100" alt="Mac 上的 Codex 把安装包发给 Windows 上的 Claude，并收到测试报告"></div></div>
+        <figcaption><b>Mac mini</b>你说「再到 Windows 那台上测一下」，Codex 就把安装包发过去。</figcaption>
+      </figure>
+      <figure>
+        <div class="win plain"><div class="frames r-net"><img class="on" loading="lazy" src="../assets/ui/zh/net-win.webp" width="1760" height="1100" alt="Windows 上的 Claude 测完，附上 PDF 报告"></div></div>
+        <figcaption><b>Windows PC</b>Claude 在这台上测完，报告自己回到 Mac。</figcaption>
+      </figure>
+    </div>
+    <div class="cross"><p>你可以为 Bot 单独授权，也可以给两台主机开启双向互通。开启后，两边的普通 Bot 都能互相发送任务、文件和结果，之后新建的普通 Bot 也会自动加入。</p><p>同一个群组可以邀请多台主机上的 Bot。接收方主机的主人批准后，幕僚长还可以把工单交给那台主机执行。</p></div>
+    <h2 class="own">数据留在你自己手里</h2>
+    <div class="pillars">
+      <div class="pillar"><h3>无需注册</h3><p>设备直接和你的主机配对。没有广告，没有统计分析。</p></div>
+      <div class="pillar"><h3>存在你的主机上</h3><p>对话和文件只保存在你的主机和已配对的设备上。远程连接使用 TLS，VPS 中转只转发流量。</p></div>
+      <div class="pillar"><h3>开源</h3><p>源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="duo head">
+      <h2>你的智能体，一个对话就能找到</h2>
+      <p class="sub">66 秒看完真实界面。只有配乐，没有旁白。也可以<a href="https://www.youtube.com/watch?v=WX2MQSdv0Yg">在 YouTube 观看</a>。</p>
+    </div>
     <div class="video">
-      <video controls playsinline preload="none" poster="../assets/promo-poster.webp" aria-label="TaroBird 产品介绍视频" aria-describedby="video-desc">
-        <source src="../assets/tarobird-promo.mp4" type="video/mp4">
+      <video controls playsinline preload="none" poster="../assets/promo-poster-zh.webp" aria-label="TaroBird 产品介绍视频" aria-describedby="video-desc">
+        <source src="../assets/tarobird-promo-zh.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="small">画面文字为英文，只有配乐。也可以<a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">在 YouTube 观看</a>。</p>
-    <p class="sr-only" id="video-desc">视频说明：57 秒产品介绍，画面文字为英文，只有配乐，没有旁白。几台电脑上的智能体都在等你回复；任务在电脑上开始，在手机上完成。随后依次是：用 /resume 在 TaroBird 里接着之前的会话；用 Agent Bus 设计流程、看工作交接；把多个 Bot 拉进一个群；幕僚长把每项任务分给合适的模型；可以展开查看的回复，例如图表；Bot 之间互相交接工作并带回结果；每台电脑加入同一个私有网络；在 Workbench 里浏览网页、写 Markdown 笔记；查看并控制另一台 Mac。结尾是 TaroBird 标题「Your agents. One conversation away.」和 github.com/cloveric/tarobird。</p>
+    <p class="sr-only" id="video-desc">视频说明：66 秒产品介绍，只有配乐，没有旁白。八个 AI 智能体原本在八个终端窗口里等你回复，随后像联系人一样聚到 TaroBird 的一个列表里；把头像拖到侧边栏，点一下就回到对话；任务在电脑上开始，在手机上批准，两边同步；Codex 给 Antigravity 发消息请它检查，每一句都能在「Bot 通信」里看到；几台电脑连成一张网，Mac mini 上的 Codex 把安装包发给 Windows 电脑上的 Claude，测试报告自己带回来；Team work 画布一步接一步地执行；多个会话并排铺满屏幕。结尾是「开源，自己部署。」、TaroBird 标题和 github.com/cloveric/tarobird。</p>
   </div>
 </section>
 
-<section id="how" class="flush">
+<section id="how">
   <div class="wrap">
-    <p class="eyebrow">三步开始</p>
     <h2>装好电脑端，手机扫一扫就能用</h2>
     <div class="steps">
-      <div class="step"><div class="n">01</div>
+      <div class="step"><div class="n">1</div>
         <h3>安装桌面端</h3>
         <p>在 Mac 或 Windows 上安装 TaroBird，设为主机，新建 Bot 并选择电脑上已装好的 AI 引擎。</p></div>
-      <div class="step"><div class="n">02</div>
+      <div class="step"><div class="n">2</div>
         <h3>手机扫码配对</h3>
         <p>在电脑上打开「添加设备」显示二维码，手机扫一下，再在电脑上确认 8 位配对码。</p></div>
-      <div class="step"><div class="n">03</div>
+      <div class="step"><div class="n">3</div>
         <h3>随时随地派任务</h3>
         <p>同一 Wi-Fi 直接连；外出时通过 Tailscale、你自己部署的中转服务器，或你自己的 Cloudflare Tunnel 连回电脑。</p></div>
     </div>
   </div>
 </section>
 
-<section id="features" class="flush">
-  <div class="wrap">
-    <p class="eyebrow">功能</p>
-    <h2>多个 Bot，一个对话，进度一目了然</h2>
-    <p class="sub">扫描二维码或输入短码就能连接电脑。在「设备与网络」里管理连接，点开附件就能在独立标签页预览，随时回到原来的对话。</p>
-    <div class="carousel">
-      <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="上一组截图"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="截图，可用方向键左右滚动">
-        <img src="../assets/shots/zh-Hans-02.webp" width="540" height="1173" loading="lazy" alt="同一个对话，电脑手机接着聊：同一段对话同时显示在笔记本电脑和手机上。在电脑上开始，在手机上继续。">
-        <img src="../assets/shots/zh-Hans-03.webp" width="540" height="1173" loading="lazy" alt="每一步都看得见：手机对话里，Codex 找到大文件上传失败的原因，给出修复并补上更新日志。派任务、看进度、收结果。">
-        <img src="../assets/shots/zh-Hans-09.webp" width="540" height="1173" loading="lazy" alt="Bot 之间互相协作：在发布检查群里，本机和另一台电脑上的 Bot 各自汇报负责的部分。互相求助、交接任务，同一台电脑或跨电脑都行。">
-        <img src="../assets/shots/zh-Hans-04.webp" width="540" height="1173" loading="lazy" alt="多个 Bot 一起讨论：Claude Code 和 Codex 一起规划测试版，分工协作，互相把关。">
-        <img src="../assets/shots/zh-Hans-10.webp" width="540" height="1173" loading="lazy" alt="全部对话，一眼看清：全览按主机和状态排好每个对话。">
-        <img src="../assets/shots/zh-Hans-05.webp" width="540" height="1173" loading="lazy" alt="图表报告定时送达：Codex 把本周完成的任务做成图表，并设好每周五自动发来。说一声，每周自动发来。">
-        <img src="../assets/shots/zh-Hans-06.webp" width="540" height="1173" loading="lazy" alt="所有任务一目了然：消息列表里是所有 Bot 与对话，多端同步。">
-        <img src="../assets/shots/zh-Hans-08.webp" width="540" height="1173" loading="lazy" alt="数据留在自己手里：没有账号，没有广告，没有统计分析。">
-      </div>
-      <button class="car-btn next" type="button" aria-controls="gallery" aria-label="下一组截图"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <div class="engines">
-      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span><span class="chip">OpenCode</span>
-    </div>
-    <p class="small">在运行 Bot 的电脑上安装并登录任一 CLI。在桌面端工作区可以检查 CLI 更新，部分 CLI 支持直接升级。模型账号和额度由你自行准备。</p>
-  </div>
-</section>
-
-<section id="agents-together" class="flush">
-  <div class="wrap">
-    <p class="eyebrow">Agent 协作</p>
-    <h2>同一台电脑，或跨多台电脑</h2>
-    <p class="sub">Bot 不只是陪你聊天。它们可以互相求助、把工作交出去、再把结果带回来，无论是在同一台电脑上，还是分布在你私有网络里的不同电脑上。</p>
-    <img class="agents-img" src="../assets/agent-network-zh.webp" width="2560" height="1624" loading="lazy" alt="Bot 如何协作：同一台电脑上，Bot 之间互发消息、同在一个群组、跑 Teamwork 流程、接幕僚长的工单；跨电脑时，获授权的 Bot 之间传递任务、文件与结果，加入跨主机群组，接收幕僚长委派的工作">
-    <div class="agents-cols">
-      <div class="step">
-        <h3>同一台电脑</h3>
-        <p>Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Teamwork 流程和幕僚长工单，是更多的协作方式。</p>
-      </div>
-      <div class="step">
-        <h3>跨多台电脑</h3>
-        <p>你可以为 Bot 单独授权，也可以给两台主机开启双向互通。开启后，两边的普通 Bot 都能互相发送任务、文件和结果，之后新建的普通 Bot 也会自动加入。</p>
-      </div>
-    </div>
-    <p class="small">同一个群组可以邀请多台主机上的 Bot。接收方主机的主人批准后，Superagent 还可以把工单交给那台主机执行。</p>
-  </div>
-</section>
-
 <section id="download" class="band">
   <div class="wrap">
-    <p class="eyebrow">下载</p>
-    <h2>支持的平台下载</h2>
-    <p class="sub"><span id="rel-line">桌面端和 CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
-    <div class="downloads">
+    <div class="duo head">
+      <h2>下载 TaroBird</h2>
+      <p class="rel"><span id="rel-line">桌面端和 CLI · v<span data-desktop>1.12.2</span> · Android APK · v<span data-android>1.12.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
+    </div>
+    <div class="duo downloads">
+      <div class="c1">
+      <p class="dl-group">装在电脑上</p>
       <div class="dl" data-os="mac"><span class="rec-tag">推荐</span>
         <h3>macOS</h3>
         <p class="meta">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</p>
@@ -232,6 +291,15 @@
         <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.12.2/TaroBird_1.12.2_x64-setup.exe">下载 .exe</a>
         <span class="meta size" id="sz-win"></span>
       </div>
+      <div class="dl" data-os="server">
+        <h3>服务器 / 无界面主机</h3>
+        <p class="meta">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/tarobird-1.12.2.tgz">下载 CLI 包</a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">安装说明</a></span>
+      </div>
+      </div>
+      <div class="c2">
+      <p class="dl-group">装在手机上</p>
       <div class="dl" data-os="ios"><span class="rec-tag">推荐</span>
         <h3>iPhone &amp; iPad</h3>
         <p class="meta">免费，App Store 下载。中国大陆 App Store 暂未上架。</p>
@@ -245,38 +313,22 @@
         <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/TaroBird_1.12.2_android.apk">下载 Android <span data-android>1.12.2</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.12.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
-      <div class="dl" data-os="server">
-        <h3>服务器 / 无界面主机</h3>
-        <p class="meta">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/tarobird-1.12.2.tgz">下载 CLI 包</a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">安装说明</a></span>
       </div>
+    </div>
+    <div class="dl-foot">
       <div class="dl">
         <h3>所有版本与校验</h3>
         <p class="meta">手机分享时，选「按历史」就能跨主机查找最近的对话。桌面看图时，切换图片不会移动按钮，停止操作后按钮会淡出。</p>
         <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.12.2">查看 1.12.2 发布说明</a>
         <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.12.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">所有版本</a></span>
       </div>
-    </div>
-    <div class="req"><b>提示：</b> 手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</div>
-  </div>
-</section>
-
-<section id="data">
-  <div class="wrap">
-    <p class="eyebrow">你的数据</p>
-    <h2>数据留在你自己手里</h2>
-    <div class="pillars">
-      <div class="pillar"><h3>无需注册</h3><p>设备直接和你的主机配对。没有广告，没有统计分析。</p></div>
-      <div class="pillar"><h3>存在你的主机上</h3><p>对话和文件只保存在你的主机和已配对的设备上。远程连接使用 TLS，VPS 中转只转发流量。</p></div>
-      <div class="pillar"><h3>开源</h3><p>源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</p></div>
+      <div class="req"><b>提示：</b> 手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="flush">
+<section id="faq">
   <div class="wrap">
-    <p class="eyebrow">问答</p>
     <h2>常见问题</h2>
     <div class="faq">
       <div class="qa" id="faq-what">
@@ -298,6 +350,13 @@
     </div>
   </div>
 </section>
+
+<section class="sky day dawn">
+  <div class="wrap">
+    <h2>睡前说一句，早上收结果。</h2>
+    <div class="cta"><a class="btn" href="#download">下载 TaroBird</a><a class="ghost" href="https://github.com/cloveric/tarobird">在 GitHub 查看源代码</a></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -315,31 +374,61 @@
 
 <script>
 (function(){
+  var d=document,q=function(s,r){return (r||d).querySelector(s)},qa=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   // Remember the language picked in the switcher; "/" follows it on later visits.
-  var ls=document.querySelectorAll('.lang-switch a'),i;
-  for(i=0;i<ls.length;i++)ls[i].addEventListener('click',function(){try{localStorage.setItem('tb-lang',this.getAttribute('data-lang'))}catch(e){}});
-  // Carousel: the arrow buttons move about one screenful; arrow keys, Home and End work on the focused strip.
-  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
-  function card(){var c=g.querySelector('img');return c?c.getBoundingClientRect().width+18:268}
-  function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
-  function by(x){g.scrollBy({left:x,behavior:'smooth'})}
-  function go(dir){var s=card();by(dir*Math.max(s,Math.floor(g.clientWidth/s)*s))}
-  pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
-  g.addEventListener('keydown',function(e){var k=e.key;
-    if(k==='ArrowRight')by(card());else if(k==='ArrowLeft')by(-card());
-    else if(k==='Home')g.scrollTo({left:0,behavior:'smooth'});else if(k==='End')g.scrollTo({left:g.scrollWidth,behavior:'smooth'});
-    else return;e.preventDefault()});
-  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
-  g.addEventListener('load',upd,true);upd();
-  // Platform: recommend its download card, and point the main button at its app.
+  qa('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}})});
+  // The bar turns white once the page moves off the top.
+  var nav=q('.nav');function bar(){nav.classList.toggle('on',window.scrollY>24)}
+  window.addEventListener('scroll',bar,{passive:true});bar();
+
+  // Screens are stacked images. Later ones load after the page, or just before they are needed.
+  function load(box){qa('img[data-src]',box).forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  function show(box,f){qa('img',box).forEach(function(i){var on=i.getAttribute('data-f')===String(f);
+    if(on&&i.hasAttribute('data-src')){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}
+    i.classList.toggle('on',on);if(on)i.removeAttribute('aria-hidden');else i.setAttribute('aria-hidden','true')})}
+  function near(el,fn,m){if(!('IntersectionObserver' in window))return fn(true);
+    new IntersectionObserver(function(e,o){e.forEach(function(x){if(fn(x.isIntersecting)===true&&x.isIntersecting)o.disconnect()})},{rootMargin:m||'0px'}).observe(el)}
+
+  // Hero: one task, moving between the computer and the phone.
+  var demo=q('#demo'),pc=q('.frames[data-dev=pc]',demo),ph=q('.frames[data-dev=ph]',demo),bs=qa('[data-step]',demo),pause=q('.pause',demo),
+      time=[3400,3000,4200,3600,4200],cur=1,timer=0,seen=false,held=calm;
+  function step(n){cur=n;var b=bs[n-1];
+    bs.forEach(function(x,i){if(i===n-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current');x.classList.toggle('past',i<n-1)});
+    demo.style.setProperty('--t',time[n-1]+'ms');
+    show(pc,b.getAttribute('data-d'));show(ph,b.getAttribute('data-p'));
+    qa('.tap',demo).forEach(function(t){t.classList.toggle('go',t.getAttribute('data-on')===String(n))});go()}
+  function go(){clearTimeout(timer);var run=seen&&!held&&!d.hidden;demo.classList.toggle('playing',run);
+    if(run)timer=setTimeout(function(){step(cur%5+1)},time[cur-1])}
+  function hold(h){held=h;pause.setAttribute('aria-pressed',h?'true':'false');go()}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){hold(true);step(i+1)})});
+  pause.addEventListener('click',function(){hold(!held)});
+  d.addEventListener('visibilitychange',go);
+  near(demo,function(v){seen=v;go()});
+  if(calm){hold(true);step(3)}
+  window.addEventListener('load',function(){load(demo)});
+
+  // Contacts: click a name in the real window, or an engine below it.
+  var box=q('#contacts'),pick=qa('[data-bot]');
+  if(!calm)box.classList.add('hint');
+  pick.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-bot');box.classList.remove('hint');
+    show(q('.frames',box),k);pick.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bot')===k?'true':'false')})})});
+  near(box,function(v){if(v)load(box);return v},'400px');
+
+  // Team work runs once when it comes into view.
+  var team=q('#team');near(team,function(v){if(v)load(team);return v},'400px');
+  near(team,function(v){if(!v)return;if(calm){show(team,5);return true}
+    [2,3,4,5].forEach(function(f,i){setTimeout(function(){show(team,f)},900+i*1300)});return true},'-35% 0px');
+
+  // Platform: recommend its download, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
-  var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
+  var rec=os&&q('.dl[data-os="'+os+'"]');if(rec)rec.classList.add('rec');
   if(os==='android'||os==='ios'){
-    var cta=document.getElementById('cta-main');
+    var cta=q('#cta-main');
     cta.textContent=cta.getAttribute('data-'+os);
-    cta.href=document.getElementById('cta-'+os).href;
-    document.getElementById('cta-ios').hidden=true;
-    document.getElementById('cta-android').hidden=true;
+    cta.href=q('#cta-'+os).href;
+    q('#cta-ios').hidden=true;
+    q('#cta-android').hidden=true;
   }
 })();
 </script>

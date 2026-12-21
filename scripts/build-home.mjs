@@ -9,6 +9,7 @@
 // the head tags and the JSON-LD (SoftwareApplication + FAQPage, built from the visible FAQ)
 // are generated here so they always match the page.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,6 +33,9 @@ const PAGES = {
     description: 'TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。コンピュータのタスクはスマホでいつでも引き継げます。macOS、Windows、iPhone、iPad、Android で無料。',
   },
 };
+for (const k of KEYS) PAGES[k].key = k;
+// A changed stylesheet gets a new URL, so nobody sees new markup with a cached old one.
+const CSS = createHash('sha256').update(readFileSync(join(ROOT, 'home.css'))).digest('hex').slice(0, 8);
 const APP = {
   version: '1.12.2',
   androidVersion: '1.12.2',
@@ -76,9 +80,9 @@ function head(p) {
     `<meta property="og:title" content="${attr(p.title)}">`,
     `<meta property="og:description" content="${attr(p.description)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}assets/hero.webp">`,
-    '<meta property="og:image:width" content="2400">',
-    '<meta property="og:image:height" content="1029">',
+    `<meta property="og:image" content="${SITE}assets/og-${p.key}.jpg">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
     `<meta property="og:locale" content="${p.locale}">`,
     ...KEYS.filter(k => PAGES[k] !== p).map(k => `<meta property="og:locale:alternate" content="${PAGES[k].locale}">`),
     '<meta name="twitter:card" content="summary_large_image">',
@@ -122,6 +126,7 @@ function build(k, src) {
     .replace(/\{\{cur:(en|zh|ja)\}\}/g, (_, c) => (c === k ? ' aria-current="page"' : ''))
     .replace(/\{\{(root|lang|shot|sub)\}\}/g, (_, v) => p[v])
     .replace(/\{\{k\}\}/g, k)
+    .replace('{{css}}', CSS)
     .replace('{{head}}', head(p));
   html = html.replace('{{jsonld}}', jsonld(p, html))
     .replace('<!doctype html>\n', `<!doctype html>\n<!-- Generated from scripts/home.src.html by scripts/build-home.mjs. Edit the source, then rebuild. -->\n`);
@@ -130,11 +135,21 @@ function build(k, src) {
   return html;
 }
 
+// The Chinese display font is a small subset; see scripts/subset-fonts.py.
+function checkDisplayFont(html) {
+  const have = new Set(readFileSync(join(ROOT, 'assets/fonts/tb-display-zh.txt'), 'utf8'));
+  const shown = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>|<p class="dl-group">([\s\S]*?)<\/p>|<div class="same"><h3>([\s\S]*?)<\/h3>/g)]
+    .map(m => text(m[1] ?? m[2] ?? m[3])).join('');
+  const missing = [...new Set(shown)].filter(c => c.codePointAt(0) > 0x2ff && !have.has(c));
+  if (missing.length) throw new Error(`Display font lacks "${missing.join('')}". Run scripts/subset-fonts.py.`);
+}
+
 const src = readFileSync(join(ROOT, 'scripts/home.src.html'), 'utf8');
 const check = process.argv.includes('--check');
 let stale = 0;
 for (const k of KEYS) {
   const out = join(ROOT, PAGES[k].file), html = build(k, src);
+  if (k === 'zh') checkDisplayFont(html);
   if (check) {
     if (!existsSync(out) || readFileSync(out, 'utf8') !== html) { console.error(`out of date: ${PAGES[k].file}`); stale++; }
   } else {

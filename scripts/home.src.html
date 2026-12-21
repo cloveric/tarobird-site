@@ -22,7 +22,13 @@
 <link rel="icon" href="{{root}}favicon.ico" sizes="48x48">
 <link rel="icon" href="{{root}}assets/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{{root}}assets/icon.png">
-<link rel="stylesheet" href="{{root}}home.css">
+<!--only:zh-->
+<link rel="preload" href="../assets/fonts/tb-display-zh.woff2" as="font" type="font/woff2" crossorigin>
+<!--/only-->
+<!--only:en-->
+<link rel="preload" href="./assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
+<!--/only-->
+<link rel="stylesheet" href="{{root}}home.css?v={{css}}">
 <!--only:en-->
 <script>
 // "/" only: follow a saved language choice; without one, the browser's first ja/zh/en preference.
@@ -36,16 +42,14 @@ if(p)location.replace(p+location.search+location.hash)})();
 {{jsonld}}
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="{{root}}assets/icon.png" width="32" height="32" alt=""><span class="brand-name">TaroBird</span></a>
+    <a class="brand" href="./"><img src="{{root}}assets/icon.png" width="34" height="34" alt=""><span class="brand-name">TaroBird</span></a>
     <nav class="links" aria-label="{{en:Main|zh:主导航|ja:メイン}}">
-      <a class="hide-sm" href="#how"><span class="en">How it works</span><span class="zh">怎么用</span><span class="ja">使い方</span></a>
       <a class="hide-sm" href="#features"><span class="en">Features</span><span class="zh">功能</span><span class="ja">機能</span></a>
-      <a class="hide-sm" href="#agents-together"><span class="en">Agents together</span><span class="zh">Agent 协作</span><span class="ja">エージェントの連携</span></a>
+      <a class="hide-sm" href="#agents-together"><span class="en">Agents together</span><span class="zh">Agent 协作</span><span class="ja">エージェント連携</span></a>
+      <a class="hide-sm" href="#how"><span class="en">How it works</span><span class="zh">怎么用</span><span class="ja">使い方</span></a>
       <a class="hide-sm" href="#faq"><span class="en">FAQ</span><span class="zh">常见问题</span><span class="ja">よくある質問</span></a>
-      <a class="nav-dl" href="#download"><span class="en">Download</span><span class="zh">下载</span><span class="ja">ダウンロード</span></a>
       <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
     </nav>
     <nav class="lang-switch" aria-label="{{en:Language|zh:语言|ja:言語}}">
@@ -53,113 +57,173 @@ if(p)location.replace(p+location.search+location.hash)})();
       <a href="{{root}}zh/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN"{{cur:zh}}>中文</a>
       <a href="{{root}}ja/" hreflang="ja" lang="ja" data-lang="ja"{{cur:ja}}>日本語</a>
     </nav>
+    <a class="nav-dl" href="#download"><span class="en">Download</span><span class="zh">下载</span><span class="ja">ダウンロード</span></a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="sky day hero">
   <div class="wrap">
-    <div class="hero-text">
-      <p class="eyebrow"><span class="en">Open-source · Self-hosted ADE</span><span class="zh">开源 · 自托管的 ADE</span><span class="ja">オープンソース · セルフホスト型 ADE</span> <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v{{version}}" aria-label="{{en:TaroBird {{version}} release notes|zh:查看 TaroBird {{version}} 发布说明|ja:TaroBird {{version}} のリリースノート}}">v{{version}} <span aria-hidden="true">↗</span></a></p>
-      <h1><span class="en">Your computer works.<br><em>Your phone directs.</em></span><span class="zh">电脑干活，<br><em>手机指挥。</em></span><span class="ja">PC が働き、<br><em>スマホで指示。</em></span></h1>
-      <p class="def"><span class="en">TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve.</span><span class="zh">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</span><span class="ja">TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。</span></p>
-      <p class="lede"><span class="en">Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.</span><span class="zh">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</span><span class="ja">コンピュータのタスクはスマホでいつでも引き継げ、席を離れていても、タスクの依頼、進み具合の確認、結果の受け取りができます。</span></p>
-      <div class="cta">
-        <a class="btn" id="cta-main" href="#download" data-android="{{en:Get it on Google Play|zh:在 Google Play 下载|ja:Google Play で入手}}" data-ios="{{en:Download on the App Store|zh:在 App Store 下载|ja:App Store で入手}}"><span class="en">Get the desktop app</span><span class="zh">下载桌面端</span><span class="ja">デスクトップ App を入手</span></a>
-        <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="{{root}}assets/appstore-badge.svg" width="150" height="50" alt="{{en:Download on the App Store|zh:在 App Store 下载|ja:App Store からダウンロード}}"></a>
-        <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="{{root}}assets/google-play-{{k}}.png" width="646" height="250" alt="{{en:Get it on Google Play|zh:在 Google Play 下载|ja:Google Play で入手}}"></a>
+    <p class="eyebrow"><span class="en">Open-source · Self-hosted ADE</span><span class="zh">开源 · 自托管的 ADE</span><span class="ja">オープンソース · セルフホスト型 ADE</span> <a class="hero-release" href="https://github.com/cloveric/tarobird/releases/tag/v{{version}}" aria-label="{{en:TaroBird {{version}} release notes|zh:查看 TaroBird {{version}} 发布说明|ja:TaroBird {{version}} のリリースノート}}">v{{version}} <span aria-hidden="true">↗</span></a></p>
+    <h1 class="duo"><span><span class="en">Your computer<br>works.</span><span class="zh">电脑干活，</span><span class="ja">PC が<br class="lg">働き、</span></span> <span><span class="en">Your phone<br>directs.</span><span class="zh">手机指挥。</span><span class="ja">スマホで<br class="lg">指示。</span></span></h1>
+    <div class="duo hero-copy">
+      <div class="c1">
+        <p class="def"><span class="en">TaroBird is an open-source, self-hosted ADE (agentic development environment) that works like a chat app (IM). It supports Codex, Claude Code, DeepSeek and other terminal agents, with no learning curve.</span><span class="zh">TaroBird 是像聊天软件（IM）一样的开源、自托管 ADE（智能体开发环境），支持 Codex、Claude Code、DeepSeek 等终端智能体，零门槛上手。</span><span class="ja">TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。</span></p>
+        <div class="cta"><a class="btn" id="cta-main" href="#download" data-android="{{en:Get it on Google Play|zh:在 Google Play 下载|ja:Google Play で入手}}" data-ios="{{en:Download on the App Store|zh:在 App Store 下载|ja:App Store で入手}}"><span class="en">Get the desktop app</span><span class="zh">下载桌面端</span><span class="ja">デスクトップ App を入手</span></a><p class="free"><span class="en">Free on macOS, Windows, iPhone, iPad and Android.</span><span class="zh">免费，支持 macOS、Windows、iPhone、iPad、Android。</span><span class="ja">macOS、Windows、iPhone、iPad、Android で無料。</span></p><img class="bird" src="{{root}}assets/bird.webp" width="600" height="335" alt=""></div>
       </div>
-      <p class="free"><span class="en">Free on macOS, Windows, iPhone, iPad and Android.</span><span class="zh">免费，支持 macOS、Windows、iPhone、iPad、Android。</span><span class="ja">macOS、Windows、iPhone、iPad、Android で無料。</span></p>
-      <p class="note"><span class="en">The phone and tablet apps connect to a TaroBird host: the desktop app, or a headless host on a computer or server.</span><span class="zh">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</span><span class="ja">スマートフォンとタブレットの App は TaroBird ホストに接続して使います。ホストは、デスクトップ App か、コンピュータやサーバー上のヘッドレスホストです。</span></p>
+      <div class="c2">
+        <p class="lede"><span class="en">Your phone can pick up any task from your computer at any time: away from your desk, you can still send tasks, follow progress and get results.</span><span class="zh">电脑上的任务，手机随时接得上：不在电脑前，也能派任务、看进度、收结果。</span><span class="ja">コンピュータのタスクはスマホでいつでも引き継げ、席を離れていても、タスクの依頼、進み具合の確認、結果の受け取りができます。</span></p>
+        <div class="badges">
+          <a class="badge" id="cta-ios" href="https://apps.apple.com/app/tarobird/id6828071641"><img src="{{root}}assets/appstore-badge.svg" width="150" height="50" alt="{{en:Download on the App Store|zh:在 App Store 下载|ja:App Store からダウンロード}}"></a>
+          <a class="badge play-badge" id="cta-android" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="{{root}}assets/google-play-{{k}}.png" width="646" height="250" alt="{{en:Get it on Google Play|zh:在 Google Play 下载|ja:Google Play で入手}}"></a>
+        </div>
+      </div>
+    </div>
+    <div class="duo stage" id="demo">
+      <div class="clouds" aria-hidden="true"></div>
+      <div class="c1">
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames" data-dev="pc"><img src="{{root}}assets/ui/{{k}}/desk-1.webp" width="1770" height="1080" data-f="1" class=on fetchpriority=high alt="{{en:TaroBird on the computer: the chat list on the left, and a new request to Codex being typed|zh:电脑上的 TaroBird：左侧是会话列表，正在给 Codex 输入一条新要求|ja:コンピュータの TaroBird：左に会話一覧、Codex への依頼を入力中}}"><img data-src="{{root}}assets/ui/{{k}}/desk-2.webp" width="1770" height="1080" data-f="2" aria-hidden=true alt="{{en:Codex is editing settings.tsx|zh:Codex 正在修改 settings.tsx|ja:Codex が settings.tsx を編集中}}"><img data-src="{{root}}assets/ui/{{k}}/desk-3.webp" width="1770" height="1080" data-f="3" aria-hidden=true alt="{{en:Codex asks for approval before running git push|zh:运行 git push 之前，Codex 请求批准|ja:git push の前に、Codex が承認を求めている}}"><img data-src="{{root}}assets/ui/{{k}}/desk-4.webp" width="1770" height="1080" data-f="4" aria-hidden=true alt="{{en:Dark mode is on: 24 tests passed, pushed to the dark-mode branch|zh:深色模式加好了：24 项测试通过，已推送到 dark-mode 分支|ja:ダークモード対応が完了：テスト 24 件に合格、dark-mode に push 済み}}"><img data-src="{{root}}assets/ui/{{k}}/desk-5.webp" width="1770" height="1080" data-f="5" aria-hidden=true alt="{{en:The follow-up sent from the phone shows on the computer|zh:手机上发出的下一句话，电脑上同步出现|ja:スマホから送った次の依頼が PC にも表示}}"><span class="tap t-send" data-on="1" aria-hidden="true"></span></div></div>
+        <div class="run">
+          <ol>
+<li><button type="button" data-step="1" data-dev="pc" data-d="1" data-p="1" aria-current=step><i aria-hidden="true"></i><b><span class="en">Ask at your desk</span><span class="zh">在电脑前说一句</span><span class="ja">デスクでひとこと頼む</span></b><span><span class="en">Dark mode for the settings page, then push.</span><span class="zh">给设置页加上深色模式，改好就推送。</span><span class="ja">設定ページをダークモードに。</span></span></button></li>
+<li><button type="button" data-step="2" data-dev="pc" data-d="2" data-p="1"><i aria-hidden="true"></i><b><span class="en">Codex gets to work</span><span class="zh">Codex 动手改</span><span class="ja">Codex が作業を始める</span></b><span><span class="en">It reads and edits the files on your computer.</span><span class="zh">在你的电脑上读文件、改代码。</span><span class="ja">あなたの PC でファイルを読み、書き換えます。</span></span></button></li>
+<li><button type="button" data-step="3" data-dev="ph" data-d="3" data-p="3"><i aria-hidden="true"></i><b><span class="en">Out already? Tap Allow</span><span class="zh">出门了，手机点「允许」</span><span class="ja">外出中でも、スマホで許可</span></b><span><span class="en">It waits for you before pushing.</span><span class="zh">推送前先等你点头。</span><span class="ja">push の前に、あなたの返事を待ちます。</span></span></button></li>
+<li><button type="button" data-step="4" data-dev="pc" data-d="4" data-p="4"><i aria-hidden="true"></i><b><span class="en">Done and pushed</span><span class="zh">改好了，已推送</span><span class="ja">完了、push も済み</span></b><span><span class="en">24 tests passed. Both screens show it.</span><span class="zh">24 项测试通过，两边同时看到。</span><span class="ja">テスト 24 件に合格。両方の画面に届きます。</span></span></button></li>
+<li><button type="button" data-step="5" data-dev="ph" data-d="5" data-p="5"><i aria-hidden="true"></i><b><span class="en">Ask for the next thing</span><span class="zh">手机上再说下一句</span><span class="ja">次の依頼もスマホから</span></b><span><span class="en">“Ask Antigravity to check it.”</span><span class="zh">「让 Antigravity 检查一下。」</span><span class="ja">「Antigravity に確認してもらって。」</span></span></button></li>
+          </ol>
+          <button class="pause" type="button" aria-pressed="false" aria-label="{{en:Pause the demo|zh:暂停演示|ja:デモを一時停止}}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" fill="currentColor" d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <p class="note"><span class="en">The phone and tablet apps connect to a TaroBird host: the desktop app, or a headless host on a computer or server.</span><span class="zh">手机和平板 App 需要连接一台 TaroBird 主机：桌面端，或电脑、服务器上的无界面主机。</span><span class="ja">スマートフォンとタブレットの App は TaroBird ホストに接続して使います。ホストは、デスクトップ App か、コンピュータやサーバー上のヘッドレスホストです。</span></p>
+      </div>
+      <div class="c2">
+        <div class="phone"><div class="p-bar" aria-hidden="true"><span>{{en:9:55|zh:9:55|ja:10:48}}</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames" data-dev="ph"><img src="{{root}}assets/ui/{{k}}/phone-1.webp" width="720" height="1440" data-f="1" class=on alt="{{en:The same chat list on the phone|zh:手机上是同样的会话列表|ja:スマホにも同じ会話一覧}}"><img data-src="{{root}}assets/ui/{{k}}/phone-3.webp" width="720" height="1440" data-f="3" aria-hidden=true alt="{{en:The approval request on the phone, with Allow once and Deny|zh:手机上收到批准请求，可以点「允许一次」或「拒绝」|ja:スマホに届いた承認リクエスト。「1 回許可」か「拒否」を選べる}}"><img data-src="{{root}}assets/ui/{{k}}/phone-4.webp" width="720" height="1440" data-f="4" aria-hidden=true alt="{{en:The finished result on the phone|zh:手机上看到完成的结果|ja:スマホで結果を確認}}"><img data-src="{{root}}assets/ui/{{k}}/phone-5.webp" width="720" height="1440" data-f="5" aria-hidden=true alt="{{en:Sending the next request from the phone|zh:在手机上发出下一句要求|ja:スマホから次の依頼を送信}}"><span class="tap t-allow" data-on="3" aria-hidden="true"></span></div><div class="p-home" aria-hidden="true"></div></div>
+      </div>
     </div>
   </div>
-  <img class="hero-scene" src="{{root}}assets/hero-scene.webp" width="1200" height="844" alt="">
 </section>
 
-<section id="video" class="video-sec">
+<section id="features">
   <div class="wrap">
-    <p class="eyebrow"><span class="en">See it in a minute</span><span class="zh">一分钟看懂</span><span class="ja">1 分でわかる</span></p>
-    <h2><span class="en">Your agents. One conversation away.</span><span class="zh">你的智能体，一个对话就能找到</span><span class="ja">あなたのエージェントに、会話ひとつで。</span></h2>
+    <div class="duo head">
+      <h2><span class="en">Every agent is a contact</span><span class="zh">每个智能体，都是你的联系人</span><span class="ja">エージェントは、みんな連絡先</span></h2>
+      <p class="sub"><span class="en">The command-line agents on your computer each become a Bot in TaroBird. Pick a name in the list to see what each one is doing.</span><span class="zh">装在你电脑上的命令行智能体，在 TaroBird 里各是一个 Bot。点左边的名字，看看它们都在忙什么。</span><span class="ja">PC にあるコマンドラインエージェントが、TaroBird ではそれぞれひとつの Bot になります。左の名前を選ぶと、いまの仕事が見られます。</span></p>
+    </div>
+    <div class="win live" id="contacts"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames"><img loading=lazy src="{{root}}assets/ui/{{k}}/bot-codex.webp" width="1770" height="1080" data-f="codex" class=on alt="{{en:Codex lists the pages that still need dark mode|zh:Codex 列出还没有深色模式的页面|ja:Codex が未対応のページを一覧にする}}"><img data-src="{{root}}assets/ui/{{k}}/bot-claude.webp" width="1770" height="1080" data-f="claude" aria-hidden=true alt="{{en:Claude writes the 2.4 release notes|zh:Claude 写好 2.4 的发布说明|ja:Claude が 2.4 のリリースノートを書く}}"><img data-src="{{root}}assets/ui/{{k}}/bot-agy.webp" width="1770" height="1080" data-f="agy" aria-hidden=true alt="{{en:Antigravity makes the launch banner in three sizes|zh:Antigravity 把发布横幅做成三个尺寸|ja:Antigravity が告知バナーを 3 サイズで作る}}"><img data-src="{{root}}assets/ui/{{k}}/bot-kimi.webp" width="1770" height="1080" data-f="kimi" aria-hidden=true alt="{{en:Kimi sums up what users ask for most|zh:Kimi 总结用户呼声最高的三项|ja:Kimi がユーザーの要望をまとめる}}"><img data-src="{{root}}assets/ui/{{k}}/bot-deepseek.webp" width="1770" height="1080" data-f="deepseek" aria-hidden=true alt="{{en:DeepSeek puts the search numbers in a table|zh:DeepSeek 把搜索次数整理成表格|ja:DeepSeek が検索回数を表にする}}"><img data-src="{{root}}assets/ui/{{k}}/bot-opencode.webp" width="1770" height="1080" data-f="opencode" aria-hidden=true alt="{{en:OpenCode makes search faster|zh:OpenCode 把搜索提速一倍|ja:OpenCode が検索を速くする}}"><img data-src="{{root}}assets/ui/{{k}}/bot-pi.webp" width="1770" height="1080" data-f="pi" aria-hidden=true alt="{{en:Pi turns a recording into a to-do list|zh:Pi 把录音整理成待办|ja:Pi が録音を ToDo にまとめる}}"><img data-src="{{root}}assets/ui/{{k}}/bot-omp.webp" width="1770" height="1080" data-f="omp" aria-hidden=true alt="{{en:omp reports the nightly build|zh:omp 汇报夜间构建结果|ja:omp が夜間ビルドを報告する}}"><button type="button" class="hot" data-bot="codex" style="top:21.667%" aria-pressed="true" aria-label="Codex"></button><button type="button" class="hot" data-bot="claude" style="top:30.694%" aria-pressed="false" aria-label="Claude Code"></button><button type="button" class="hot" data-bot="agy" style="top:39.722%" aria-pressed="false" aria-label="Antigravity"></button><button type="button" class="hot" data-bot="kimi" style="top:48.750%" aria-pressed="false" aria-label="Kimi Code"></button><button type="button" class="hot" data-bot="deepseek" style="top:57.778%" aria-pressed="false" aria-label="DeepSeek Harness"></button><button type="button" class="hot" data-bot="opencode" style="top:66.806%" aria-pressed="false" aria-label="OpenCode"></button><button type="button" class="hot" data-bot="pi" style="top:75.833%" aria-pressed="false" aria-label="Pi"></button><button type="button" class="hot" data-bot="omp" style="top:84.861%" aria-pressed="false" aria-label="oh-my-pi"></button></div></div>
+    <ul class="engines" aria-label="{{en:Supported engines|zh:支持的引擎|ja:対応エンジン}}">
+<li><button type="button" data-bot="codex" aria-pressed="true"><img src="{{root}}assets/brand/openai.svg" width="22" height="22" alt="">Codex</button></li>
+<li><button type="button" data-bot="claude" aria-pressed="false"><img src="{{root}}assets/brand/claude.svg" width="22" height="22" alt="">Claude Code</button></li>
+<li><button type="button" data-bot="agy" aria-pressed="false"><img src="{{root}}assets/brand/antigravity.svg" width="22" height="22" alt="">Antigravity</button></li>
+<li><button type="button" data-bot="kimi" aria-pressed="false"><img src="{{root}}assets/brand/kimi.svg" width="22" height="22" alt="">Kimi Code</button></li>
+<li><button type="button" data-bot="deepseek" aria-pressed="false"><img src="{{root}}assets/brand/deepseek.svg" width="22" height="22" alt="">DeepSeek Harness</button></li>
+<li><button type="button" data-bot="opencode" aria-pressed="false"><img src="{{root}}assets/brand/opencode.svg" width="22" height="22" alt="">OpenCode</button></li>
+<li><button type="button" data-bot="pi" aria-pressed="false"><img src="{{root}}assets/brand/pi.svg" width="22" height="22" alt="">Pi</button></li>
+<li><button type="button" data-bot="omp" aria-pressed="false"><img src="{{root}}assets/brand/omp-color.svg" width="22" height="22" alt="">oh-my-pi</button></li>
+    </ul>
+    <p class="small"><span class="en">Install and sign in to a CLI on the computer that runs your Bots. In the desktop workspace, you can check for updates and install them for supported CLIs. TaroBird does not include model accounts or credits.</span><span class="zh">在运行 Bot 的电脑上安装并登录任一 CLI。在桌面端工作区可以检查 CLI 更新，部分 CLI 支持直接升级。模型账号和额度由你自行准备。</span><span class="ja">Bot を実行するコンピュータに CLI をインストールしてログインします。デスクトップのワークスペースで更新を確認し、対応する CLI はその場で更新できます。モデルのアカウントと利用枠はご自身でご用意ください。</span></p>
+    <div class="facts">
+      <div><h3><span class="en">Connect in one scan</span><span class="zh">扫一下就连上</span><span class="ja">スキャンひとつで接続</span></h3><p><span class="en">Scan a QR code or enter a short code to connect your computer, and manage every connection in Devices &amp; network.</span><span class="zh">扫描二维码或输入短码就能连接电脑，所有连接都在「设备与网络」里管理。</span><span class="ja">QR コードを読み取るか、短いコードを入力して PC に接続。接続は「デバイスとネットワーク」でまとめて管理できます。</span></p></div>
+      <div><h3><span class="en">Files open beside the chat</span><span class="zh">附件单独打开</span><span class="ja">ファイルは別のタブで</span></h3><p><span class="en">Preview files in separate tabs without leaving your chat.</span><span class="zh">点开附件就能在独立标签页预览，随时回到原来的对话。</span><span class="ja">会話を開いたまま、別のタブでファイルを確認できます。</span></p></div>
+      <div><h3><span class="en">Reports, right on schedule</span><span class="zh">报告定时送达</span><span class="ja">レポートを決まった時間に</span></h3><p><span class="en">Ask once, and a fresh chart of this week’s work arrives every Friday.</span><span class="zh">说一声，每周五自动把本周的图表发给你。</span><span class="ja">一度頼めば、毎週金曜日に新しいグラフが届きます。</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="agents-together" class="sky dusk">
+  <div class="wrap">
+    <div class="duo head">
+      <h2><span class="en">Say it once. They work it out together.</span><span class="zh">你说一句，它们自己商量</span><span class="ja">ひとこと頼めば、あとは Bot 同士で</span></h2>
+      <p class="sub"><span class="en">You asked Codex to have its work checked. It messages Antigravity, gets two notes back and fixes both.</span><span class="zh">你让 Codex 找人检查，它就给 Antigravity 发消息，拿回两条意见，改好了再告诉你。</span><span class="ja">Codex に確認を頼むと、Antigravity にメッセージを送り、2 点の指摘を受け取り、直してから知らせてくれます。</span></p>
+    </div>
+    <div class="win only-lg w-bots"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-bots"><img class="on" loading="lazy" src="{{root}}assets/ui/{{k}}/bots.webp" width="2200" height="1257" alt="{{en:Codex messages Antigravity for a check; the Bot Comms panel on the right shows the request and the reply|zh:Codex 请 Antigravity 检查，右侧「Bot 通信」里能看到发出的话和收到的回复|ja:Codex が Antigravity に確認を依頼。右の「Bot 通信」に依頼と返信が表示される}}"></div></div>
+    <div class="phone only-sm"><div class="p-bar" aria-hidden="true"><span>{{en:9:55|zh:9:55|ja:10:48}}</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" loading="lazy" src="{{root}}assets/ui/{{k}}/phone-bots.webp" width="720" height="1440" alt="{{en:The same exchange on the phone|zh:手机上看到的同一段往来|ja:同じやり取りをスマホで表示}}"></div><div class="p-home" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <div class="same"><h3><span class="en">Every exchange is on record</span><span class="zh">每次往来都看得见</span><span class="ja">やり取りはすべて見える</span></h3><p><span class="en">Bots ask one another for help and hand back results, and every exchange is listed in the Bot Comms tab of the conversation workspace. Permissions are per direction; one click there lets every Bot on this host message every other one. Groups, Team work workflows and Superagent tickets are more ways to team up.</span><span class="zh">Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Team work 流程和幕僚长工单，是更多的协作方式。</span><span class="ja">Bot 同士が互いに助けを求め、結果を返します。やり取りはすべて会話ワークスペースの「Bot 通信」タブに表示されます。権限は方向ごとに設定し、このタブからワンクリックで、このホスト上のすべての Bot が互いにメッセージを送れるようにできます。グループ、Team work のワークフロー、Superagent のチケットでも連携できます。</span></p></div>
+    <div class="duo team">
+      <div class="c1"><div class="win flat" id="team"><div class="frames r-team"><img loading=lazy src="{{root}}assets/ui/{{k}}/team-1.webp" width="1900" height="1481" data-f="1" class=on alt="{{en:Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check|zh:Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查|ja:Team work のキャンバス：Kimi が変更点を集め、Claude が説明を書き、Codex がサイトを更新し、最後に Antigravity が確認する}}"><img data-src="{{root}}assets/ui/{{k}}/team-2.webp" width="1900" height="1481" data-f="2" aria-hidden=true alt="{{en:Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check|zh:Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查|ja:Team work のキャンバス：Kimi が変更点を集め、Claude が説明を書き、Codex がサイトを更新し、最後に Antigravity が確認する}}"><img data-src="{{root}}assets/ui/{{k}}/team-3.webp" width="1900" height="1481" data-f="3" aria-hidden=true alt="{{en:Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check|zh:Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查|ja:Team work のキャンバス：Kimi が変更点を集め、Claude が説明を書き、Codex がサイトを更新し、最後に Antigravity が確認する}}"><img data-src="{{root}}assets/ui/{{k}}/team-4.webp" width="1900" height="1481" data-f="4" aria-hidden=true alt="{{en:Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check|zh:Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查|ja:Team work のキャンバス：Kimi が変更点を集め、Claude が説明を書き、Codex がサイトを更新し、最後に Antigravity が確認する}}"><img data-src="{{root}}assets/ui/{{k}}/team-5.webp" width="1900" height="1481" data-f="5" aria-hidden=true alt="{{en:Team work canvas: Kimi collects the changes, Claude writes the notes and Codex updates the site, then Antigravity does the final check|zh:Team work 画布：Kimi 收集改动，Claude 写发布说明、Codex 更新官网，最后由 Antigravity 检查|ja:Team work のキャンバス：Kimi が変更点を集め、Claude が説明を書き、Codex がサイトを更新し、最後に Antigravity が確認する}}"></div></div></div>
+      <div class="c2">
+        <h2><span class="en">Link the steps, then press run</span><span class="zh">把步骤连起来，点一下就跑</span><span class="ja">手順をつないで、ひと押しで実行</span></h2>
+        <p class="sub"><span class="en">Team work connects conversations on a canvas. You can see which step is done and who takes over next.</span><span class="zh">Team work 把几个会话连成一张图。哪一步做完了、下一步交给谁，画布上看得清清楚楚。</span><span class="ja">Team work は会話をキャンバスの上でつなぎます。どの手順が終わり、次は誰の番か、ひと目でわかります。</span></p>
+      </div>
+    </div>
+    <div class="duo head board-head">
+      <h2><span class="en">Twelve conversations on one screen</span><span class="zh">十二个会话，一屏看完</span><span class="ja">12 の会話を、ひとつの画面で</span></h2>
+      <p class="sub"><span class="en">ADHD mode puts up to 12 conversations side by side on the desktop, and you can reply in any of them.</span><span class="zh">ADHD 模式把最多 12 个会话并排放在桌面上，每一格都能直接回复。</span><span class="ja">ADHD モードなら、デスクトップに最大 12 の会話を並べて、どれにもその場で返信できます。</span></p>
+    </div>
+    <div class="win board"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-board"><img class="on" loading="lazy" src="{{root}}assets/ui/{{k}}/board.webp" width="2560" height="1315" alt="{{en:ADHD mode with 12 conversations from different Bots side by side|zh:ADHD 模式：不同 Bot 的 12 个会话并排显示|ja:ADHD モード：さまざまな Bot の 12 の会話が並ぶ}}"></div></div>
+  </div>
+</section>
+
+<section class="sky night" id="data">
+  <div class="wrap">
+    <div class="duo head">
+      <h2><span class="en">Several computers, one team</span><span class="zh">几台电脑，一个团队</span><span class="ja">何台あっても、ひとつのチーム</span></h2>
+      <p class="sub"><span class="en">Put your computers and servers in one private network, and the Bots on them can work together too.</span><span class="zh">把你的电脑和服务器连进同一个私有网络，不同电脑上的 Bot 也能一起做事。</span><span class="ja">お使いのコンピュータやサーバーをひとつのプライベートネットワークにつなげば、別々のマシンの Bot も一緒に働けます。</span></p>
+    </div>
+    <div class="hosts">
+      <figure>
+        <div class="win"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="frames r-net"><img class="on" loading="lazy" src="{{root}}assets/ui/{{k}}/net-mac.webp" width="1760" height="1100" alt="{{en:On the Mac, Codex sends the installer to Claude on Windows and gets a test report back|zh:Mac 上的 Codex 把安装包发给 Windows 上的 Claude，并收到测试报告|ja:Mac の Codex が Windows の Claude にインストーラーを送り、テスト報告を受け取る}}"></div></div>
+        <figcaption><b>Mac mini</b><span class="en">You ask for a test on Windows. Codex sends the installer over.</span><span class="zh">你说「再到 Windows 那台上测一下」，Codex 就把安装包发过去。</span><span class="ja">「Windows でもテストして」と頼むと、Codex がインストーラーを送ります。</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win plain"><div class="frames r-net"><img class="on" loading="lazy" src="{{root}}assets/ui/{{k}}/net-win.webp" width="1760" height="1100" alt="{{en:On Windows, Claude tests the build and attaches a PDF report|zh:Windows 上的 Claude 测完，附上 PDF 报告|ja:Windows の Claude がテストし、PDF の報告を添付}}"></div></div>
+        <figcaption><b>Windows PC</b><span class="en">Claude tests it there and returns the report.</span><span class="zh">Claude 在这台上测完，报告自己回到 Mac。</span><span class="ja">Claude がこちらでテストし、報告を Mac に返します。</span></figcaption>
+      </figure>
+    </div>
+    <div class="cross"><p><span class="en">You can authorize individual Bots or enable two-way messaging between two hosts. With two-way messaging on, ordinary Bots on either host can exchange tasks, files and results, including Bots you add later.</span><span class="zh">你可以为 Bot 单独授权，也可以给两台主机开启双向互通。开启后，两边的普通 Bot 都能互相发送任务、文件和结果，之后新建的普通 Bot 也会自动加入。</span><span class="ja">Bot ごとに許可を設定するか、2 台のホスト間で双方向の通信を有効にできます。有効にすると、後から追加した Bot も含め、両方のホストの通常の Bot がタスク、ファイル、結果をやり取りできます。</span></p><p><span class="en">Groups can include Bots from several hosts. A Superagent can delegate a ticket to another host with that host owner’s approval.</span><span class="zh">同一个群组可以邀请多台主机上的 Bot。接收方主机的主人批准后，幕僚长还可以把工单交给那台主机执行。</span><span class="ja">異なるホストの Bot を同じグループに招待できます。Superagent は、受け取り側の所有者の承認を得て別のホストにチケットを委任できます。</span></p></div>
+    <h2 class="own"><span class="en">Your data stays in your hands</span><span class="zh">数据留在你自己手里</span><span class="ja">データはあなたの手元に</span></h2>
+    <div class="pillars">
+      <div class="pillar"><h3><span class="en">No sign-up</span><span class="zh">无需注册</span><span class="ja">登録不要</span></h3><p><span class="en">Devices pair with your host directly. No ads, no analytics.</span><span class="zh">设备直接和你的主机配对。没有广告，没有统计分析。</span><span class="ja">デバイスはホストと直接ペアリングします。広告も分析もありません。</span></p></div>
+      <div class="pillar"><h3><span class="en">Stored on your host</span><span class="zh">存在你的主机上</span><span class="ja">ホストに保存</span></h3><p><span class="en">Conversations and files live only on your host and paired devices. Remote connections use TLS, and a VPS relay only forwards traffic.</span><span class="zh">对话和文件只保存在你的主机和已配对的设备上。远程连接使用 TLS，VPS 中转只转发流量。</span><span class="ja">会話とファイルは、あなたのホストとペアリング済みのデバイスにのみ保存されます。リモート接続には TLS を使用し、VPS リレーはトラフィックを転送するだけです。</span></p></div>
+      <div class="pillar"><h3><span class="en">Open source</span><span class="zh">开源</span><span class="ja">オープンソース</span></h3><p><span class="en">The source code is public on GitHub under the AGPL-3.0 license.</span><span class="zh">源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</span><span class="ja">ソースコードは AGPL-3.0 ライセンスのもと、GitHub で公開されています。</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="duo head">
+      <h2><span class="en">Your agents. One conversation away.</span><span class="zh">你的智能体，一个对话就能找到</span><span class="ja">あなたのエージェントに、会話ひとつで。</span></h2>
+      <p class="sub"><span class="en">A 66-second look at the real app. Music only, no narration. Also on <a href="https://www.youtube.com/watch?v=RGYrekG6z58">YouTube</a>.</span><span class="zh">66 秒看完真实界面。只有配乐，没有旁白。也可以<a href="https://www.youtube.com/watch?v=WX2MQSdv0Yg">在 YouTube 观看</a>。</span><span class="ja">実際の画面を 66 秒で紹介します。画面の文字は英語で、ナレーションはなく音楽のみです。<a href="https://www.youtube.com/watch?v=RGYrekG6z58">YouTube</a> でもご覧いただけます。</span></p>
+    </div>
     <div class="video">
-      <video controls playsinline preload="none" poster="{{root}}assets/promo-poster.webp" aria-label="{{en:TaroBird product overview video|zh:TaroBird 产品介绍视频|ja:TaroBird 製品紹介ビデオ}}" aria-describedby="video-desc">
-        <source src="{{root}}assets/tarobird-promo.mp4" type="video/mp4">
+      <video controls playsinline preload="none" poster="{{root}}assets/promo-poster-{{en:en|zh:zh|ja:en}}.webp" aria-label="{{en:TaroBird product overview video|zh:TaroBird 产品介绍视频|ja:TaroBird 製品紹介ビデオ}}" aria-describedby="video-desc">
+        <source src="{{root}}assets/tarobird-promo-{{en:en|zh:zh|ja:en}}.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="small"><span class="en">On-screen text is in English. Music only, no narration. Also on <a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a>.</span><span class="zh">画面文字为英文，只有配乐。也可以<a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">在 YouTube 观看</a>。</span><span class="ja">画面の文字は英語で、ナレーションはなく音楽のみです。<a href="https://www.youtube.com/watch?v=R0WvfGiIFiw">YouTube</a> でもご覧いただけます。</span></p>
-    <p class="sr-only" id="video-desc"><span class="en">Video description: a 57-second overview with on-screen English text and music, no narration. Agents on several computers wait for your input; a task starts at your desk and finishes on your phone. Then: pick up a session in TaroBird with /resume; design an Agent Bus workflow and watch the handoffs; put your Bots in one group; a Superagent routes each task to the right model; replies you can explore, such as a chart; Bots hand work to each other and bring back results; every computer joins one private network; browse the web and write Markdown notes in Workbench; see and control another Mac. It ends on the TaroBird title, “Your agents. One conversation away.”, and github.com/cloveric/tarobird.</span><span class="zh">视频说明：57 秒产品介绍，画面文字为英文，只有配乐，没有旁白。几台电脑上的智能体都在等你回复；任务在电脑上开始，在手机上完成。随后依次是：用 /resume 在 TaroBird 里接着之前的会话；用 Agent Bus 设计流程、看工作交接；把多个 Bot 拉进一个群；幕僚长把每项任务分给合适的模型；可以展开查看的回复，例如图表；Bot 之间互相交接工作并带回结果；每台电脑加入同一个私有网络；在 Workbench 里浏览网页、写 Markdown 笔记；查看并控制另一台 Mac。结尾是 TaroBird 标题「Your agents. One conversation away.」和 github.com/cloveric/tarobird。</span><span class="ja">ビデオの説明：57 秒の製品紹介です。画面の文字は英語で、ナレーションはなく音楽のみです。複数のコンピュータ上のエージェントがあなたの返答を待ち、タスクはデスクで始まってスマートフォンで仕上がります。続いて、/resume で TaroBird にセッションを引き継ぐ、Agent Bus でワークフローを設計して引き継ぎを確認する、複数の Bot をひとつのグループに集める、Superagent が各タスクを適したモデルに振り分ける、グラフなど操作できる返信、Bot 同士が作業を引き渡して結果を持ち帰る、すべてのコンピュータがひとつのプライベートネットワークに参加する、Workbench で Web を閲覧し Markdown ノートを書く、別の Mac の画面を見て操作する、という場面が続きます。最後に TaroBird のタイトル「Your agents. One conversation away.」と github.com/cloveric/tarobird が表示されます。</span></p>
+    <p class="sr-only" id="video-desc"><span class="en">Video description: a 66-second overview with music and no narration. Eight AI agents wait in eight separate terminal windows, then gather in one TaroBird list like contacts. A chat is dragged to the sidebar to keep it one click away. A task starts at the desk and is approved on the phone, in sync on both. Codex messages Antigravity for a check, and every word can be read in Bot Comms. Several computers join one network: Codex on the Mac mini sends a build to Claude on the Windows PC, and the test report comes back. A Team work canvas runs step by step, then conversations fill the screen side by side. It ends on “Open source.”, the TaroBird title and github.com/cloveric/tarobird.</span><span class="zh">视频说明：66 秒产品介绍，只有配乐，没有旁白。八个 AI 智能体原本在八个终端窗口里等你回复，随后像联系人一样聚到 TaroBird 的一个列表里；把头像拖到侧边栏，点一下就回到对话；任务在电脑上开始，在手机上批准，两边同步；Codex 给 Antigravity 发消息请它检查，每一句都能在「Bot 通信」里看到；几台电脑连成一张网，Mac mini 上的 Codex 把安装包发给 Windows 电脑上的 Claude，测试报告自己带回来；Team work 画布一步接一步地执行；多个会话并排铺满屏幕。结尾是「开源，自己部署。」、TaroBird 标题和 github.com/cloveric/tarobird。</span><span class="ja">ビデオの説明：66 秒の製品紹介です。画面の文字は英語で、音楽のみです。8 つの AI エージェントが 8 つのターミナルで返事を待ち、TaroBird のひとつの一覧に連絡先のように集まります。会話をサイドバーにドラッグすると、ワンクリックで戻れます。タスクはデスクで始まり、スマートフォンで許可し、両方の画面が同期します。Codex が Antigravity に確認を頼み、そのやり取りは「Bot 通信」ですべて読めます。複数のコンピュータがひとつのネットワークにつながり、Mac mini の Codex が Windows PC の Claude にビルドを送り、テスト報告が返ってきます。Team work のキャンバスが順に実行され、会話が画面いっぱいに並びます。最後に「Open source.」、TaroBird のタイトル、github.com/cloveric/tarobird が表示されます。</span></p>
   </div>
 </section>
 
-<section id="how" class="flush">
+<section id="how">
   <div class="wrap">
-    <p class="eyebrow"><span class="en">Get started</span><span class="zh">三步开始</span><span class="ja">3 ステップではじめる</span></p>
     <h2><span class="en">Install on your computer, scan once with your phone</span><span class="zh">装好电脑端，手机扫一扫就能用</span><span class="ja">コンピュータにインストールして、スマートフォンでスキャンするだけ</span></h2>
     <div class="steps">
-      <div class="step"><div class="n">01</div>
+      <div class="step"><div class="n">1</div>
         <h3><span class="en">Install the desktop app</span><span class="zh">安装桌面端</span><span class="ja">デスクトップ App をインストール</span></h3>
         <p><span class="en">Install TaroBird on your Mac or Windows PC, make it your host, and create a Bot with an AI engine already installed on that computer.</span><span class="zh">在 Mac 或 Windows 上安装 TaroBird，设为主机，新建 Bot 并选择电脑上已装好的 AI 引擎。</span><span class="ja">Mac または Windows PC に TaroBird をインストールしてホストにし、そのコンピュータにインストール済みの AI エンジンで Bot を作成します。</span></p></div>
-      <div class="step"><div class="n">02</div>
+      <div class="step"><div class="n">2</div>
         <h3><span class="en">Pair your phone</span><span class="zh">手机扫码配对</span><span class="ja">スマートフォンをペアリング</span></h3>
         <p><span class="en">Open Add device on the computer to show a QR code, scan it with your phone, then confirm the 8-digit code on the computer.</span><span class="zh">在电脑上打开「添加设备」显示二维码，手机扫一下，再在电脑上确认 8 位配对码。</span><span class="ja">コンピュータで「デバイスを追加」を開いて QR コードを表示し、スマートフォンでスキャンしてから、コンピュータで 8 桁のコードを承認します。</span></p></div>
-      <div class="step"><div class="n">03</div>
+      <div class="step"><div class="n">3</div>
         <h3><span class="en">Work from anywhere</span><span class="zh">随时随地派任务</span><span class="ja">どこからでも作業</span></h3>
         <p><span class="en">Connect directly on the same Wi-Fi; when you are out, reach your computer through Tailscale, a relay server you run yourself, or your own Cloudflare Tunnel.</span><span class="zh">同一 Wi-Fi 直接连；外出时通过 Tailscale、你自己部署的中转服务器，或你自己的 Cloudflare Tunnel 连回电脑。</span><span class="ja">同じ Wi-Fi なら直接接続できます。外出先からは、Tailscale、ご自身で運用するリレーサーバー、またはご自身の Cloudflare Tunnel 経由でコンピュータに接続します。</span></p></div>
     </div>
   </div>
 </section>
 
-<section id="features" class="flush">
-  <div class="wrap">
-    <p class="eyebrow"><span class="en">Features</span><span class="zh">功能</span><span class="ja">機能</span></p>
-    <h2><span class="en">Several Bots, one conversation, every step visible</span><span class="zh">多个 Bot，一个对话，进度一目了然</span><span class="ja">複数の Bot、ひとつの会話、すべてのステップが見える</span></h2>
-    <p class="sub"><span class="en">Scan a QR code or enter a short code to connect your computer. Manage connections in Devices &amp; network, and preview files in separate tabs without leaving your chat.</span><span class="zh">扫描二维码或输入短码就能连接电脑。在「设备与网络」里管理连接，点开附件就能在独立标签页预览，随时回到原来的对话。</span><span class="ja">QR コードを読み取るか、短いコードを入力して PC に接続。「デバイスとネットワーク」で接続を管理し、会話を開いたまま別のタブでファイルを確認できます。</span></p>
-    <div class="carousel">
-      <button class="car-btn prev" type="button" aria-controls="gallery" aria-label="{{en:Previous screenshots|zh:上一组截图|ja:前のスクリーンショット}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="{{en:Screenshots, use the arrow keys to scroll|zh:截图，可用方向键左右滚动|ja:スクリーンショット（矢印キーでスクロール）}}">
-        <img src="{{root}}assets/shots/{{shot}}-02.webp" width="540" height="1173" loading="lazy" alt="{{en:One conversation, every screen: the same chat on a laptop and a phone. Start at your desk, pick it up on your phone.|zh:同一个对话，电脑手机接着聊：同一段对话同时显示在笔记本电脑和手机上。在电脑上开始，在手机上继续。|ja:ひとつの会話をどの画面でも：ノートパソコンとスマートフォンに同じ会話が表示されています。デスクで始めて、スマホで続きを。}}">
-        <img src="{{root}}assets/shots/{{shot}}-03.webp" width="540" height="1173" loading="lazy" alt="{{en:Follow every step: in a phone chat, Codex finds why large uploads fail, shows the fix and adds a changelog line. Send a task, watch it run, get the result.|zh:每一步都看得见：手机对话里，Codex 找到大文件上传失败的原因，给出修复并补上更新日志。派任务、看进度、收结果。|ja:作業の流れを一歩ずつ追える：スマートフォンの会話で、Codex が大きなファイルのアップロードが失敗する原因を見つけ、修正を示して変更履歴に追記します。タスクを送って、進み具合を見て、結果を受け取る。}}">
-        <img src="{{root}}assets/shots/{{shot}}-09.webp" width="540" height="1173" loading="lazy" alt="{{en:Bots work together: in a release-check group, Bots on this computer and on another computer each report on their part. They ask each other for help, on one computer or across computers.|zh:Bot 之间互相协作：在发布检查群里，本机和另一台电脑上的 Bot 各自汇报负责的部分。互相求助、交接任务，同一台电脑或跨电脑都行。|ja:Bot 同士が連携：リリース確認のグループで、このコンピュータと別のコンピュータの Bot がそれぞれ担当分を報告します。同じコンピュータでも、複数のコンピュータ間でも。}}">
-        <img src="{{root}}assets/shots/{{shot}}-04.webp" width="540" height="1173" loading="lazy" alt="{{en:Several Bots, one conversation: Claude Code and Codex plan a beta together. They split the work and check each other.|zh:多个 Bot 一起讨论：Claude Code 和 Codex 一起规划测试版，分工协作，互相把关。|ja:複数の Bot が一緒に話し合う：Claude Code と Codex がベータ版の計画を一緒に立てます。作業を分担して、お互いにチェックします。}}">
-        <img src="{{root}}assets/shots/{{shot}}-10.webp" width="540" height="1173" loading="lazy" alt="{{en:Every chat at a glance: Overview groups every conversation by host and state.|zh:全部对话，一眼看清：全览按主机和状态排好每个对话。|ja:すべての会話をひと目で：「全体」ではホストと状態ごとに会話を並べます。}}">
-        <img src="{{root}}assets/shots/{{shot}}-05.webp" width="540" height="1173" loading="lazy" alt="{{en:Reports, right on schedule: Codex charts this week's finished tasks and schedules a fresh chart every Friday. Ask once, get it every week.|zh:图表报告定时送达：Codex 把本周完成的任务做成图表，并设好每周五自动发来。说一声，每周自动发来。|ja:レポートを決まった時間に：Codex が今週完了したタスクをグラフにし、毎週金曜日に新しいグラフが届くよう設定します。一度頼めば、毎週届きます。}}">
-        <img src="{{root}}assets/shots/{{shot}}-06.webp" width="540" height="1173" loading="lazy" alt="{{en:Every task, one inbox: the message list with every Bot and conversation, on every device.|zh:所有任务一目了然：消息列表里是所有 Bot 与对话，多端同步。|ja:すべてのタスクを一か所で確認：メッセージ一覧に、すべての Bot と会話が並びます。どのデバイスでも。}}">
-        <img src="{{root}}assets/shots/{{shot}}-08.webp" width="540" height="1173" loading="lazy" alt="{{en:Your data stays home: no account, no ads, no analytics.|zh:数据留在自己手里：没有账号，没有广告，没有统计分析。|ja:データはあなたの手元に：アカウント不要。広告なし。アクセス解析もなし。}}">
-      </div>
-      <button class="car-btn next" type="button" aria-controls="gallery" aria-label="{{en:Next screenshots|zh:下一组截图|ja:次のスクリーンショット}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <div class="engines">
-      <span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">Kimi Code</span><span class="chip">DeepSeek Harness</span><span class="chip">Antigravity</span><span class="chip">Pi</span><span class="chip">oh-my-pi</span><span class="chip">OpenCode</span>
-    </div>
-    <p class="small"><span class="en">Install and sign in to a CLI on the computer that runs your Bots. In the desktop workspace, you can check for updates and install them for supported CLIs. TaroBird does not include model accounts or credits.</span><span class="zh">在运行 Bot 的电脑上安装并登录任一 CLI。在桌面端工作区可以检查 CLI 更新，部分 CLI 支持直接升级。模型账号和额度由你自行准备。</span><span class="ja">Bot を実行するコンピュータに CLI をインストールしてログインします。デスクトップのワークスペースで更新を確認し、対応する CLI はその場で更新できます。モデルのアカウントと利用枠はご自身でご用意ください。</span></p>
-  </div>
-</section>
-
-<section id="agents-together" class="flush">
-  <div class="wrap">
-    <p class="eyebrow"><span class="en">Agents working together</span><span class="zh">Agent 协作</span><span class="ja">エージェントの連携</span></p>
-    <h2><span class="en">On one computer and across your computers</span><span class="zh">同一台电脑，或跨多台电脑</span><span class="ja">1 台のコンピュータ内でも、複数のコンピュータ間でも</span></h2>
-    <p class="sub"><span class="en">Bots are not only for you to talk to. They can ask one another for help, hand off work and send results back, whether they run on the same computer or on different computers in your private network.</span><span class="zh">Bot 不只是陪你聊天。它们可以互相求助、把工作交出去、再把结果带回来，无论是在同一台电脑上，还是分布在你私有网络里的不同电脑上。</span><span class="ja">Bot はあなたが話しかけるだけの相手ではありません。互いに助けを求め、作業を引き継ぎ、結果を返すことができます。同じコンピュータ上で動いていても、プライベートネットワーク内の別々のコンピュータで動いていても同じです。</span></p>
-    <img class="agents-img" src="{{root}}assets/agent-network-{{k}}.webp" width="2560" height="1624" loading="lazy" alt="{{en:How Bots work together: on one computer, Bots message each other, share groups, run Teamwork workflows and take Superagent tickets; across computers, authorized Bots exchange tasks, files and results, join cross-host groups and receive delegated Superagent work|zh:Bot 如何协作：同一台电脑上，Bot 之间互发消息、同在一个群组、跑 Teamwork 流程、接幕僚长的工单；跨电脑时，获授权的 Bot 之间传递任务、文件与结果，加入跨主机群组，接收幕僚长委派的工作|ja:Bot の連携方法：1 台のコンピュータ内では、Bot 同士がメッセージを送り合い、グループを共有し、Agent Bus のワークフローを実行し、Superagent のチケットを引き受ける。複数のコンピュータ間では、許可された Bot がタスク、ファイル、結果をやり取りし、クロスホストグループに参加し、Superagent から委任された作業を受け取る}}">
-    <div class="agents-cols">
-      <div class="step">
-        <h3><span class="en">On one computer</span><span class="zh">同一台电脑</span><span class="ja">1 台のコンピュータ内で</span></h3>
-        <p><span class="en">Bots ask one another for help and hand back results, and every exchange is listed in the Bot Comms tab of the conversation workspace. Permissions are per direction; one click there lets every Bot on this host message every other one. Groups, Teamwork workflows and Superagent tickets are more ways to team up.</span><span class="zh">Bot 之间可以互相求助、把结果带回来，每次往来都列在会话工作区的「Bot 通信」标签里。授权按方向生效，在这个标签里一键就能让本机所有 Bot 相互通信。群组、Teamwork 流程和幕僚长工单，是更多的协作方式。</span><span class="ja">Bot 同士が互いに助けを求め、結果を返します。やり取りはすべて会話ワークスペースの「Bot 通信」タブに表示されます。権限は方向ごとに設定し、このタブからワンクリックで、このホスト上のすべての Bot が互いにメッセージを送れるようにできます。グループ、Agent Bus のワークフロー、Superagent のチケットでも連携できます。</span></p>
-      </div>
-      <div class="step">
-        <h3><span class="en">Across your computers</span><span class="zh">跨多台电脑</span><span class="ja">複数のコンピュータ間で</span></h3>
-        <p><span class="en">You can authorize individual Bots or enable two-way messaging between two hosts. With two-way messaging on, ordinary Bots on either host can exchange tasks, files and results, including Bots you add later.</span><span class="zh">你可以为 Bot 单独授权，也可以给两台主机开启双向互通。开启后，两边的普通 Bot 都能互相发送任务、文件和结果，之后新建的普通 Bot 也会自动加入。</span><span class="ja">Bot ごとに許可を設定するか、2 台のホスト間で双方向の通信を有効にできます。有効にすると、後から追加した Bot も含め、両方のホストの通常の Bot がタスク、ファイル、結果をやり取りできます。</span></p>
-      </div>
-    </div>
-    <p class="small"><span class="en">Groups can include Bots from several hosts. A Superagent can delegate a ticket to another host with that host owner’s approval.</span><span class="zh">同一个群组可以邀请多台主机上的 Bot。接收方主机的主人批准后，Superagent 还可以把工单交给那台主机执行。</span><span class="ja">異なるホストの Bot を同じグループに招待できます。Superagent は、受け取り側の所有者の承認を得て別のホストにチケットを委任できます。</span></p>
-  </div>
-</section>
-
 <section id="download" class="band">
   <div class="wrap">
-    <p class="eyebrow"><span class="en">Download</span><span class="zh">下载</span><span class="ja">ダウンロード</span></p>
-    <h2><span class="en">Downloads for supported platforms</span><span class="zh">支持的平台下载</span><span class="ja">対応プラットフォーム向けダウンロード</span></h2>
-    <p class="sub"><span id="rel-line">{{en:Desktop and CLI|zh:桌面端和 CLI|ja:デスクトップ版と CLI}} · v<span data-desktop>{{version}}</span> · Android APK · v<span data-android>{{androidVersion}}</span></span> <a class="star" href="https://github.com/cloveric/tarobird"><span class="en">★ Star on GitHub</span><span class="zh">★ 在 GitHub 点个 Star</span><span class="ja">★ GitHub でスターを付ける</span></a></p>
-    <div class="downloads">
+    <div class="duo head">
+      <h2><span class="en">Get TaroBird</span><span class="zh">下载 TaroBird</span><span class="ja">TaroBird をダウンロード</span></h2>
+      <p class="rel"><span id="rel-line">{{en:Desktop and CLI|zh:桌面端和 CLI|ja:デスクトップ版と CLI}} · v<span data-desktop>{{version}}</span> · Android APK · v<span data-android>{{androidVersion}}</span></span> <a class="star" href="https://github.com/cloveric/tarobird"><span class="en">★ Star on GitHub</span><span class="zh">★ 在 GitHub 点个 Star</span><span class="ja">★ GitHub でスターを付ける</span></a></p>
+    </div>
+    <div class="duo downloads">
+      <div class="c1">
+      <p class="dl-group"><span class="en">On your computer</span><span class="zh">装在电脑上</span><span class="ja">コンピュータに</span></p>
       <div class="dl" data-os="mac"><span class="rec-tag"><span class="en">For you</span><span class="zh">推荐</span><span class="ja">おすすめ</span></span>
         <h3>macOS</h3>
         <p class="meta"><span class="en">Apple silicon (M-series) · macOS 13 or later · notarized by Apple</span><span class="zh">Apple 芯片（M 系列）· macOS 13 及以上 · 已通过 Apple 公证</span><span class="ja">Apple シリコン（M シリーズ）· macOS 13 以降 · Apple の公証済み</span></p>
@@ -172,6 +236,15 @@ if(p)location.replace(p+location.search+location.hash)})();
         <a class="go" id="dl-win" href="https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v{{version}}/TaroBird_{{version}}_x64-setup.exe"><span class="en">Download .exe</span><span class="zh">下载 .exe</span><span class="ja">.exe をダウンロード</span></a>
         <span class="meta size" id="sz-win"></span>
       </div>
+      <div class="dl" data-os="server">
+        <h3><span class="en">Server / headless host</span><span class="zh">服务器 / 无界面主机</span><span class="ja">サーバー / ヘッドレスホスト</span></h3>
+        <p class="meta"><span class="en">Run the host without a desktop window on a macOS, Windows or Linux computer or server (Node 22.12+).</span><span class="zh">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</span><span class="ja">デスクトップウィンドウなしで、macOS、Windows、Linux のコンピュータやサーバー上でホストを実行します（Node 22.12 以降）。</span></p>
+        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v{{version}}/tarobird-{{version}}.tgz"><span class="en">Download CLI package</span><span class="zh">下载 CLI 包</span><span class="ja">CLI パッケージをダウンロード</span></a>
+        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md"><span class="en">Install guide</span><span class="zh">安装说明</span><span class="ja">インストール手順</span></a></span>
+      </div>
+      </div>
+      <div class="c2">
+      <p class="dl-group"><span class="en">On your phone</span><span class="zh">装在手机上</span><span class="ja">スマートフォンに</span></p>
       <div class="dl" data-os="ios"><span class="rec-tag"><span class="en">For you</span><span class="zh">推荐</span><span class="ja">おすすめ</span></span>
         <h3>iPhone &amp; iPad</h3>
         <p class="meta"><span class="en">Free on the App Store (not available in mainland China).</span><span class="zh">免费，App Store 下载。中国大陆 App Store 暂未上架。</span><span class="ja">App Store で無料配信中（中国本土では未配信）。</span></p>
@@ -185,39 +258,23 @@ if(p)location.replace(p+location.search+location.hash)})();
         <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v{{androidVersion}}/TaroBird_{{androidVersion}}_android.apk"><span class="en">Download Android <span data-android>{{androidVersion}}</span> APK</span><span class="zh">下载 Android <span data-android>{{androidVersion}}</span> APK</span><span class="ja">Android <span data-android>{{androidVersion}}</span> の APK をダウンロード</span></a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v{{androidVersion}}/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
-      <div class="dl" data-os="server">
-        <h3><span class="en">Server / headless host</span><span class="zh">服务器 / 无界面主机</span><span class="ja">サーバー / ヘッドレスホスト</span></h3>
-        <p class="meta"><span class="en">Run the host without a desktop window on a macOS, Windows or Linux computer or server (Node 22.12+).</span><span class="zh">不开桌面窗口，在 macOS、Windows 或 Linux 电脑或服务器上作为主机运行（需要 Node 22.12+）。</span><span class="ja">デスクトップウィンドウなしで、macOS、Windows、Linux のコンピュータやサーバー上でホストを実行します（Node 22.12 以降）。</span></p>
-        <a class="go" id="dl-cli" href="https://github.com/cloveric/tarobird/releases/download/v{{version}}/tarobird-{{version}}.tgz"><span class="en">Download CLI package</span><span class="zh">下载 CLI 包</span><span class="ja">CLI パッケージをダウンロード</span></a>
-        <span class="alt"><a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md"><span class="en">Install guide</span><span class="zh">安装说明</span><span class="ja">インストール手順</span></a></span>
       </div>
+    </div>
+    <div class="dl-foot">
       <div class="dl">
-        <h3><span class="en">All releases &amp; checksums</span><span class="zh">所有版本与校验</span><span class="ja">すべてのリリースとチェックサム</span></h3>
+        <h3><span class="en">All releases &amp; checksums</span><span class="zh">所有版本与校验</span><span class="ja">すべてのリリースと<br class="only-sm">チェックサム</span></h3>
         <p class="meta"><span class="en">Find recent chats across hosts when sharing from your phone. On desktop, photo controls stay in place as you browse and fade when idle.</span><span class="zh">手机分享时，选「按历史」就能跨主机查找最近的对话。桌面看图时，切换图片不会移动按钮，停止操作后按钮会淡出。</span><span class="ja">スマホから共有するときに、ホストをまたいで最近の会話を探せます。デスクトップの画像操作ボタンは、画像を切り替えても位置が変わらず、操作を止めると消えます。</span></p>
         <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v{{version}}"><span class="en">Read the {{version}} release notes</span><span class="zh">查看 {{version}} 发布说明</span><span class="ja">{{version}} のリリースノートを見る</span></a>
         <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v{{version}}/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases"><span class="en">All releases</span><span class="zh">所有版本</span><span class="ja">すべてのリリース</span></a></span>
       </div>
-    </div>
-    <div class="req"><b><span class="en">Note:</span><span class="zh">提示：</span><span class="ja">ご注意：</span></b> <span class="en">The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</span><span class="zh">手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</span><span class="ja">スマートフォンとタブレットの App は単体では使えません。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使うため、先にホストを用意してから、スマートフォンをペアリングしてください。ペアリング済みのブラウザからは、ホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>も使えます。</span></div>
-  </div>
-</section>
-
-<section id="data">
-  <div class="wrap">
-    <p class="eyebrow"><span class="en">Your data</span><span class="zh">你的数据</span><span class="ja">あなたのデータ</span></p>
-    <h2><span class="en">Your data stays with you</span><span class="zh">数据留在你自己手里</span><span class="ja">データはあなたの手元に</span></h2>
-    <div class="pillars">
-      <div class="pillar"><h3><span class="en">No sign-up</span><span class="zh">无需注册</span><span class="ja">登録不要</span></h3><p><span class="en">Devices pair with your host directly. No ads, no analytics.</span><span class="zh">设备直接和你的主机配对。没有广告，没有统计分析。</span><span class="ja">デバイスはホストと直接ペアリングします。広告も分析もありません。</span></p></div>
-      <div class="pillar"><h3><span class="en">Stored on your host</span><span class="zh">存在你的主机上</span><span class="ja">ホストに保存</span></h3><p><span class="en">Conversations and files live only on your host and paired devices. Remote connections use TLS, and a VPS relay only forwards traffic.</span><span class="zh">对话和文件只保存在你的主机和已配对的设备上。远程连接使用 TLS，VPS 中转只转发流量。</span><span class="ja">会話とファイルは、あなたのホストとペアリング済みのデバイスにのみ保存されます。リモート接続には TLS を使用し、VPS リレーはトラフィックを転送するだけです。</span></p></div>
-      <div class="pillar"><h3><span class="en">Open source</span><span class="zh">开源</span><span class="ja">オープンソース</span></h3><p><span class="en">The source code is public on GitHub under the AGPL-3.0 license.</span><span class="zh">源代码在 GitHub 公开，采用 AGPL-3.0 许可证。</span><span class="ja">ソースコードは AGPL-3.0 ライセンスのもと、GitHub で公開されています。</span></p></div>
+      <div class="req"><b><span class="en">Note:</span><span class="zh">提示：</span><span class="ja">ご注意：</span></b> <span class="en">The phone and tablet apps do not work on their own. They connect to a TaroBird host, either the desktop app or a headless host: set one up first, then pair your phone with it. A paired browser can also use the host's <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client</a>.</span><span class="zh">手机端（iPhone、iPad、Android）不能单独使用，需要连接一台 TaroBird 主机，可以是桌面端，也可以是无界面主机。请先装好主机，再用手机配对。配对过的浏览器也可以使用主机自带的<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版</a>。</span><span class="ja">スマートフォンとタブレットの App は単体では使えません。TaroBird ホスト（デスクトップ App またはヘッドレスホスト）に接続して使うため、先にホストを用意してから、スマートフォンをペアリングしてください。ペアリング済みのブラウザからは、ホストの <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアント</a>も使えます。</span></div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="flush">
+<section id="faq">
   <div class="wrap">
-    <p class="eyebrow"><span class="en">FAQ</span><span class="zh">问答</span><span class="ja">Q&amp;A</span></p>
-    <h2><span class="en">Common questions</span><span class="zh">常见问题</span><span class="ja">よくある質問</span></h2>
+    <h2><span class="en">Questions and answers</span><span class="zh">常见问题</span><span class="ja">よくある質問</span></h2>
     <div class="faq">
       <div class="qa" id="faq-what">
         <h3><span class="en">What is TaroBird?</span><span class="zh">TaroBird 是什么？</span><span class="ja">TaroBird とは何ですか？</span></h3>
@@ -238,6 +295,13 @@ if(p)location.replace(p+location.search+location.hash)})();
     </div>
   </div>
 </section>
+
+<section class="sky day dawn">
+  <div class="wrap">
+    <h2><span class="en">Ask tonight. Read the results in the morning.</span><span class="zh">睡前说一句，早上收结果。</span><span class="ja">寝る前にひとこと。朝には結果が届く。</span></h2>
+    <div class="cta"><a class="btn" href="#download"><span class="en">Get TaroBird</span><span class="zh">下载 TaroBird</span><span class="ja">TaroBird をダウンロード</span></a><a class="ghost" href="https://github.com/cloveric/tarobird"><span class="en">View the source on GitHub</span><span class="zh">在 GitHub 查看源代码</span><span class="ja">GitHub でソースを見る</span></a></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -255,31 +319,61 @@ if(p)location.replace(p+location.search+location.hash)})();
 
 <script>
 (function(){
+  var d=document,q=function(s,r){return (r||d).querySelector(s)},qa=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   // Remember the language picked in the switcher; "/" follows it on later visits.
-  var ls=document.querySelectorAll('.lang-switch a'),i;
-  for(i=0;i<ls.length;i++)ls[i].addEventListener('click',function(){try{localStorage.setItem('tb-lang',this.getAttribute('data-lang'))}catch(e){}});
-  // Carousel: the arrow buttons move about one screenful; arrow keys, Home and End work on the focused strip.
-  var g=document.getElementById('gallery'),pv=document.querySelector('.car-btn.prev'),nx=document.querySelector('.car-btn.next');
-  function card(){var c=g.querySelector('img');return c?c.getBoundingClientRect().width+18:268}
-  function upd(){pv.disabled=g.scrollLeft<8;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
-  function by(x){g.scrollBy({left:x,behavior:'smooth'})}
-  function go(dir){var s=card();by(dir*Math.max(s,Math.floor(g.clientWidth/s)*s))}
-  pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
-  g.addEventListener('keydown',function(e){var k=e.key;
-    if(k==='ArrowRight')by(card());else if(k==='ArrowLeft')by(-card());
-    else if(k==='Home')g.scrollTo({left:0,behavior:'smooth'});else if(k==='End')g.scrollTo({left:g.scrollWidth,behavior:'smooth'});
-    else return;e.preventDefault()});
-  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
-  g.addEventListener('load',upd,true);upd();
-  // Platform: recommend its download card, and point the main button at its app.
+  qa('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}})});
+  // The bar turns white once the page moves off the top.
+  var nav=q('.nav');function bar(){nav.classList.toggle('on',window.scrollY>24)}
+  window.addEventListener('scroll',bar,{passive:true});bar();
+
+  // Screens are stacked images. Later ones load after the page, or just before they are needed.
+  function load(box){qa('img[data-src]',box).forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  function show(box,f){qa('img',box).forEach(function(i){var on=i.getAttribute('data-f')===String(f);
+    if(on&&i.hasAttribute('data-src')){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}
+    i.classList.toggle('on',on);if(on)i.removeAttribute('aria-hidden');else i.setAttribute('aria-hidden','true')})}
+  function near(el,fn,m){if(!('IntersectionObserver' in window))return fn(true);
+    new IntersectionObserver(function(e,o){e.forEach(function(x){if(fn(x.isIntersecting)===true&&x.isIntersecting)o.disconnect()})},{rootMargin:m||'0px'}).observe(el)}
+
+  // Hero: one task, moving between the computer and the phone.
+  var demo=q('#demo'),pc=q('.frames[data-dev=pc]',demo),ph=q('.frames[data-dev=ph]',demo),bs=qa('[data-step]',demo),pause=q('.pause',demo),
+      time=[3400,3000,4200,3600,4200],cur=1,timer=0,seen=false,held=calm;
+  function step(n){cur=n;var b=bs[n-1];
+    bs.forEach(function(x,i){if(i===n-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current');x.classList.toggle('past',i<n-1)});
+    demo.style.setProperty('--t',time[n-1]+'ms');
+    show(pc,b.getAttribute('data-d'));show(ph,b.getAttribute('data-p'));
+    qa('.tap',demo).forEach(function(t){t.classList.toggle('go',t.getAttribute('data-on')===String(n))});go()}
+  function go(){clearTimeout(timer);var run=seen&&!held&&!d.hidden;demo.classList.toggle('playing',run);
+    if(run)timer=setTimeout(function(){step(cur%5+1)},time[cur-1])}
+  function hold(h){held=h;pause.setAttribute('aria-pressed',h?'true':'false');go()}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){hold(true);step(i+1)})});
+  pause.addEventListener('click',function(){hold(!held)});
+  d.addEventListener('visibilitychange',go);
+  near(demo,function(v){seen=v;go()});
+  if(calm){hold(true);step(3)}
+  window.addEventListener('load',function(){load(demo)});
+
+  // Contacts: click a name in the real window, or an engine below it.
+  var box=q('#contacts'),pick=qa('[data-bot]');
+  if(!calm)box.classList.add('hint');
+  pick.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-bot');box.classList.remove('hint');
+    show(q('.frames',box),k);pick.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bot')===k?'true':'false')})})});
+  near(box,function(v){if(v)load(box);return v},'400px');
+
+  // Team work runs once when it comes into view.
+  var team=q('#team');near(team,function(v){if(v)load(team);return v},'400px');
+  near(team,function(v){if(!v)return;if(calm){show(team,5);return true}
+    [2,3,4,5].forEach(function(f,i){setTimeout(function(){show(team,f)},900+i*1300)});return true},'-35% 0px');
+
+  // Platform: recommend its download, and point the main button at its app.
   var ua=navigator.userAgent||'',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
-  var rec=os&&document.querySelector('.dl[data-os="'+os+'"]'); if(rec) rec.classList.add('rec');
+  var rec=os&&q('.dl[data-os="'+os+'"]');if(rec)rec.classList.add('rec');
   if(os==='android'||os==='ios'){
-    var cta=document.getElementById('cta-main');
+    var cta=q('#cta-main');
     cta.textContent=cta.getAttribute('data-'+os);
-    cta.href=document.getElementById('cta-'+os).href;
-    document.getElementById('cta-ios').hidden=true;
-    document.getElementById('cta-android').hidden=true;
+    cta.href=q('#cta-'+os).href;
+    q('#cta-ios').hidden=true;
+    q('#cta-android').hidden=true;
   }
 })();
 </script>
