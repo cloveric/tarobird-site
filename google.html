@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TaroBird Google connections</title>
-<meta name="description" content="How optional Google connections work with TaroBird: what Gmail, Calendar and Google Docs tools can do, what to check before connecting, and how to disconnect and remove data. In English, Chinese and Japanese.">
+<meta name="description" content="How TaroBird works with Google: signing in to see and edit your Google Calendar, tools you set up yourself, and how to disconnect. In English, Chinese and Japanese.">
 <link rel="canonical" href="https://cloveric.github.io/tarobird-site/google.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TaroBird">
 <meta property="og:title" content="TaroBird Google connections">
-<meta property="og:description" content="How optional Google connections work with TaroBird: what Gmail, Calendar and Google Docs tools can do, what to check before connecting, and how to disconnect and remove data. In English, Chinese and Japanese.">
+<meta property="og:description" content="How TaroBird works with Google: signing in to see and edit your Google Calendar, tools you set up yourself, and how to disconnect. In English, Chinese and Japanese.">
 <meta property="og:url" content="https://cloveric.github.io/tarobird-site/google.html">
 <meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/hero.webp">
 <meta property="og:locale" content="en_US">
@@ -16,63 +16,81 @@
 <body><main>
 <nav><a href="index.html">TaroBird</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
 <h1>Google connections</h1><p class="lang"><a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
-<p>TaroBird is a self-hosted AI workspace. Google access is optional and is set up by the owner of your host. Available operations depend on the tools installed on that host and the permissions you grant. A Google connection is not required to use ordinary TaroBird chats.</p>
-<h2>What the tools can do</h2>
+<p>TaroBird is a self-hosted AI workspace that runs on your own computer. Connecting Google is optional.</p>
+<h2>Google Calendar in the workspace</h2>
+<p>The calendar in the TaroBird workspace shows your Google Calendar next to your other entries. Click <strong>Sign in with Google</strong> on the computer that runs your host, allow access on Google's page in your browser, and your events appear. You can then add, change and delete events without leaving TaroBird.</p>
 <ul>
-<li><strong>Gmail:</strong> a separately configured mail tool, such as Google Workspace CLI (gws), can find and read messages, summarize requested mail, prepare drafts, send mail, and manage labels or messages when you request those actions.</li>
-<li><strong>Calendar:</strong> a separately configured calendar tool can find events, check your schedule, and create, update or delete events at your request.</li>
-<li><strong>Google Docs:</strong> TaroBird's document export can create a Google document from a response or update an exported document after the host owner configures Google Docs authorization.</li>
+<li><strong>One permission:</strong> events on the calendars you own (<code>https://www.googleapis.com/auth/calendar.events.owned</code>). TaroBird needs to read events to show them, and to write them so that you can add, change and delete them.</li>
+<li><strong>Not requested:</strong> guest names and addresses, contacts, Gmail, files, or calendars that other people own. Meetings with guests are view-only in TaroBird.</li>
+<li><strong>No copy, no AI:</strong> events are not saved to disk by TaroBird and are not given to Bots or AI models. The sign-in token stays in your computer's credential store.</li>
 </ul>
-<p>These are distinct connections. Granting access to one does not automatically connect the others. An OAuth app name belongs to the project used by your configured tool; older developer configurations may show <code>gws-client</code>. Public OAuth verification is not yet complete. This page does not claim Google approval.</p>
-<h2>Before connecting</h2>
-<p>Read the <a href="privacy.html#google">Google data section of our privacy policy</a>. Review the account and permissions shown by Google. Mail and calendar content returned to an AI agent may be included in the conversation and sent to the model provider selected for that agent. Do not connect an account unless you trust the host operator and have reviewed that provider's data-use and retention settings.</p>
-<p>Use Google data only for the user-requested feature. Do not use it for advertising, resale, or training general-purpose AI models. Cloud processing must meet Google's Limited Use requirements; a provider's availability in TaroBird does not establish that it is eligible to receive Google data.</p>
-<p>The planned public integration will support local inference or reviewed cloud API configurations only. Its processing restrictions and Google data-access review are not yet complete. Existing self-configured tools must not be treated as an approved public connection or as proof that every selectable model can process Google data.</p>
+<p>Details are in the <a href="privacy.html#google">Google Calendar section of our privacy policy</a>. The sign-in is available in TaroBird versions whose calendar shows the Sign in with Google button. This page does not claim Google endorsement.</p>
+<h2>Tools you set up yourself</h2>
+<p>A host owner can also give Bots separate tools. They use the owner's own Google Cloud project, not TaroBird's sign-in:</p>
+<ul>
+<li><strong>Gmail and Calendar:</strong> a tool such as Google Workspace CLI (gws) can find and read messages, prepare drafts, send mail, or manage events when you request it.</li>
+<li><strong>Google Docs:</strong> <code>tarobot gdocs</code> can create a document from a response or update an exported document.</li>
+</ul>
+<p>What such a tool returns to a Bot can become part of the conversation and be sent to the AI provider selected for that Bot. Before connecting, review the permissions shown by Google and the provider's data-use settings, and read <a href="privacy.html#google-tools">Google tools you set up yourself</a> in our privacy policy. The availability of a model in TaroBird does not establish that it may process Google data.</p>
 <h2>Google website sign-in and app authorization</h2>
-<p>Google website sign-in establishes a session in the browser where you sign in. It does not authorize Gmail or Calendar APIs. Google OAuth authorization must take place in a supported external browser, such as your normal Chrome or Safari, not in an application-controlled embedded browser.</p>
-<p>Continue using a Google website in that external browser. Its cookies and signed-in session are not copied into TaroBird. For an app authorization flow, follow the setup tool's instructions and its callback; Google Docs host authorization must be completed on the computer running that host.</p>
+<p>Google website sign-in establishes a session in the browser where you sign in. It does not connect your calendar or Gmail to TaroBird. Google OAuth authorization must take place in a supported external browser, such as your normal Chrome or Safari, not in an application-controlled embedded browser.</p>
+<p>Continue using a Google website in that external browser. Its cookies and signed-in session are not copied into TaroBird. The calendar sign-in and Google Docs authorization must be completed on the computer that runs the host.</p>
 <h2>Disconnect and remove data</h2>
 <ol>
-<li>In your <a href="https://myaccount.google.com/connections">Google Account's third-party connections</a>, find the app used for authorization and remove its access.</li>
-<li>Disconnect the corresponding host tool. For Google Docs, the host owner can run <code>tarobot gdocs logout</code>. For gws, use <code>gws auth logout</code>. Other connectors have their own disconnect controls.</li>
-<li>Remove saved conversation copies, downloaded files and backups from the host and devices where they were stored. Revoking access does not erase earlier copies, Google mailbox items, or Google documents.</li>
+<li><strong>Calendar:</strong> open <strong>My calendars → Manage → Disconnect</strong> in the calendar. TaroBird asks Google to end the access and deletes the token. No copy of your events remains.</li>
+<li>You can also remove TaroBird or another app in your <a href="https://myaccount.google.com/connections">Google Account's third-party connections</a>.</li>
+<li>Disconnect any tool that you set up yourself. For Google Docs, the host owner can run <code>tarobot gdocs logout</code>. For gws, use <code>gws auth logout</code>. Other connectors have their own disconnect controls.</li>
+<li>For those tools, remove saved conversation copies, downloaded files and backups from the host and devices where they were stored. Revoking access does not erase earlier copies, Google mailbox items, or Google documents.</li>
 <li>Use the relevant browser's <strong>Clear browsing data</strong> controls to remove cookies, website data and browsing history. Browser sign-out and API revocation are separate.</li>
 </ol>
 <p>For help, see <a href="support.html">Support</a>. Never put emails, tokens, authorization codes or connection details in a public issue.</p>
 <h2 id="zh">Google 连接说明</h2>
 <p class="muted">本中文版仅供参考。如内容有出入，以英文版为准。</p>
-<p>TaroBird 是自托管 AI 工作区。Google 连接是可选功能，由主机所有者配置；实际操作取决于主机安装的工具及你授予的权限。普通聊天不要求连接 Google。</p>
-<p><strong>Gmail、日历：</strong>通过单独配置的工具（例如 gws）按你的要求查找和读取邮件、起草或发送邮件、管理邮件和标签，以及查询、创建、修改或删除日程。<strong>Google 文档：</strong>主机配置 Google Docs 授权后，可以把回答导出为文档或更新已导出的文档。三者的授权互相独立。</p>
-<p>Google 授权页面的应用名称由所用项目决定，早期开发配置可能显示 <code>gws-client</code>。公开 OAuth 验证尚未完成，本页面不表示 Google 已批准本应用。</p>
-<p>连接前请阅读<a href="privacy.html#google-zh">Google 数据隐私说明</a>，核对 Google 显示的账号和权限。工具读回的邮件或日程可能进入对话，并发送给该 Bot 使用的模型服务商。请先确认主机运营者、模型服务商及其数据使用和保留设置。Google 数据只能用于用户请求的功能，不得用于广告、转售或通用 AI 模型训练；服务商出现在 TaroBird 的可选列表中，并不意味着它已符合 Google 数据处理要求。</p>
-<p>计划中的公开集成仅支持本地推理或经核验的云端 API 配置，相关限制措施和 Google 数据权限审核尚未完成。当前自行配置的工具不等于已获审核的公开连接，也不表示所有可选模型都能处理 Google 数据。</p>
+<p>TaroBird 是运行在你自己电脑上的自托管 AI 工作区。连接 Google 是可选的。</p>
+<h3>工作区里的 Google 日历</h3>
+<p>TaroBird 工作区的日历可以把你的 Google 日历和其他日程放在一起显示。在运行主机的电脑上点「用 Google 登录」，在浏览器的 Google 页面上允许，日程就会出现。之后可以直接在 TaroBird 里新建、修改和删除日程。</p>
+<ul>
+<li><strong>只要一项权限：</strong>你自己拥有的日历里的日程（<code>https://www.googleapis.com/auth/calendar.events.owned</code>）。读取是为了显示，写入是为了让你新建、修改和删除。</li>
+<li><strong>不会请求：</strong>客人的姓名和邮箱、联系人、Gmail、文件，以及别人拥有的日历。有客人的会议在 TaroBird 里只能查看。</li>
+<li><strong>不留副本，不交给 AI：</strong>TaroBird 不会把日程存到磁盘，也不会交给 Bot 或 AI 模型。登录令牌保存在你电脑的凭据存储中。</li>
+</ul>
+<p>详情见<a href="privacy.html#google-zh">隐私政策中的 Google 日历部分</a>。日历里有「用 Google 登录」按钮的 TaroBird 版本可以使用这项功能。本页面不表示获得 Google 背书。</p>
+<h3>你自己配置的工具</h3>
+<p>主机所有者还可以为 Bot 单独配置工具，它们使用所有者自己的 Google Cloud 项目，不使用 TaroBird 的登录。<strong>Gmail、日历：</strong>例如 Google Workspace CLI（gws），可以按你的要求查找和读取邮件、起草、发送邮件或管理日程。<strong>Google 文档：</strong><code>tarobot gdocs</code> 可以把回答导出为文档或更新已导出的文档。</p>
+<p>工具返回给 Bot 的内容可能进入对话，并发送给该 Bot 使用的 AI 服务商。连接前请核对 Google 显示的权限和服务商的数据使用设置，并阅读隐私政策中的<a href="privacy.html#google-tools-zh">你自己配置的 Google 工具</a>。模型出现在 TaroBird 中，不代表它可以处理 Google 数据。</p>
 <h3>内置浏览器与 Google 登录</h3>
-<p>登录 Google 网页和授权 Gmail／日历 API 是两件事。Google OAuth 授权需要使用支持的外部浏览器，例如你常用的 Chrome 或 Safari。Google 网页请在该浏览器里继续使用，登录状态和 Cookie 不会复制回 TaroBird。应用授权则按配置工具的提示和回调完成；主机的 Google Docs 授权须在运行该主机的电脑上完成。</p>
+<p>登录 Google 网页，不会把日历或 Gmail 连接到 TaroBird。Google OAuth 授权需要使用支持的外部浏览器，例如你常用的 Chrome 或 Safari。Google 网页请在该浏览器里继续使用，登录状态和 Cookie 不会复制回 TaroBird。日历登录和 Google Docs 授权都要在运行主机的电脑上完成。</p>
 <h3>断开与删除</h3>
-<p>先在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中移除对应应用的访问权限，再断开主机工具。Google Docs 使用 <code>tarobot gdocs logout</code>，gws 使用 <code>gws auth logout</code>。按需清理主机、设备、下载目录和备份中的已保存内容。撤销授权不会删除之前保存的副本，也不会删除 Google 中的邮件或文档。网页 Cookie、网站数据和历史记录通过对应浏览器的“清除浏览数据”单独管理。</p>
+<p><strong>日历：</strong>在日历里打开「我的日历 → 管理 → 断开」，TaroBird 会请 Google 结束授权并删除令牌，不留日程副本。也可以在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中移除对应应用。</p>
+<p><strong>自己配置的工具：</strong>Google Docs 使用 <code>tarobot gdocs logout</code>，gws 使用 <code>gws auth logout</code>。按需清理主机、设备、下载目录和备份中的已保存内容。撤销授权不会删除之前保存的副本，也不会删除 Google 中的邮件或文档。网页 Cookie、网站数据和历史记录通过对应浏览器的“清除浏览数据”单独管理。</p>
 <div lang="ja">
 <h2 id="ja">Google 連携について</h2>
 <p class="muted">この日本語版は参考訳です。内容に相違がある場合は英語版が優先されます。</p>
-<p>TaroBird はセルフホスト型の AI ワークスペースです。Google へのアクセスはオプションで、ホストの所有者が設定します。利用できる操作は、そのホストにインストールされたツールと、あなたが付与する権限によって異なります。通常の TaroBird のチャットを使うのに、Google 連携は必要ありません。</p>
-<h3>ツールでできること</h3>
+<p>TaroBird は、自分のコンピュータで動くセルフホスト型の AI ワークスペースです。Google との接続は任意です。</p>
+<h3>ワークスペースの Google カレンダー</h3>
+<p>TaroBird のワークスペースにあるカレンダーは、Google カレンダーをほかの予定と並べて表示します。ホストを実行しているコンピュータで「Google でログイン」をクリックし、ブラウザの Google のページで許可すると、予定が表示されます。その後は TaroBird の中で予定を追加、変更、削除できます。</p>
 <ul>
-<li><strong>Gmail：</strong>Google Workspace CLI（gws）など、別途設定したメールツールは、あなたが依頼したときに、メッセージの検索と読み取り、依頼されたメールの要約、下書きの作成、メールの送信、ラベルやメッセージの管理を行えます。</li>
-<li><strong>Calendar：</strong>別途設定したカレンダーツールは、あなたの依頼に応じて、予定の検索、スケジュールの確認、予定の作成・更新・削除を行えます。</li>
-<li><strong>Google Docs：</strong>ホストの所有者が Google Docs の認可を設定すると、TaroBird のドキュメントエクスポート機能で、回答から Google ドキュメントを作成したり、エクスポート済みのドキュメントを更新したりできます。</li>
+<li><strong>権限は 1 つだけ：</strong>あなたが所有するカレンダーの予定（<code>https://www.googleapis.com/auth/calendar.events.owned</code>）。表示するために読み取り、追加、変更、削除できるように書き込みます。</li>
+<li><strong>要求しないもの：</strong>ゲストの名前とメールアドレス、連絡先、Gmail、ファイル、ほかの人が所有するカレンダー。ゲストのいる会議は TaroBird では表示のみです。</li>
+<li><strong>コピーなし、AI なし：</strong>TaroBird は予定をディスクに保存せず、Bot や AI モデルにも渡しません。ログインのトークンはコンピュータの資格情報ストアに保存されます。</li>
 </ul>
-<p>これらは別々の接続です。1 つにアクセスを許可しても、ほかが自動的に接続されることはありません。OAuth のアプリ名は、設定したツールが使うプロジェクトに属します。古い開発者向けの構成では <code>gws-client</code> と表示される場合があります。公開向けの OAuth 検証はまだ完了していません。このページは、Google の承認を受けていることを主張するものではありません。</p>
-<h3>接続する前に</h3>
-<p><a href="privacy.html#google-ja">プライバシーポリシーの Google データに関するセクション</a>をお読みください。Google が表示するアカウントと権限を確認してください。AI エージェントに返されたメールやカレンダーの内容は会話に含まれ、そのエージェント用に選ばれたモデル提供元に送信されることがあります。ホストの運用者を信頼し、その提供元のデータ利用と保持の設定を確認した場合を除き、アカウントを接続しないでください。</p>
-<p>Google のデータは、ユーザーが依頼した機能のためにのみ使用してください。広告、転売、汎用 AI モデルのトレーニングに使用してはなりません。クラウドでの処理は Google の Limited Use 要件を満たす必要があります。ある提供元が TaroBird で利用できるからといって、その提供元が Google のデータを受け取る適格性があることにはなりません。</p>
-<p>計画中の公開連携は、ローカル推論または審査済みのクラウド API 構成のみをサポートします。その処理制限と、Google のデータアクセス審査はまだ完了していません。既存の自己設定ツールを、承認済みの公開接続として扱ったり、選択可能なすべてのモデルが Google のデータを処理できることの証明として扱ったりしてはなりません。</p>
+<p>詳しくは<a href="privacy.html#google-ja">プライバシーポリシーの Google カレンダーのセクション</a>をご覧ください。このログインは、カレンダーに「Google でログイン」ボタンがあるバージョンの TaroBird で使えます。このページは、Google の推奨を受けていることを主張するものではありません。</p>
+<h3>自分で設定するツール</h3>
+<p>ホストの所有者は、Bot に別のツールを設定することもできます。これらは所有者自身の Google Cloud プロジェクトを使い、TaroBird のログインは使いません。</p>
+<ul>
+<li><strong>Gmail とカレンダー：</strong>Google Workspace CLI（gws）などのツールは、あなたの依頼に応じて、メールの検索と読み取り、下書き、送信、予定の管理を行えます。</li>
+<li><strong>Google ドキュメント：</strong><code>tarobot gdocs</code> は、回答からドキュメントを作成したり、書き出したドキュメントを更新したりできます。</li>
+</ul>
+<p>ツールが Bot に返した内容は会話の一部になり、その Bot 用に選ばれた AI 提供元に送信されることがあります。接続する前に、Google が表示する権限と、その提供元のデータ利用の設定を確認し、プライバシーポリシーの<a href="privacy.html#google-tools-ja">自分で設定する Google ツール</a>をお読みください。TaroBird でモデルを選べることは、そのモデルが Google のデータを処理してよいことを意味しません。</p>
 <h3>Google の Web サイトへのサインインと App の認可</h3>
-<p>Google の Web サイトへのサインインは、サインインしたブラウザ内にセッションを確立するものです。Gmail や Calendar の API を認可するものではありません。Google OAuth の認可は、App が制御する組み込みブラウザではなく、普段お使いの Chrome や Safari などの対応する外部ブラウザで行う必要があります。</p>
-<p>Google の Web サイトは、その外部ブラウザで引き続きご利用ください。その Cookie とサインイン済みのセッションは TaroBird にコピーされません。App の認可フローでは、セットアップツールの手順とコールバックに従ってください。Google Docs のホスト認可は、そのホストを実行しているコンピュータ上で完了する必要があります。</p>
+<p>Google の Web サイトへのサインインは、サインインしたブラウザ内にセッションを確立するものです。カレンダーや Gmail を TaroBird に接続するものではありません。Google OAuth の認可は、App が制御する組み込みブラウザではなく、普段お使いの Chrome や Safari などの対応する外部ブラウザで行う必要があります。</p>
+<p>Google の Web サイトは、その外部ブラウザで引き続きご利用ください。その Cookie とサインイン済みのセッションは TaroBird にコピーされません。カレンダーのログインと Google Docs の認可は、ホストを実行しているコンピュータ上で完了する必要があります。</p>
 <h3>接続解除とデータの削除</h3>
 <ol>
-<li><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>で、認可に使ったアプリを見つけ、そのアクセス権を削除します。</li>
-<li>対応するホストツールの接続を解除します。Google Docs の場合、ホストの所有者は <code>tarobot gdocs logout</code> を実行できます。gws の場合は <code>gws auth logout</code> を使います。その他のコネクタには、それぞれ独自の接続解除の機能があります。</li>
-<li>保存された会話のコピー、ダウンロードしたファイル、バックアップを、それらが保存されているホストとデバイスから削除します。アクセス権を取り消しても、以前のコピー、Google のメールボックス内のアイテム、Google のドキュメントは消去されません。</li>
+<li><strong>カレンダー：</strong>カレンダーで「マイカレンダー → 管理 → 切断」を開きます。TaroBird は Google にアクセスの終了を求め、トークンを削除します。予定のコピーは残りません。</li>
+<li><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>で、TaroBird やほかのアプリのアクセス権を削除することもできます。</li>
+<li>自分で設定したツールの接続を解除します。Google Docs の場合、ホストの所有者は <code>tarobot gdocs logout</code> を実行できます。gws の場合は <code>gws auth logout</code> を使います。その他のコネクタには、それぞれ独自の接続解除の機能があります。</li>
+<li>それらのツールについては、保存された会話のコピー、ダウンロードしたファイル、バックアップを、それらが保存されているホストとデバイスから削除します。アクセス権を取り消しても、以前のコピー、Google のメールボックス内のアイテム、Google のドキュメントは消去されません。</li>
 <li>該当するブラウザの<strong>閲覧データを消去</strong>機能を使って、Cookie、Web サイトのデータ、閲覧履歴を削除します。ブラウザからのサインアウトと API の取り消しは別のものです。</li>
 </ol>
 <p>ヘルプは<a href="support.html#ja">サポート</a>をご覧ください。メール、トークン、認可コード、接続情報を公開の issue に絶対に書き込まないでください。</p>

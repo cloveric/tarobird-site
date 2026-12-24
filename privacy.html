@@ -16,7 +16,7 @@
 <body><main>
 <nav><a href="index.html">TaroBird</a><a href="support.html">Support</a></nav>
 <h1>TaroBird Privacy Policy</h1>
-<p class="muted">Effective date: December 24, 2026</p>
+<p class="muted">Effective date: December 25, 2026</p>
 <p class="lang"><a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
 
 <p>TaroBird is a set of apps (iOS, Android, macOS, Windows and a command-line host) for using AI agents that run on computers you control. This policy explains what happens to your information when you use the TaroBird apps.</p>
@@ -37,15 +37,26 @@
 <h2>AI services you configure</h2>
 <p>Your host runs AI agents (for example command-line agents and models from providers such as OpenAI, Anthropic or DeepSeek) using accounts and API keys that you set up on the host. When you send a message to a Bot, your host may send that message and related files to the AI provider you chose. That processing is governed by the provider's own terms and privacy policy. The TaroBird developer does not receive this data.</p>
 
-<h2 id="google">Optional Google connections</h2>
-<p>Google access is configured separately by your host owner and requires your authorization. Depending on the installed tool and granted permissions, accessed data may include your account email and basic profile; email headers, senders, recipients, message bodies, attachments, drafts and labels; calendar names, event titles, descriptions, times, locations and attendees; and Google document content selected for creation or update. These permissions are not required for ordinary TaroBird chat.</p>
-<p>The purpose is to perform the mail, scheduling or document task you request, such as finding a message, drafting a reply, changing a requested event or exporting a response. Data returned by a tool may become part of the agent context, conversation history or downloaded files on your host. A paired device can receive conversation results. If a cloud AI model is selected, the relevant content may be transmitted to that provider for processing; this is not a local-only data path.</p>
-<p>Google passwords are entered into Google's sign-in page, not a TaroBird account form. Connected tools keep their own authorization credentials on the host. The built-in Google Docs integration stores its refresh token in the supported operating-system credential store. Other tools have their own credential-storage controls, which the host owner must configure securely. Credentials must not be included in chat messages or public support requests.</p>
-<p>TaroBird does not operate an advertising, data-resale or general-purpose-model-training service. Google data must be used only for the requested feature and must not be sold, used for advertising, or used to train general-purpose AI models. The use and transfer of information received from Google APIs must adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements, and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace user data policy</a>. Host operators must select and configure any downstream AI provider accordingly; availability as a model option does not establish eligibility to process Google data.</p>
-<p>The planned public Google integration is limited to local inference or cloud API configurations whose data use, retention and onward transfers have been reviewed for these requirements. Consumer subscriptions, custom proxies and alternative model endpoints are not automatically eligible. The existing separately configured host tools do not yet enforce this restriction across every model and conversation; the managed public integration will remain unavailable until the controls and review are complete.</p>
-<h3>Retention, disconnection and deletion</h3>
-<p>Stored conversations, tool outputs, attachments and backups remain under the control of the host operator and paired-device users. There is no developer-operated retention period or central deletion service for these self-hosted copies. Disconnecting a tool stops its future authorized access but does not by itself erase previously stored copies or data already processed by a third-party provider. Remove those copies and backups separately using the host, device and provider controls. Removing a conversation from view is not a promise that every backup or tool-generated file has been erased.</p>
-<p>Revoke the application's access in <a href="https://myaccount.google.com/connections">Google Account third-party connections</a> and disconnect the corresponding tool on your host. Instructions for Google Docs and gws are on the <a href="google.html">Google connections page</a>. Revocation does not delete your original Google emails, calendar events or documents.</p>
+<h2 id="google">Google Calendar sign-in</h2>
+<p>The calendar in the TaroBird workspace can show your Google Calendar. This is optional: it starts only when the host owner clicks <strong>Sign in with Google</strong> and allows access on Google's page. TaroBird works without it.</p>
+<h3>What TaroBird accesses</h3>
+<p>TaroBird asks for one permission, <code>https://www.googleapis.com/auth/calendar.events.owned</code>: events on the calendars you own. It uses your primary calendar and reads each event's title, description, location, start and end, its link in Google Calendar, whether it repeats, and whether it has guests or another organizer. It does not request the names or email addresses of guests, your contacts, your Gmail, your files, or calendars that other people own.</p>
+<h3>How it is used</h3>
+<p>Events are shown in the calendar on the host owner's own devices. TaroBird creates, changes or deletes an event only when you do so in the calendar. Google data is used for nothing else.</p>
+<h3>Where it is kept</h3>
+<p>The host reads events directly from Google when you open the calendar and passes them to your paired device over the encrypted connection. They are held in memory only and are not saved to disk by TaroBird. The sign-in token stays in the credential store of the host's operating system (macOS Keychain, or Secret Service on Linux). You enter your Google password on Google's page, never in TaroBird.</p>
+<h3>Who receives it</h3>
+<p>Nobody else. The TaroBird developer does not receive your calendar data or your token. If your device reaches the host through a relay, the relay forwards encrypted data and does not decrypt it. Calendar data from this sign-in is not given to Bots or AI models. It is not sold, not shared, not used for advertising, and not used to train AI models.</p>
+<p>TaroBird's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h3>Disconnecting and deletion</h3>
+<p>In the calendar, open <strong>My calendars → Manage → Disconnect</strong>, or use <strong>Settings → General → Google account</strong>. TaroBird then asks Google to end the access and deletes the token from the host. Because no copy of your events is kept, nothing else is left to delete. You can also end the access in <a href="https://myaccount.google.com/connections">Google Account third-party connections</a>. Your events in Google Calendar are not affected.</p>
+
+<h2 id="google-tools">Google tools you set up yourself</h2>
+<p>A host owner can also give Bots separate tools for Gmail, Google Calendar or Google Docs, for example Google Workspace CLI (gws) or <code>tarobot gdocs</code>. These tools use the owner's own Google Cloud project, not TaroBird's sign-in, and they are not part of the calendar described above.</p>
+<p>Depending on the tool and the permissions you grant to it, it may access email, calendar events or documents to perform the task you request. What such a tool returns can become part of the conversation on your host and, if the Bot uses a cloud AI model, can be sent to that provider. The owner of the project is responsible for meeting the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace user data policy</a>, including when choosing an AI provider. Google data must not be sold, used for advertising, or used to train general-purpose AI models.</p>
+<p>Each tool keeps its own credentials on the host. <code>tarobot gdocs</code> uses the operating system's credential store. Never put credentials in chat messages or public support requests.</p>
+<p>Conversations, tool results, attachments and backups stay under the control of the host owner and the people using paired devices. Disconnecting a tool stops its future access but does not erase copies that were saved earlier or data that another provider has already processed. Instructions are on the <a href="google.html">Google connections page</a>.</p>
+
 <h2>Embedded browser and website accounts</h2>
 <p>Websites you open receive normal browser requests and handle your information under their own policies. Cookies, website storage, cache and any enabled browsing history are kept in the browser's local profile. TaroBird's personal browser and conversation browser profiles are separate. Browser tools provide controls to clear browsing history or website data.</p>
 <p>When you authorize a Bot to operate a conversation browser, page text, screenshots or files it reads may enter that Bot's context and be processed by its configured model. Google website sign-in and Google API authorization are separate. Use a supported external browser for Google authorization; its cookies are not imported into TaroBird. Signing out of a website does not revoke a separate API connection.</p>
@@ -80,7 +91,7 @@
 
 <h2 id="zh">TaroBird 隐私政策（中文版）</h2>
 <p class="muted">本中文版仅供参考。如内容有出入，以英文版为准。</p>
-<p class="muted">生效日期：2026 年 12 月 24 日</p>
+<p class="muted">生效日期：2026 年 12 月 25 日</p>
 <p>TaroBird 是一组应用（iOS、Android、macOS、Windows 以及命令行主机），用来使用运行在你自己电脑上的 AI 智能体。本政策说明你使用 TaroBird 时信息如何处理。</p>
 <h3>概要</h3>
 <ul>
@@ -94,15 +105,18 @@
 <p>主机通信连接你扫描或粘贴的主机地址，例如局域网电脑、Tailscale 网络里的电脑或你运行的中转服务器，并使用与主机身份绑定的加密。可选工具连接主机运营者选择的服务；内置浏览器连接你打开的网站；更新检查和下载连接所配置的分发服务。</p>
 <h3>你配置的 AI 服务</h3>
 <p>你的主机使用你在主机上配置的账号和 API 密钥运行 AI 智能体（例如 OpenAI、Anthropic、DeepSeek 等服务商的命令行智能体和模型）。你给 Bot 发消息时，主机可能会把消息和相关文件发给你选择的 AI 服务商处理，这部分适用服务商自己的条款和隐私政策。TaroBird 开发者不会收到这些数据。</p>
-<h3 id="google-zh">可选 Google 连接</h3>
-<p>Google 访问由主机所有者单独配置，并须获得你的授权。根据工具和权限，可能访问账号邮箱和基本资料；邮件标题、发件人、收件人、正文、附件、草稿及标签；日历名称、事件标题、说明、时间、地点和参与者；以及你选择创建或更新的 Google 文档内容。普通聊天不要求这些权限。</p>
-<p>这些数据用于你请求的邮件、日程或文档任务，例如查找邮件、起草回复、修改指定日程或导出回答。工具返回的内容可能进入智能体上下文、主机对话历史或下载文件，配对设备也可能收到对话结果。使用云端模型时，相关内容可能传给该模型服务商处理，并非全部只在本地处理。</p>
-<p>Google 密码在 Google 登录页输入，不通过 TaroBird 账号表单收集。工具在主机上管理各自的授权凭据；内置 Google Docs 使用受支持操作系统的凭据存储保存刷新令牌，其他工具有各自的存储机制，主机所有者应安全配置。请勿把凭据放入聊天或公开求助内容。</p>
-<p>TaroBird 不运营广告、数据转售或通用模型训练服务。Google 数据只能用于请求的功能，不得出售、用于广告或通用 AI 模型训练。Google API 数据的使用和传输须遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（包括 Limited Use 要求）及 <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace 数据政策</a>。主机运营者须据此选择和配置下游模型服务；模型可被选用不代表它已符合 Google 数据处理要求。</p>
-<p>计划中的公开 Google 集成仅允许本地推理，或已核验数据用途、保留及后续传输条件的云端 API 配置。个人订阅、第三方转发及其他模型地址不会自动获得资格。现有单独配置的主机工具尚未对所有模型和对话强制执行这一限制；统一的公开集成会在控制措施及审核完成后开放。</p>
-<h3>保留、断开与删除</h3>
-<p>对话、工具结果、附件和备份由主机运营者及配对设备的使用者管理。开发者不提供针对这些自托管副本的统一保留期限或集中删除服务。断开工具不会自动清除已有副本或第三方服务已处理的内容，须通过主机、设备和服务商的相应功能分别清理。把对话从界面移除，不代表所有备份和工具生成的文件都已擦除。</p>
-<p>可在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中撤销对应应用权限，并在主机断开工具；具体方法见 <a href="google.html">Google 连接说明</a>。撤销授权不会删除 Google 中原有的邮件、日程或文档。</p>
+<h3 id="google-zh">用 Google 登录日历</h3>
+<p>TaroBird 工作区里的日历可以显示你的 Google 日历。这是可选功能：只有主机所有者点了「用 Google 登录」并在 Google 页面上允许后才会开始。不连接也能正常使用 TaroBird。</p>
+<p><strong>访问什么：</strong>TaroBird 只申请一项权限 <code>https://www.googleapis.com/auth/calendar.events.owned</code>，即你自己拥有的日历里的日程。它使用你的主日历，读取每条日程的标题、说明、地点、开始和结束时间、在 Google 日历中的链接、是否重复，以及是否有客人或由他人组织。它不会请求客人的姓名或邮箱、你的联系人、Gmail、文件，也不会请求别人拥有的日历。</p>
+<p><strong>怎么使用：</strong>日程只显示在主机所有者自己设备的日历里。只有你在日历中操作时，TaroBird 才会新建、修改或删除日程。Google 数据不作其他用途。</p>
+<p><strong>存在哪里：</strong>打开日历时，主机直接向 Google 读取日程，并通过加密连接传给你的已配对设备。日程只在内存中，TaroBird 不会把它们存到磁盘。登录令牌保存在主机操作系统的凭据存储中（macOS 钥匙串，或 Linux 的 Secret Service）。Google 密码在 Google 页面输入，不会输入到 TaroBird。</p>
+<p><strong>谁会收到：</strong>没有其他人。TaroBird 开发者收不到你的日历数据和令牌。如果设备通过中转连接主机，中转只转发加密数据，不会解密。通过这次登录得到的日历数据不会交给 Bot 或 AI 模型，不会出售、共享、用于广告，也不会用于训练 AI 模型。TaroBird 对 Google API 所获信息的使用和向其他应用的传输，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括其中的 Limited Use 要求。</p>
+<p><strong>断开与删除：</strong>在日历里打开「我的日历 → 管理 → 断开」，或到「设置 → 通用 → Google 账号」。TaroBird 会请 Google 结束授权，并从主机删除令牌。日程没有留下副本，所以没有其他内容需要删除。你也可以在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中结束授权。Google 日历里的日程不受影响。</p>
+<h3 id="google-tools-zh">你自己配置的 Google 工具</h3>
+<p>主机所有者还可以为 Bot 单独配置 Gmail、Google 日历或 Google 文档工具，例如 Google Workspace CLI（gws）或 <code>tarobot gdocs</code>。这些工具使用所有者自己的 Google Cloud 项目，不使用 TaroBird 的登录，也不属于上面所说的日历功能。</p>
+<p>根据工具和你授予的权限，它们可能为了完成你要求的任务而访问邮件、日程或文档。工具返回的内容可能进入主机上的对话；如果 Bot 使用云端 AI 模型，也可能发送给该服务商。项目所有者须遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> 和 <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace 数据政策</a>，选择 AI 服务商时也一样。Google 数据不得出售、用于广告或训练通用 AI 模型。</p>
+<p>每个工具在主机上各自保存凭据，<code>tarobot gdocs</code> 使用操作系统的凭据存储。请勿把凭据放入聊天或公开求助内容。</p>
+<p>对话、工具结果、附件和备份由主机所有者和已配对设备的使用者管理。断开工具会停止之后的访问，但不会清除之前保存的副本，也不会清除其他服务商已经处理的数据。具体方法见 <a href="google.html#zh">Google 连接说明</a>。</p>
 <h3>内置浏览器与网站账号</h3>
 <p>打开的网站会接收正常网页请求，并按各自政策处理信息。Cookie、网站存储、缓存及已启用的历史记录保存在本地浏览器配置中。个人浏览器与对话浏览器的配置互相独立，可通过浏览器工具清理历史或网站数据。</p>
 <p>授权 Bot 操作对话浏览器后，它读取的网页文字、截图或文件可能进入上下文并发送给所配置的模型。Google 网页登录与 API 授权互相独立；Google 授权请使用受支持的外部浏览器，其 Cookie 不会导入 TaroBird。退出网页登录不会撤销独立的 API 连接。</p>
@@ -124,7 +138,7 @@
 <div lang="ja">
 <h2 id="ja">TaroBird プライバシーポリシー（日本語版）</h2>
 <p class="muted">この日本語版は参考訳です。内容に相違がある場合は英語版が優先されます。</p>
-<p class="muted">発効日：2026 年 12 月 24 日</p>
+<p class="muted">発効日：2026 年 12 月 25 日</p>
 <p>TaroBird は、あなたが管理するコンピュータ上で動作する AI エージェントを使うための一連の App（iOS、Android、macOS、Windows、およびコマンドラインホスト）です。本ポリシーでは、TaroBird の App を使用する際に、あなたの情報がどのように扱われるかを説明します。</p>
 <h3>概要</h3>
 <ul>
@@ -138,15 +152,18 @@
 <p>ホストとの通信のため、App はあなたがスキャンまたは貼り付けた接続情報に含まれるアドレスに接続します。たとえば、ローカルネットワーク上のコンピュータ、Tailscale ネットワーク上のコンピュータ、あなたが運用するリレーサーバーなどです。これらの接続には、ホストの識別情報に固定（ピン留め）された暗号化が使われます。オプションのツールは、ホストの運用者が選んだサービスに接続します。組み込みブラウザはあなたが開いた Web サイトに接続し、アップデートの確認やダウンロードは設定された配信サービスに接続します。</p>
 <h3>あなたが設定する AI サービス</h3>
 <p>ホストは、あなたがホスト上で設定したアカウントと API キーを使って、AI エージェント（たとえば OpenAI、Anthropic、DeepSeek などの提供元のコマンドラインエージェントやモデル）を実行します。あなたが Bot にメッセージを送ると、ホストはそのメッセージと関連するファイルを、あなたが選んだ AI 提供元に送信することがあります。その処理には、提供元独自の利用規約とプライバシーポリシーが適用されます。TaroBird の開発者がこのデータを受け取ることはありません。</p>
-<h3 id="google-ja">オプションの Google 連携</h3>
-<p>Google へのアクセスは、ホストの所有者が別途設定するもので、あなたの許可が必要です。インストールされたツールと付与された権限によっては、アクセスされるデータに、アカウントのメールアドレスと基本プロフィール、メールのヘッダー、送信者、受信者、本文、添付ファイル、下書き、ラベル、カレンダー名、予定のタイトル、説明、日時、場所、参加者、そして作成または更新の対象として選ばれた Google ドキュメントの内容が含まれる場合があります。これらの権限は、通常の TaroBird のチャットには必要ありません。</p>
-<p>その目的は、メッセージの検索、返信の下書き、依頼された予定の変更、回答のエクスポートなど、あなたが依頼したメール、スケジュール、ドキュメントのタスクを実行することです。ツールが返したデータは、エージェントのコンテキスト、会話履歴、またはホスト上のダウンロードファイルの一部になる場合があります。ペアリング済みのデバイスは会話の結果を受け取ることがあります。クラウドの AI モデルが選ばれている場合、関連する内容は処理のためにその提供元に送信されることがあります。これはローカルのみで完結するデータ経路ではありません。</p>
-<p>Google のパスワードは Google のサインインページに入力するもので、TaroBird のアカウントフォームに入力するものではありません。接続されたツールは、それぞれの認可資格情報をホスト上に保持します。組み込みの Google Docs 連携は、リフレッシュトークンを対応する OS の資格情報ストアに保存します。その他のツールにはそれぞれ独自の資格情報保存の仕組みがあり、ホストの所有者が安全に設定する必要があります。資格情報をチャットメッセージや公開のサポート依頼に含めてはなりません。</p>
-<p>TaroBird は、広告、データの転売、汎用モデルのトレーニングのためのサービスを運営していません。Google のデータは依頼された機能のためにのみ使用しなければならず、販売したり、広告に使用したり、汎用 AI モデルのトレーニングに使用したりしてはなりません。Google API から受け取った情報の使用と転送は、Limited Use 要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>、および <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace user data policy</a> に準拠しなければなりません。ホストの運用者は、これに従って下流の AI 提供元を選択・設定する必要があります。モデルの選択肢として利用できることは、Google のデータを処理する適格性があることを意味しません。</p>
-<p>計画中の公開 Google 連携は、データの使用、保持、再移転がこれらの要件に照らして審査されたローカル推論またはクラウド API の構成に限定されます。個人向けサブスクリプション、カスタムプロキシ、代替のモデルエンドポイントは、自動的には対象になりません。別途設定された既存のホストツールは、まだすべてのモデルと会話にわたってこの制限を強制していません。管理された公開連携は、制御と審査が完了するまで提供されません。</p>
-<h3>保持、接続解除、削除</h3>
-<p>保存された会話、ツールの出力、添付ファイル、バックアップは、ホストの運用者とペアリング済みデバイスの利用者の管理下にあります。これらのセルフホストのコピーについて、開発者が運営する保持期間や中央の削除サービスはありません。ツールの接続を解除すると、そのツールによる今後の認可済みアクセスは停止しますが、それだけでは以前に保存されたコピーや、すでに第三者の提供元が処理したデータは消去されません。それらのコピーとバックアップは、ホスト、デバイス、提供元の機能を使って別途削除してください。会話を表示から削除しても、すべてのバックアップやツールが生成したファイルが消去されることを約束するものではありません。</p>
-<p><a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>で App のアクセス権を取り消し、ホスト上の対応するツールの接続を解除してください。Google Docs と gws の手順は <a href="google.html#ja">Google 連携のページ</a>にあります。アクセス権を取り消しても、Google にある元のメール、カレンダーの予定、ドキュメントは削除されません。</p>
+<h3 id="google-ja">Google カレンダーへのログイン</h3>
+<p>TaroBird のワークスペースにあるカレンダーには、あなたの Google カレンダーを表示できます。これは任意の機能です。ホストの所有者が「Google でログイン」をクリックし、Google のページで許可した場合にだけ始まります。接続しなくても TaroBird は使えます。</p>
+<p><strong>アクセスする情報：</strong>TaroBird が求める権限は <code>https://www.googleapis.com/auth/calendar.events.owned</code> の 1 つだけで、あなたが所有するカレンダーの予定が対象です。メインのカレンダーを使い、各予定のタイトル、説明、場所、開始と終了、Google カレンダーでのリンク、繰り返しの有無、ゲストや別の主催者がいるかどうかを読み取ります。ゲストの名前やメールアドレス、連絡先、Gmail、ファイル、ほかの人が所有するカレンダーは要求しません。</p>
+<p><strong>使い方：</strong>予定は、ホストの所有者自身のデバイスのカレンダーに表示されます。TaroBird が予定を作成、変更、削除するのは、あなたがカレンダーで操作したときだけです。Google のデータをほかの目的には使いません。</p>
+<p><strong>保管場所：</strong>カレンダーを開くと、ホストが Google から予定を直接読み取り、暗号化された接続でペアリング済みのデバイスに渡します。予定はメモリ上だけに置かれ、TaroBird がディスクに保存することはありません。ログインのトークンは、ホストの OS の資格情報ストア（macOS のキーチェーン、または Linux の Secret Service）に保存されます。Google のパスワードは Google のページで入力し、TaroBird に入力することはありません。</p>
+<p><strong>受け取る相手：</strong>ほかにはいません。TaroBird の開発者は、カレンダーのデータもトークンも受け取りません。デバイスがリレー経由でホストに接続する場合、リレーは暗号化されたデータを転送するだけで、復号しません。このログインで得たカレンダーのデータは、Bot や AI モデルには渡されません。販売、共有、広告への利用、AI モデルのトレーニングへの利用も行いません。Google API から受け取った情報の使用と他の App への転送は、Limited Use の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> に準拠します。</p>
+<p><strong>接続解除と削除：</strong>カレンダーの「マイカレンダー → 管理 → 切断」、または「設定 → 一般 → Google アカウント」を使います。TaroBird は Google にアクセスの終了を求め、ホストからトークンを削除します。予定のコピーは残らないため、ほかに削除するものはありません。<a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>からアクセスを終了することもできます。Google カレンダーの予定には影響しません。</p>
+<h3 id="google-tools-ja">自分で設定する Google ツール</h3>
+<p>ホストの所有者は、Google Workspace CLI（gws）や <code>tarobot gdocs</code> など、Gmail、Google カレンダー、Google ドキュメント用のツールを Bot に別途設定することもできます。これらのツールは所有者自身の Google Cloud プロジェクトを使い、TaroBird のログインは使いません。上記のカレンダー機能にも含まれません。</p>
+<p>ツールと付与した権限によっては、依頼されたタスクのために、メール、予定、ドキュメントにアクセスすることがあります。ツールが返した内容は、ホスト上の会話の一部になることがあり、Bot がクラウドの AI モデルを使う場合は、その提供元に送信されることがあります。プロジェクトの所有者は、AI 提供元を選ぶときも含めて、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> と <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace user data policy</a> を守る責任があります。Google のデータを販売したり、広告や汎用 AI モデルのトレーニングに使ったりしてはなりません。</p>
+<p>各ツールは、それぞれの資格情報をホストに保存します。<code>tarobot gdocs</code> は OS の資格情報ストアを使います。資格情報をチャットや公開のサポート依頼に含めないでください。</p>
+<p>会話、ツールの結果、添付ファイル、バックアップは、ホストの所有者とペアリング済みデバイスの利用者の管理下にあります。ツールの接続を解除すると以後のアクセスは止まりますが、以前に保存されたコピーや、ほかの提供元がすでに処理したデータは消去されません。手順は <a href="google.html#ja">Google 連携のページ</a>にあります。</p>
 <h3>組み込みブラウザと Web サイトのアカウント</h3>
 <p>あなたが開いた Web サイトは通常のブラウザリクエストを受け取り、それぞれのポリシーに従ってあなたの情報を扱います。Cookie、Web サイトのストレージ、キャッシュ、および有効にした閲覧履歴は、ブラウザのローカルプロファイルに保存されます。TaroBird の個人ブラウザと会話ブラウザのプロファイルは別々です。ブラウザのツールには、閲覧履歴や Web サイトのデータを消去する機能があります。</p>
 <p>Bot に会話ブラウザの操作を許可すると、Bot が読み取ったページのテキスト、スクリーンショット、ファイルがその Bot のコンテキストに入り、設定されたモデルによって処理されることがあります。Google の Web サイトへのサインインと Google API の認可は別のものです。Google の認可には対応する外部ブラウザを使用してください。その Cookie は TaroBird に取り込まれません。Web サイトからサインアウトしても、別途の API 接続は取り消されません。</p>
