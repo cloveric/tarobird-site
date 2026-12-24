@@ -86,6 +86,13 @@
       "note": "Subset of a public SIL OFL typeface built by scripts/subset-fonts.py; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
     },
     {
+      "path": "assets/fonts/tb-display-zh-guide.woff2",
+      "sha256": "46e54003519ef60c9b6f88dc46956b07274bc5dcea38cc60452cdba6969d6185",
+      "reviewer": "claude",
+      "method": "generated-from-reviewed-source",
+      "note": "Subset of the public SIL OFL typeface Noto Sans SC Black built by scripts/subset-fonts.py for the 2026-12-24 connection guide; name table read in full and holds only the foundry's public credits and license. No personal account, device, path, address or credential data."
+    },
+    {
       "path": "assets/fonts/tb-display-zh.woff2",
       "sha256": "0983bce10909b71abfe6b2184982c837395779454b3809bd0f4142c2fbae7986",
       "reviewer": "claude",
@@ -112,6 +119,258 @@
       "reviewer": "codex",
       "method": "visual-review",
       "note": "Official Google Play badge (zh-cn) from play.google.com. Visually inspected the original PNG; it contains the localized store label and logo."
+    },
+    {
+      "path": "assets/guide/en/add.webp",
+      "sha256": "26faf5785665e006de75f1792e35e8742256d04ea041d8d4ce904343970d5e11",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/approve.webp",
+      "sha256": "dfe93326fb961265527e6396a8cf7365913fc4f468d63e630bbdcb49ffdd0f69",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/browser.webp",
+      "sha256": "ed634747772e25cd5c708dbc45a27394d232f1759b556db06fb2be2e1d019c69",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/code.webp",
+      "sha256": "e03853b0866be05ae06156c84f59f43993ff85f181a0ea88c5216a2d98908c2b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/devices.webp",
+      "sha256": "06fe6848a7fc4ac31de787436c66bebdb07240c99f0a67d981bf7ead0b67ee1c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/first.webp",
+      "sha256": "2640be2cf4ab223804540c9ae5e2525b63d36082ce49f63fe789bad24a79e250",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/invite.webp",
+      "sha256": "2131cba0f3a0fb8155b1e52d6e5e7ce98bccc92e65206b3d3d4c7519c15a8291",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/routes.webp",
+      "sha256": "b2091d5cae9b1249193f74c006c1e0200710c7410a0b732b56815a4bf3278fee",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/scan.webp",
+      "sha256": "e2fd4ce1f72c4b3138e1b2865b3c44aa7da0ed913241eb3caaa02dd09cb04dc3",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/server.webp",
+      "sha256": "856b8871fa83508a5338b18d89598d8c080052c25c99d10f75de5271b9a62eb2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/tailscale.webp",
+      "sha256": "46f88d8aecb5a0678bd8fbe44b11dd287c6142460709cc52dd66eb58d54c670b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/en/welcome.webp",
+      "sha256": "bfa003b4a07c9444564c1f2b22ea77828fbec3a9621279d39d93e20182b6abef",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/add.webp",
+      "sha256": "d8deb92f783489965bf3308ea189adff4427903bd03a0448db9511a89c580d47",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/approve.webp",
+      "sha256": "892cbc824676eff641ff58e4e8e14a34ce46e899e3d9e02fa1fbdada9fa8841b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/browser.webp",
+      "sha256": "ec0afaeadc95c0ea738e9ca0a0c64bb7b3474c4362e45363a23bea9c65071383",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/code.webp",
+      "sha256": "baa489b28d8c6d94e1727a8c5b3ee212f3999148ddf6e42d03060e92c9d9c985",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/devices.webp",
+      "sha256": "e4c612a5fdf00284f16aaac6518d71ef415fb1dd77efa0a368820940b86321eb",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/first.webp",
+      "sha256": "40594a9ce13457b60490e0449435db3b6accc845a672eec6399aabb7ff2380d7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/invite.webp",
+      "sha256": "4ee638bc0eca0064239bf18832a5f65986bd93045310069fea8b9278c9158fc0",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/routes.webp",
+      "sha256": "fa650a6f458cb03dbade226ace7cf44adc6d1f43731eb299ae54e0c507e283dc",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/scan.webp",
+      "sha256": "9d8e7763c40743587dd2e5c0dfecd385a5c2a5eeb66b0e13f6b3818aea4b56f7",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/server.webp",
+      "sha256": "996a97e9728a7961a8a936f39161432881e50fa0451835d32e6d4e9f3b9af277",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/tailscale.webp",
+      "sha256": "82fe2ef1656f90588478eb8fb2ecb96e286b406435e2d45e8fe6d8054b03d7d2",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/ja/welcome.webp",
+      "sha256": "be038e5aa3f3092d4ac88d02ace6870b501a80780283edff48338e623a327098",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/add.webp",
+      "sha256": "9b308fb2d6c03591f4e1b8fe3dc780dce0b99c7cb07053b602b6d73fe2d5d25b",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/approve.webp",
+      "sha256": "0dfaf6e0ee88f4b4bf4a1b74845c3167a5fe334130ddab74ac158fb3eecb5a7f",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/browser.webp",
+      "sha256": "f03bb056a5d04906cef79e61a8275dcebec655d6febeedbfc0f6f08632535776",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/code.webp",
+      "sha256": "180da3f62fa3f682285288de54a5b0cd47b0d745f521869aa1f9af143a9aedf6",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/devices.webp",
+      "sha256": "a026c7c899276302d5b012f8999e8d8c243dfb1d98a1709bd5887ed671e029c4",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/first.webp",
+      "sha256": "710568ab849c4676ab951be230d756ad04743cce107d94247221cde80f7c817c",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/invite.webp",
+      "sha256": "c06d15c5897ea3780cde74a2066e4c43ad9c2b529a2cfabcac493f99b9fda6e0",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/routes.webp",
+      "sha256": "06e6dc7d3e61c5faec73780b70197abcdc599b2867a208d3306b5898716335ef",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/scan.webp",
+      "sha256": "3e252bc061903be4538b09f446348f9907001ea061e8dd36e4896e8d5b9b2d61",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/server.webp",
+      "sha256": "1ee43a1612f30b29546eb1f31b8d01aeb5285a5b990c3d5c8e8e79b0aa9003fe",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/tailscale.webp",
+      "sha256": "c105ea5b48e4249a5b02f32e76d1e83a52e0eb8bbf7407eaaba1c3cc65f47812",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
+    },
+    {
+      "path": "assets/guide/zh/welcome.webp",
+      "sha256": "a961a036ac645ef4120daa68d80c3927a791db922894178d236e977a795fcc60",
+      "reviewer": "claude",
+      "method": "visual-review",
+      "note": "Reviewed app capture for the 2026-12-24 connection guide: real TaroBird UI rendered from test fixtures with a fictional host \"macmini\", an example.com address and a made-up pairing code; the QR code holds only the public guide URL (contact sheet per locale viewed in full). No personal account, device, chat, path, address or credential data."
     },
     {
       "path": "assets/og-en.jpg",

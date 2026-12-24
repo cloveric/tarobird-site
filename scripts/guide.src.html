@@ -1,0 +1,329 @@
+<!doctype html>
+<!--src-only-->
+<!--
+  Trilingual source for the connection guide. Do not publish this file as a page.
+  Edit it, then run `node scripts/build-home.mjs` to regenerate guide.html,
+  zh/guide.html and ja/guide.html. The syntax is the same as in home.src.html;
+  the header and the footer come from there.
+
+  Button names in <b class="u"> are the App's own words. Check them against
+  client/src/locales in the TaroBird repository when the App changes.
+  Pictures: assets/guide/<language>/, captured from the real App interface with
+  demo data. The QR codes in them open this page.
+-->
+<!--/src-only-->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--src-only--><meta name="robots" content="noindex"><!--/src-only-->
+{{head}}
+<link rel="icon" href="{{root}}favicon.ico" sizes="48x48">
+<link rel="icon" href="{{root}}assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{root}}assets/icon.png">
+<!--only:zh-->
+<link rel="preload" href="../assets/fonts/tb-display-zh-guide.woff2" as="font" type="font/woff2" crossorigin>
+<!--/only-->
+<!--only:en-->
+<link rel="preload" href="./assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
+<!--/only-->
+<link rel="stylesheet" href="{{root}}home.css?v={{css}}">
+<link rel="stylesheet" href="{{root}}guide.css?v={{guidecss}}">
+</head>
+<body class="guide">
+{{header}}
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-near" viewBox="0 0 320 170"><rect x="24" y="44" width="136" height="84" rx="8" fill="#fff"/><rect x="30" y="50" width="124" height="72" rx="4" fill="#e3effb"/><path d="M83 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="68" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="48" y="62" width="34" height="9" rx="4.500" fill="#1262b2"/><rect x="62" y="77" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="48" y="92" width="24" height="9" rx="4.500" fill="#1262b2"/><rect x="232" y="62" width="52" height="92" rx="9" fill="#0c1a2e"/><rect x="236" y="66" width="44" height="84" rx="6" fill="#fff"/><rect x="242" y="78" width="24.48" height="9" rx="4.500" fill="#1262b2"/><rect x="252.08" y="93" width="21.6" height="9" rx="4.500" fill="#ffb35c"/><rect x="242" y="108" width="17.28" height="9" rx="4.500" fill="#1262b2"/><path d="M170 78C186 52 210 48 230 70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="{{root}}assets/bird.webp" x="158" y="14" width="72" height="40"/></symbol><symbol id="s-away" viewBox="0 0 320 170"><rect x="12" y="70" width="104" height="66" rx="8" fill="#fff"/><rect x="18" y="76" width="92" height="54" rx="4" fill="#fff3ea"/><path d="M55 136h18l4 16h-26z" fill="#dbe4ef"/><rect x="40" y="151" width="48" height="6" rx="3" fill="#fff"/><rect x="30" y="82" width="34" height="9" rx="4.500" fill="#c64f1d"/><rect x="44" y="97" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="30" y="112" width="24" height="9" rx="4.500" fill="#c64f1d"/><rect x="262" y="58" width="44" height="80" rx="9" fill="#0c1a2e"/><rect x="266" y="62" width="36" height="72" rx="6" fill="#fff"/><rect x="270" y="72" width="20.4" height="9" rx="4.500" fill="#c64f1d"/><rect x="278.4" y="87" width="18" height="9" rx="4.500" fill="#ffb35c"/><rect x="270" y="102" width="14.4" height="9" rx="4.500" fill="#c64f1d"/><path d="M112 62C140 14 220 10 266 50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="{{root}}assets/bird.webp" x="150" y="8" width="76" height="42"/></symbol><symbol id="s-computer" viewBox="0 0 320 170"><rect x="12" y="52" width="118" height="76" rx="8" fill="#fff"/><rect x="18" y="58" width="106" height="64" rx="4" fill="#e6e9f6"/><path d="M62 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="47" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="32" y="66" width="34" height="9" rx="4.500" fill="#1f78cf"/><rect x="46" y="81" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="32" y="96" width="24" height="9" rx="4.500" fill="#1f78cf"/><rect x="190" y="52" width="118" height="76" rx="8" fill="#fff"/><rect x="196" y="58" width="106" height="64" rx="4" fill="#e6e9f6"/><path d="M240 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="225" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="210" y="66" width="34" height="9" rx="4.500" fill="#1f78cf"/><rect x="224" y="81" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="210" y="96" width="24" height="9" rx="4.500" fill="#1f78cf"/><path d="M128 40C146 20 174 20 192 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="{{root}}assets/bird.webp" x="126" y="58" width="68" height="38"/></symbol><symbol id="s-browser" viewBox="0 0 320 170"><rect x="54" y="22" width="212" height="128" rx="11" fill="#fff"/><path d="M54 33a11 11 0 0 1 11 -11h190a11 11 0 0 1 11 11v15H54z" fill="#0c1a2e"/><circle cx="69" cy="35" r="4" fill="#ff5f57"/><circle cx="82" cy="35" r="4" fill="#febc2e"/><circle cx="95" cy="35" r="4" fill="#28c840"/><rect x="108" y="29" width="144" height="12" rx="6" fill="#fff" opacity=".92"/><path d="M115 34v-2a3 3 0 0 1 6 0v2" fill="none" stroke="#0c1a2e" stroke-width="1.500"/><rect x="113.500" y="34" width="9" height="5" rx="1" fill="#0c1a2e"/><rect x="66" y="60" width="46" height="78" rx="6" fill="#fdf3dc"/><rect x="128" y="68" width="57.8" height="9" rx="4.500" fill="#1262b2"/><rect x="151.8" y="83" width="51" height="9" rx="4.500" fill="#ffb35c"/><rect x="128" y="98" width="40.8" height="9" rx="4.500" fill="#1262b2"/><rect x="126" y="120" width="126" height="16" rx="8" fill="#edf4fb"/><image href="{{root}}assets/bird.webp" x="196" y="64" width="70" height="39"/></symbol><symbol id="s-linux" viewBox="0 0 320 170"><rect x="44" y="20" width="196" height="122" rx="11" fill="#081322" stroke="#6f8bb0" stroke-width="2"/><circle cx="60" cy="34" r="4" fill="#ff5f57"/><circle cx="73" cy="34" r="4" fill="#febc2e"/><circle cx="86" cy="34" r="4" fill="#28c840"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M60 58l7 6l-7 6" stroke="#ffb35c"/><path d="M78 66h74" stroke="#fff"/><path d="M60 86h58M60 101h92M60 116h40" stroke="#6f8bb0"/></g><rect x="222" y="62" width="52" height="92" rx="9" fill="#0c1a2e"/><rect x="226" y="66" width="44" height="84" rx="6" fill="#fff"/><rect x="232" y="78" width="24.48" height="9" rx="4.500" fill="#1262b2"/><rect x="242.08" y="93" width="21.6" height="9" rx="4.500" fill="#ffb35c"/><rect x="232" y="108" width="17.28" height="9" rx="4.500" fill="#1262b2"/></symbol></defs></svg>
+<section class="sky day ghero">
+  <div class="wrap">
+    <h1><span class="en">Connect your devices.</span><span class="zh">手机和电脑，连起来。</span><span class="ja">スマホとパソコンを、つなぐ。</span></h1>
+    <p class="lede"><span class="en">Find your case and follow the steps. Each device is paired once and then reconnects by itself.</span><span class="zh">先找到你的情况，照着几步做。每台设备只配对一次，以后会自动连上。</span><span class="ja">自分に合うケースを選び、手順どおりに進めてください。ペアリングは 1 台につき 1 回だけで、次からは自動でつながります。</span></p>
+    <nav class="tiles" aria-label="{{en:Choose your case|zh:选择你的情况|ja:ケースを選ぶ}}">
+      <a class="tile" href="#near"><span class="art day"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-near"/></svg></span><strong><span class="en">Phone next to the computer</span><span class="zh">手机就在电脑旁</span><span class="ja">スマホがそばにある</span></strong><small><span class="en">Same Wi-Fi, one scan</span><span class="zh">同一 Wi-Fi，扫一下就好</span><span class="ja">同じ Wi-Fi でスキャンするだけ</span></small></a>
+      <a class="tile" href="#away"><span class="art dusk"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-away"/></svg></span><strong><span class="en">Away from home</span><span class="zh">外出也要用</span><span class="ja">外出先でも使う</span></strong><small><span class="en">Tailscale or your own server</span><span class="zh">Tailscale，或自己的服务器</span><span class="ja">Tailscale か自分のサーバーで</span></small></a>
+      <a class="tile" href="#computer"><span class="art night"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-computer"/></svg></span><strong><span class="en">Add another computer</span><span class="zh">再连一台电脑</span><span class="ja">別のパソコンを追加</span></strong><small><span class="en">Use the Bots on both</span><span class="zh">两台电脑的 Bot 都能用</span><span class="ja">両方の Bot が使える</span></small></a>
+      <a class="tile" href="#browser"><span class="art sun"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-browser"/></svg></span><strong><span class="en">Browser only</span><span class="zh">只用浏览器</span><span class="ja">ブラウザだけで使う</span></strong><small><span class="en">Nothing to install there</span><span class="zh">那台设备不用装 App</span><span class="ja">そのデバイスに App は不要</span></small></a>
+      <a class="tile" href="#linux"><span class="art term"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-linux"/></svg></span><strong><span class="en">A Linux server without a desktop</span><span class="zh">没有桌面的 Linux 服务器</span><span class="ja">Linux サーバー</span></strong><small><span class="en">Set up from the command line</span><span class="zh">用命令行装好主机</span><span class="ja">コマンドラインでホストにする</span></small></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap gbody">
+  <details class="toc" open>
+    <summary><span class="en">On this page</span><span class="zh">本页内容</span><span class="ja">このページの内容</span><span class="now" aria-hidden="true"></span></summary>
+    <nav aria-label="{{en:On this page|zh:本页内容|ja:このページの内容}}">
+        <a href="#near"><span class="en">Phone nearby</span><span class="zh">手机在电脑旁</span><span class="ja">スマホがそばにある</span></a>
+        <a href="#away"><span class="en">Away from home</span><span class="zh">外出也要用</span><span class="ja">外出先でも使う</span></a>
+        <a href="#tailscale" class=in><span class="en">Tailscale</span><span class="zh">Tailscale</span><span class="ja">Tailscale</span></a>
+        <a href="#server" class=in><span class="en">Your own server</span><span class="zh">自己的服务器</span><span class="ja">自分のサーバー</span></a>
+        <a href="#computer"><span class="en">Another computer</span><span class="zh">再连一台电脑</span><span class="ja">パソコンをもう 1 台</span></a>
+        <a href="#browser"><span class="en">Browser only</span><span class="zh">只用浏览器</span><span class="ja">ブラウザだけ</span></a>
+        <a href="#linux"><span class="en">Linux server</span><span class="zh">Linux 服务器</span><span class="ja">Linux サーバー</span></a>
+        <a href="#compare"><span class="en">Which route to choose</span><span class="zh">方式怎么选</span><span class="ja">接続方法の選び方</span></a>
+        <a href="#trouble"><span class="en">When it does not connect</span><span class="zh">连不上时</span><span class="ja">つながらないとき</span></a>
+        <a href="#safety"><span class="en">Security</span><span class="zh">安全说明</span><span class="ja">セキュリティ</span></a>
+    </nav>
+  </details>
+  <script>if(matchMedia('(max-width:1180px)').matches)document.querySelector('.toc').open=false</script>
+  <div class="gmain">
+  <section class="scn c-day" id="near">
+    <header class="sband day">
+      <div><h2><span class="en">Phone next to the computer</span><span class="zh">手机就在电脑旁</span><span class="ja">スマホがパソコンのそばにある</span></h2><p><span class="en">TaroBird is installed on the computer, and both devices are on the same Wi-Fi.</span><span class="zh">电脑上已经装好 TaroBird，手机和电脑连着同一个 Wi-Fi。</span><span class="ja">パソコンに TaroBird が入っていて、スマホと同じ Wi-Fi につながっている場合です。</span></p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-near"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Open Add device</span><span class="zh">打开「添加设备」</span><span class="ja">「デバイスを追加」を開く</span></h3>
+          <p><span class="en">Go to <b class="u">Settings → Devices &amp; network</b> and click <span class="nb"><b class="u">Add device</b>.</span></span><span class="zh">点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>再点 <span class="nb"><b class="u">添加设备</b>。</span></span><span class="ja"><b class="u">設定 → デバイスとネットワーク</b> を開き、<b class="u">デバイスを追加</b> をクリックします。</span></p></div>
+        <figure class="fig end"><a class="shot" href="{{root}}assets/guide/{{k}}/devices.webp"><img src="{{root}}assets/guide/{{k}}/devices.webp" width="{{en:1360|zh:1360|ja:1360}}" height="{{en:508|zh:508|ja:508}}" loading="lazy" alt="{{en:The Devices and network page with Add device ringed|zh:「设备与网络」页面，圈出了「添加设备」|ja:「デバイスとネットワーク」の画面。「デバイスを追加」を囲んである}}"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Show the QR code</span><span class="zh">显示二维码</span><span class="ja">QR コードを表示する</span></h3>
+          <p><span class="en">The first time, choose <b class="u">Same Wi-Fi</b> and click <span class="nb"><b class="u">Generate LAN QR code</b>.</span> The TaroBird host service restarts briefly; your computer does not. If a Bot is working, you are asked first.</span><span class="zh">第一次用时，选 <span class="nb"><b class="u">同一 Wi-Fi</b>，</span>再点 <span class="nb"><b class="u">生成局域网二维码</b>。</span>TaroBird 的主机服务会重启一下，电脑不会重启。有 Bot 正在工作时，会先问你。</span><span class="ja">初回は <b class="u">同じ Wi-Fi</b> を選び、<b class="u">LAN QR コードを生成</b> をクリックします。TaroBird のホストサービスが短時間だけ再起動しますが、パソコンは再起動しません。作業中の Bot があれば、先に確認されます。</span></p><p class="mute"><span class="en">Next time, the QR code appears right away.</span><span class="zh">以后再加设备，二维码会直接出现。</span><span class="ja">次回からは QR コードがすぐに表示されます。</span></p></div>
+        <figure class="fig "><a class="shot" href="{{root}}assets/guide/{{k}}/first.webp"><img src="{{root}}assets/guide/{{k}}/first.webp" width="{{en:1544|zh:1544|ja:1544}}" height="{{en:948|zh:932|ja:984}}" loading="lazy" alt="{{en:First-time setup in Add device, with the button that makes the QR code ringed|zh:第一次添加设备的窗口，圈出了「生成局域网二维码」|ja:初回の「デバイスを追加」。「LAN QR コードを生成」を囲んである}}"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span class="en">On the phone</span><span class="zh">在手机上</span><span class="ja">スマホで</span></p>
+          <h3 class="t"><span class="en">Scan it</span><span class="zh">用手机扫一下</span><span class="ja">スマホでスキャンする</span></h3>
+          <p><span class="en">Open TaroBird, tap <span class="nb"><b class="u">Scan connection QR code</b>,</span> point the phone at the screen, then tap <span class="nb"><b class="u">Next: Pair this device</b>.</span></span><span class="zh">打开 TaroBird，点 <span class="nb"><b class="u">扫描连接二维码</b>，</span>对准电脑屏幕，再点 <span class="nb"><b class="u">下一步：配对此设备</b>。</span></span><span class="ja">TaroBird を開いて <b class="u">接続 QR コードをスキャン</b> をタップし、パソコンの画面に向けます。続けて <b class="u">次へ：このデバイスをペアリング</b> をタップします。</span></p><p class="mute"><span class="en">If iPhone asks about devices on your local network, choose Allow. The code in this picture is only an example; scan the one on your own computer.</span><span class="zh">iPhone 询问能否访问本地网络时，选「允许」。图里的二维码只是示例，请扫你自己电脑上的那个。</span><span class="ja">iPhone でローカルネットワークへのアクセスを求められたら、「許可」を選びます。この図のコードは見本です。自分のパソコンに表示されたコードをスキャンしてください。</span></p></div>
+        <figure class="fig duet"><a class="shot" href="{{root}}assets/guide/{{k}}/add.webp"><img src="{{root}}assets/guide/{{k}}/add.webp" width="{{en:1544|zh:1544|ja:1544}}" height="{{en:1196|zh:1196|ja:1196}}" loading="lazy" alt="{{en:The connection QR code on the computer|zh:电脑上显示的连接二维码|ja:パソコンに表示された接続 QR コード}}"></a><div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" src="{{root}}assets/guide/{{k}}/scan.webp" width="560" height="1120" loading="lazy" alt="{{en:The phone start page with Scan connection QR code ringed|zh:手机首次打开的页面，圈出了「扫描连接二维码」|ja:スマホの最初の画面。「接続 QR コードをスキャン」を囲んである}}"></div><div class="p-home" aria-hidden="true"></div></div></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Enter the 8 digits</span><span class="zh">输入 8 位配对码</span><span class="ja">8 桁のコードを入力する</span></h3>
+          <p><span class="en">The phone shows 8 digits. Type them on the computer and click <span class="nb"><b class="u">Approve pairing</b>.</span> The chat then opens on the phone.</span><span class="zh">手机会显示 8 位数字。在电脑上输入它，点 <span class="nb"><b class="u">确认配对</b>，</span>手机就自动进入聊天。</span><span class="ja">スマホに 8 桁の数字が表示されます。パソコンで入力して <b class="u">ペアリングを承認</b> をクリックすると、スマホでチャットが自動的に開きます。</span></p></div>
+        <figure class="fig duet low"><a class="shot" href="{{root}}assets/guide/{{k}}/approve.webp"><img src="{{root}}assets/guide/{{k}}/approve.webp" width="{{en:1544|zh:1544|ja:1544}}" height="{{en:800|zh:760|ja:800}}" loading="lazy" alt="{{en:The 8-digit code entered on the computer, with Approve pairing ringed|zh:电脑上已输入 8 位配对码，圈出了「确认配对」|ja:パソコンに 8 桁のコードを入力した画面。「ペアリングを承認」を囲んである}}"></a><div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" src="{{root}}assets/guide/{{k}}/code.webp" width="560" height="1120" loading="lazy" alt="{{en:The same 8-digit code shown on the phone|zh:手机上显示的同一个 8 位配对码|ja:スマホに表示された同じ 8 桁のコード}}"></div><div class="p-home" aria-hidden="true"></div></div></figure>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t"><span class="en">Cannot scan?</span><span class="zh">没法扫码？</span><span class="ja">スキャンできないとき</span></h3><p><span class="en">Click <b class="u">Copy connection info</b> on the computer, send it to yourself, then tap <b class="u">Paste connection details</b> on the phone. If you have a picture of the code, tap <span class="nb"><b class="u">Import a QR image</b>.</span></span><span class="zh">在电脑上点 <span class="nb"><b class="u">复制连接信息</b>，</span>发给自己，再到手机上点 <span class="nb"><b class="u">粘贴连接信息</b>。</span>手里是二维码图片时，点 <span class="nb"><b class="u">导入二维码图片</b>。</span></span><span class="ja">パソコンで <b class="u">接続情報をコピー</b> をクリックして自分宛てに送り、スマホで <b class="u">接続情報を貼り付け</b> をタップします。QR コードの画像があるときは <b class="u">QR 画像を読み込む</b> をタップします。</span></p><p class="mute"><span class="en">Both codes last 5 minutes. One QR code adds one device.</span><span class="zh">二维码和配对码都只有 5 分钟有效，一个二维码只能加一台设备。</span><span class="ja">QR コードもペアリングコードも有効期限は 5 分です。1 つの QR コードで追加できるのは 1 台です。</span></p></div>
+  </section>
+
+  <section class="scn c-dusk" id="away">
+    <header class="sband dusk">
+      <div><h2><span class="en">Away from home</span><span class="zh">外出也要用</span><span class="ja">外出先でも使う</span></h2><p><span class="en">Two ways: pick one, or set up both and let TaroBird choose. The computer has to stay on and awake.</span><span class="zh">两种办法任选，也可以都加上，由 TaroBird 自动选。出门时电脑要开着，不能睡眠。</span><span class="ja">方法は 2 つ。片方だけでも、両方入れて TaroBird に選ばせてもかまいません。パソコンは電源を入れ、スリープさせないでください。</span></p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-away"/></svg>
+    </header>
+    <div class="subh" id="tailscale"><h3><span class="en">With Tailscale</span><span class="zh">用 Tailscale</span><span class="ja">Tailscale を使う</span></h3><p><span class="en">No server to rent. Tailscale runs on both the computer and the phone.</span><span class="zh">不用租服务器。电脑和手机都要装 Tailscale。</span><span class="ja">サーバーを借りる必要はありません。パソコンとスマホの両方に Tailscale を入れます。</span></p></div>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On both</span><span class="zh">两边都要</span><span class="ja">両方で</span></p>
+          <h4 class="t"><span class="en">Connect both to Tailscale</span><span class="zh">两边都连上 Tailscale</span><span class="ja">両方を Tailscale につなぐ</span></h4>
+          <p><span class="en">Install Tailscale on the computer and the phone, sign in to the same network and stay connected.</span><span class="zh">在电脑和手机上装好 Tailscale，登录同一个网络，保持连接。</span><span class="ja">パソコンとスマホに Tailscale を入れ、同じネットワークにサインインして、接続したままにします。</span></p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h4 class="t"><span class="en">Make the Tailscale QR code</span><span class="zh">生成 Tailscale 二维码</span><span class="ja">Tailscale QR コードを作る</span></h4>
+          <p><span class="en">In <span class="nb"><b class="u">Add device</b>,</span> choose <b class="u">Remote access with Tailscale</b> and click <span class="nb"><b class="u">Generate Tailscale QR code</b>.</span></span><span class="zh">在 <b class="u">添加设备</b> 里选 <span class="nb"><b class="u">Tailscale 异地连接</b>，</span>点 <span class="nb"><b class="u">生成 Tailscale 二维码</b>。</span></span><span class="ja"><b class="u">デバイスを追加</b> で <b class="u">Tailscale リモートアクセス</b> を選び、<b class="u">Tailscale QR コードを生成</b> をクリックします。</span></p><p class="mute"><span class="en">If a QR code is already there, open <b class="u">Other connection methods</b> and click <b class="u">Set up another connection method</b> first.</span><span class="zh">窗口里已经有二维码时，先展开 <span class="nb"><b class="u">其他连接方式</b>，</span>点 <span class="nb"><b class="u">设置其他连接方式</b>。</span></span><span class="ja">すでに QR コードが表示されているときは、先に <b class="u">その他の接続方法</b> を開いて <b class="u">別の接続方法を設定</b> をクリックします。</span></p></div>
+        <figure class="fig "><a class="shot" href="{{root}}assets/guide/{{k}}/tailscale.webp"><img src="{{root}}assets/guide/{{k}}/tailscale.webp" width="{{en:1544|zh:1544|ja:1544}}" height="{{en:1192|zh:1132|ja:1268}}" loading="lazy" alt="{{en:Remote access with Tailscale chosen in Add device|zh:「添加设备」里选中了 Tailscale 异地连接|ja:「デバイスを追加」で Tailscale リモートアクセスを選んだ画面}}"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span class="en">On the phone</span><span class="zh">在手机上</span><span class="ja">スマホで</span></p>
+          <h4 class="t"><span class="en">Give the phone this route</span><span class="zh">让手机用上这条线路</span><span class="ja">スマホにこのルートを渡す</span></h4>
+          <dl class="cases"><dt><span class="en">New phone</span><span class="zh">新手机</span><span class="ja">新しいスマホ</span></dt><dd><span class="en">Scan the code, then enter the 8 digits as above.</span><span class="zh">扫码，再像上面那样输入 8 位配对码。</span><span class="ja">スキャンして、上と同じように 8 桁のコードを入力します。</span></dd><dt><span class="en">Already paired</span><span class="zh">配对过的手机</span><span class="ja">ペアリング済みのスマホ</span></dt><dd><span class="en">It gets the route by itself while connected. If not, open <span class="nb"><b class="u">Me → Devices &amp; network</b>,</span> choose the computer, tap <span class="nb"><b class="u">Tailscale</b>,</span> then <span class="nb"><b class="u">Scan to update the address</b>.</span> No new pairing needed.</span><span class="zh">连着电脑时会自动收到。没有收到，就点 <span class="nb"><b class="u">我的 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">Tailscale</b>，</span>再点 <span class="nb"><b class="u">扫码更新地址</b>。</span>不用重新配对。</span><span class="ja">接続中に自動で届きます。届かないときは <b class="u">マイページ → デバイスとネットワーク</b> でそのパソコンを選び、<span class="nb"><b class="u">Tailscale</b>、</span><b class="u">QR コードでアドレスを更新</b> の順にタップします。ペアリングのやり直しは不要です。</span></dd></dl></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span class="en">On the phone</span><span class="zh">在手机上</span><span class="ja">スマホで</span></p>
+          <h4 class="t"><span class="en">Test it with Wi-Fi off</span><span class="zh">关掉 Wi-Fi 试一下</span><span class="ja">Wi-Fi を切って試す</span></h4>
+          <p><span class="en">Switch the phone to mobile data and send a Bot a message. If it answers, you are ready to go out.</span><span class="zh">让手机改用移动网络，给 Bot 发一条消息。能收到回复，就可以出门了。</span><span class="ja">スマホをモバイル通信に切り替えて、Bot にメッセージを送ります。返事が来れば準備完了です。</span></p></div>
+      </li>
+    </ol>
+    <div class="subh" id="server"><h3><span class="en">With your own server</span><span class="zh">用自己的服务器</span><span class="ja">自分のサーバーを使う</span></h3><p><span class="en">For people who already have a cloud server. It only forwards the connection; your Bots keep running on your computer.</span><span class="zh">适合已经有云服务器的人。服务器只转发连接，Bot 仍在你的电脑上运行。</span><span class="ja">すでにクラウドサーバーを持っている人向けです。サーバーは接続を転送するだけで、Bot は引き続きパソコンで動きます。</span></p></div>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h4 class="t"><span class="en">Open the relay page</span><span class="zh">打开中转设置</span><span class="ja">リレーの設定を開く</span></h4>
+          <p><span class="en">In <span class="nb"><b class="u">Settings → Devices &amp; network</b>,</span> choose this computer, then <b class="u">Your own server</b> and <span class="nb"><b class="u">Add VPS relay</b>.</span></span><span class="zh">点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">自己的服务器</b>，</span>再点 <span class="nb"><b class="u">添加 VPS 中转</b>。</span></span><span class="ja"><b class="u">設定 → デバイスとネットワーク</b> でこのパソコンを選び、<span class="nb"><b class="u">自分のサーバー</b>、</span><b class="u">VPS リレーを追加</b> の順にクリックします。</span></p></div>
+        <figure class="fig "><a class="shot" href="{{root}}assets/guide/{{k}}/routes.webp"><img src="{{root}}assets/guide/{{k}}/routes.webp" width="{{en:1360|zh:1360|ja:1360}}" height="{{en:834|zh:848|ja:848}}" loading="lazy" alt="{{en:The computer page listing its connection routes, with Your own server ringed|zh:这台电脑的页面，列出各种连接方式，圈出了「自己的服务器」|ja:パソコンの画面にある接続方法の一覧。「自分のサーバー」を囲んである}}"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
+          <h4 class="t"><span class="en">Install the relay</span><span class="zh">装好中转</span><span class="ja">リレーを用意する</span></h4>
+          <p><span class="en">Open <span class="nb"><b class="u">VPS relay instructions for a deployment Bot</b>,</span> copy it and give it to a Bot that can use a terminal. Or follow the <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.md">manual setup guide</a>. You end up with an HTTPS address.</span><span class="zh">展开 <span class="nb"><b class="u">给部署 Bot 的 VPS 中转说明</b>，</span>复制给一个能用终端的 Bot，让它来装。也可以照着<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.zh-CN.md">手动部署文档</a>自己做。装好后会得到一个 HTTPS 地址。</span><span class="ja"><b class="u">デプロイ用 Bot に渡す VPS リレーの手順</b> を開いてコピーし、ターミナルを使える Bot に渡して任せます。<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.md">手動セットアップの説明（英語）</a>に沿って自分で行うこともできます。完了すると HTTPS アドレスが得られます。</span></p><p class="mute"><span class="en">Never put a password or private key in the chat.</span><span class="zh">不要把密码或私钥写进对话。</span><span class="ja">パスワードや秘密鍵をチャットに書かないでください。</span></p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h4 class="t"><span class="en">Enter the address</span><span class="zh">填上地址</span><span class="ja">アドレスを入力する</span></h4>
+          <p><span class="en">Type it into <b class="u">Relay address</b> and click <span class="nb"><b class="u">Verify and save relays</b>.</span></span><span class="zh">填进 <span class="nb"><b class="u">中转地址</b>，</span>点 <span class="nb"><b class="u">验证并保存中转</b>。</span></span><span class="ja"><b class="u">リレーアドレス</b> に入力し、<b class="u">検証してリレーを保存</b> をクリックします。</span></p></div>
+        <figure class="fig "><a class="shot tall" href="{{root}}assets/guide/{{k}}/server.webp"><img src="{{root}}assets/guide/{{k}}/server.webp" width="{{en:1360|zh:1360|ja:1360}}" height="{{en:1510|zh:1404|ja:1572}}" loading="lazy" alt="{{en:The relay form with an example address and the save button ringed|zh:中转设置表单，填了示例地址，圈出了保存按钮|ja:リレーの入力欄。例のアドレスが入り、保存ボタンを囲んである}}"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span class="en">On the phone</span><span class="zh">在手机上</span><span class="ja">スマホで</span></p>
+          <h4 class="t"><span class="en">Give the phone this route</span><span class="zh">让手机用上这条线路</span><span class="ja">スマホにこのルートを渡す</span></h4>
+          <dl class="cases"><dt><span class="en">New phone</span><span class="zh">新手机</span><span class="ja">新しいスマホ</span></dt><dd><span class="en">In Add device, set <b class="u">How will the new device connect?</b> to <span class="nb"><b class="u">VPS relay</b>,</span> then scan.</span><span class="zh">在「添加设备」里，把 <b class="u">新设备通过什么网络连接？</b> 改成 <span class="nb"><b class="u">VPS 中转</b>，</span>再扫码。</span><span class="ja">「デバイスを追加」の <b class="u">新しいデバイスはどのネットワークで接続しますか？</b> で <b class="u">VPS リレー</b> を選んでから、スキャンします。</span></dd><dt><span class="en">Already paired</span><span class="zh">配对过的手机</span><span class="ja">ペアリング済みのスマホ</span></dt><dd><span class="en">If the route does not appear, open <span class="nb"><b class="u">Me → Devices &amp; network</b>,</span> choose the computer, tap <span class="nb"><b class="u">Your own server</b>,</span> enter the same address and tap <span class="nb"><b class="u">Save routes</b>.</span></span><span class="zh">没有自动出现这条线路时，点 <span class="nb"><b class="u">我的 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">自己的服务器</b>，</span>填同一个地址，点 <span class="nb"><b class="u">保存线路</b>。</span></span><span class="ja">ルートが出てこないときは、<b class="u">マイページ → デバイスとネットワーク</b> でそのパソコンを選び、<b class="u">自分のサーバー</b> に同じアドレスを入力して <b class="u">ルートを保存</b> をタップします。</span></dd></dl></div>
+      </li>
+    </ol>
+    <div class="tip"><h4 class="t"><span class="en">Bots already on a server?</span><span class="zh">Bot 本来就在服务器上？</span><span class="ja">Bot がすでにサーバーにあるとき</span></h4><p><span class="en">If that server has a public HTTPS address, connect to it directly. No relay is needed.</span><span class="zh">那台服务器有公网 HTTPS 地址的话，直接连它就行，不需要再装中转。</span><span class="ja">そのサーバーに公開 HTTPS アドレスがあれば、直接つなげます。リレーは不要です。</span></p></div>
+  </section>
+
+  <section class="scn c-night" id="computer">
+    <header class="sband night">
+      <div><h2><span class="en">Add another computer</span><span class="zh">再连一台电脑</span><span class="ja">パソコンをもう 1 台つなぐ</span></h2><p><span class="en">Both computers have TaroBird and can reach each other: same Wi-Fi, or one of the routes above.</span><span class="zh">两台电脑都装好 TaroBird，并且能互相连上：同一 Wi-Fi，或者上面的外出线路。</span><span class="ja">両方に TaroBird が入っていて、同じ Wi-Fi か上のルートで互いにつながる場合です。</span></p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-computer"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the first computer</span><span class="zh">在原来的电脑上</span><span class="ja">元のパソコンで</span></p>
+          <h3 class="t"><span class="en">Invite the other computer</span><span class="zh">邀请另一台电脑</span><span class="ja">別のパソコンを招待する</span></h3>
+          <p><span class="en">In <span class="nb"><b class="u">Settings → Devices &amp; network</b>,</span> click <span class="nb"><b class="u">Add computer</b>,</span> then <span class="nb"><b class="u">Invite another computer</b>.</span> Click <span class="nb"><b class="u">Copy connection info</b>.</span></span><span class="zh">点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>再点 <span class="nb"><b class="u">添加电脑</b>、</span><span class="nb"><b class="u">邀请另一台电脑</b>，</span>然后点 <span class="nb"><b class="u">复制连接信息</b>。</span></span><span class="ja"><b class="u">設定 → デバイスとネットワーク</b> で <span class="nb"><b class="u">パソコンを追加</b>、</span><b class="u">別のパソコンを招待</b> の順にクリックし、<b class="u">接続情報をコピー</b> をクリックします。</span></p></div>
+        <figure class="fig "><a class="shot" href="{{root}}assets/guide/{{k}}/invite.webp"><img src="{{root}}assets/guide/{{k}}/invite.webp" width="{{en:1360|zh:1360|ja:1360}}" height="{{en:764|zh:738|ja:780}}" loading="lazy" alt="{{en:Add computer opened, with Invite another computer ringed|zh:展开了「添加电脑」，圈出了「邀请另一台电脑」|ja:「パソコンを追加」を開いた画面。「別のパソコンを招待」を囲んである}}"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the new computer</span><span class="zh">在新电脑上</span><span class="ja">新しいパソコンで</span></p>
+          <h3 class="t"><span class="en">Paste the connection info</span><span class="zh">粘贴连接信息</span><span class="ja">接続情報を貼り付ける</span></h3>
+          <p><span class="en">First start: choose <span class="nb"><b class="u">I already use TaroBird on another computer</b>.</span> Already using TaroBird: go to <b class="u">Devices &amp; network → Add computer</b> and choose <span class="nb"><b class="u">I have connection details</b>.</span></span><span class="zh">第一次打开 TaroBird，选 <span class="nb"><b class="u">我已有一台使用 TaroBird 的电脑</b>。</span>已经在用的，点 <span class="nb"><b class="u">设备与网络 → 添加电脑</b>，</span>选 <span class="nb"><b class="u">我有连接信息</b>。</span></span><span class="ja">初めて開いたときは <b class="u">別のパソコンですでに TaroBird を使っている</b> を選びます。すでに使っているときは <b class="u">デバイスとネットワーク → パソコンを追加</b> で <b class="u">接続情報がある</b> を選びます。</span></p><p><span class="en">Then click <b class="u">Paste connection details</b> and <span class="nb"><b class="u">Pair this device</b>.</span></span><span class="zh">然后点 <span class="nb"><b class="u">粘贴连接信息</b>，</span>再点 <span class="nb"><b class="u">配对此设备</b>。</span></span><span class="ja">続けて <span class="nb"><b class="u">接続情報を貼り付け</b>、</span><b class="u">このデバイスをペアリング</b> の順にクリックします。</span></p></div>
+        <figure class="fig bare"><a class="shot full" href="{{root}}assets/guide/{{k}}/welcome.webp"><img src="{{root}}assets/guide/{{k}}/welcome.webp" width="{{en:1440|zh:1440|ja:1440}}" height="{{en:960|zh:960|ja:960}}" loading="lazy" alt="{{en:The first page of TaroBird on a new computer|zh:新电脑第一次打开 TaroBird 的页面|ja:新しいパソコンで初めて開いた TaroBird の画面}}"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the first computer</span><span class="zh">在原来的电脑上</span><span class="ja">元のパソコンで</span></p>
+          <h3 class="t"><span class="en">Enter the 8 digits</span><span class="zh">输入 8 位配对码</span><span class="ja">8 桁のコードを入力する</span></h3>
+          <p><span class="en">Type the code shown on the new computer and click <span class="nb"><b class="u">Approve pairing</b>.</span></span><span class="zh">输入新电脑上显示的数字，点 <span class="nb"><b class="u">确认配对</b>。</span></span><span class="ja">新しいパソコンに表示された数字を入力し、<b class="u">ペアリングを承認</b> をクリックします。</span></p><p class="mute"><span class="en">Not at that computer? Use a paired phone: <span class="nb"><b class="u">Me → Devices &amp; network → Enter code to confirm</b>.</span></span><span class="zh">人不在旁边，用配对过的手机也可以：<span class="nb"><b class="u">我的 → 设备与网络 → 输入配对码确认</b>。</span></span><span class="ja">そばにいないときは、ペアリング済みのスマホでもできます：<span class="nb"><b class="u">マイページ → デバイスとネットワーク → コードを入力して承認</b>。</span></span></p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the new computer</span><span class="zh">在新电脑上</span><span class="ja">新しいパソコンで</span></p>
+          <h3 class="t"><span class="en">Choose how to use it</span><span class="zh">选择怎么用</span><span class="ja">使い方を選ぶ</span></h3>
+          <div class="pick">
+            <div><b><span class="en"><b class="u">Connect only</b></span><span class="zh"><b class="u">仅连接</b></span><span class="ja"><b class="u">接続のみ</b></span></b><p><span class="en">Use the first computer's Bots from here. This computer stays private.</span><span class="zh">在新电脑上使用原来那台的 Bot。新电脑自己的内容不对外开放。</span><span class="ja">元のパソコンの Bot をここから使います。新しいパソコンの中身は公開されません。</span></p></div>
+            <div><b><span class="en"><b class="u">Join network</b></span><span class="zh"><b class="u">加入网络</b></span><span class="ja"><b class="u">ネットワークに参加</b></span></b><p><span class="en">Bots from both computers appear in one list. Approved phones and computers can reach both. Bots, chats and files stay on their own computer.</span><span class="zh">两台电脑的 Bot 出现在同一个列表里，两边授权过的手机和电脑都能访问。Bot、对话和文件仍各自留在原来的电脑上。</span><span class="ja">両方の Bot が 1 つの一覧に並び、承認済みのスマホとパソコンがどちらにもアクセスできます。Bot、会話、ファイルはそれぞれのパソコンに残ります。</span></p></div>
+          </div><p class="mute"><span class="en">After joining, Bots on a newly set up computer can message Bots on the others. Turn this off with <b class="u">Network-wide Bot messaging</b> in <span class="nb"><b class="u">Settings → Bot message permissions</b>.</span></span><span class="zh">加入后，新设置的电脑默认允许各台电脑的 Bot 互发消息。不需要时，到 <b class="u">设置 → Bot 消息授权</b> 关掉 <span class="nb"><b class="u">全网 Bot 互通</b>。</span></span><span class="ja">参加すると、新しく設定したパソコンでは、ほかのパソコンの Bot とのメッセージが最初から許可されています。不要なら <b class="u">設定 → Bot メッセージ権限</b> で <b class="u">ネットワーク全体の Bot 間通信</b> をオフにします。</span></p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="scn c-sun" id="browser">
+    <header class="sband sun">
+      <div><h2><span class="en">Browser only</span><span class="zh">只用浏览器</span><span class="ja">ブラウザだけで使う</span></h2><p><span class="en">For a device where you cannot install the App. You can chat and give tasks, but not control the screen.</span><span class="zh">适合不方便装 App 的设备。可以聊天、派任务，不能远程控制屏幕。</span><span class="ja">App を入れられないデバイス向けです。チャットとタスクの依頼はできますが、画面の操作はできません。</span></p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-browser"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Choose Browser</span><span class="zh">选「浏览器」</span><span class="ja">「ブラウザ」を選ぶ</span></h3>
+          <p><span class="en">In <span class="nb"><b class="u">Add device</b>,</span> choose <span class="nb"><b class="u">Browser</b>.</span> To use it on this same computer, pick <b class="u">Browser on this computer</b> as the route. For another device, pick a route with an HTTPS domain.</span><span class="zh">在 <b class="u">添加设备</b> 里选 <span class="nb"><b class="u">浏览器</b>。</span>就在这台电脑上用，线路选 <span class="nb"><b class="u">本机浏览器</b>；</span>在别的设备上用，选有 HTTPS 域名的线路。</span><span class="ja"><b class="u">デバイスを追加</b> で <b class="u">ブラウザ</b> を選びます。このパソコンで使うならルートに <b class="u">このコンピュータのブラウザ</b> を、ほかのデバイスで使うなら HTTPS ドメインのあるルートを選びます。</span></p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Open the link</span><span class="zh">打开链接</span><span class="ja">リンクを開く</span></h3>
+          <p><span class="en">Click <span class="nb"><b class="u">Copy browser link</b>,</span> open it in the browser you want to use, and click <span class="nb"><b class="u">Pair this device</b>.</span></span><span class="zh">点 <span class="nb"><b class="u">复制浏览器链接</b>，</span>在要用的浏览器里打开，再点 <span class="nb"><b class="u">配对此设备</b>。</span></span><span class="ja"><b class="u">ブラウザのリンクをコピー</b> をクリックし、使いたいブラウザで開いて <b class="u">このデバイスをペアリング</b> をクリックします。</span></p></div>
+        <figure class="fig end"><a class="shot" href="{{root}}assets/guide/{{k}}/browser.webp"><img src="{{root}}assets/guide/{{k}}/browser.webp" width="{{en:1544|zh:1544|ja:1544}}" height="{{en:1196|zh:1196|ja:1256}}" loading="lazy" alt="{{en:Add device with Browser chosen and Copy browser link ringed|zh:「添加设备」里选中了浏览器，圈出了「复制浏览器链接」|ja:「デバイスを追加」でブラウザを選んだ画面。「ブラウザのリンクをコピー」を囲んである}}"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
+          <h3 class="t"><span class="en">Enter the 8 digits</span><span class="zh">输入 8 位配对码</span><span class="ja">8 桁のコードを入力する</span></h3>
+          <p><span class="en">Type the code shown in the browser and click <span class="nb"><b class="u">Approve pairing</b>.</span></span><span class="zh">输入浏览器里显示的数字，点 <span class="nb"><b class="u">确认配对</b>。</span></span><span class="ja">ブラウザに表示された数字を入力し、<b class="u">ペアリングを承認</b> をクリックします。</span></p></div>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t"><span class="en">Using a browser on another device</span><span class="zh">在别的设备上用浏览器</span><span class="ja">ほかのデバイスのブラウザで使う</span></h3><p><span class="en">It needs an HTTPS address that browsers trust: your own server, Cloudflare Tunnel, or a Tailscale HTTPS domain. The address also has to be listed in the host configuration. See the <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">web client guide</a>.</span><span class="zh">要先有浏览器信任的 HTTPS 地址：自己的服务器、Cloudflare 隧道，或 Tailscale 的 HTTPS 域名。这个地址还要写进主机的配置文件，做法见<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版说明</a>。</span><span class="ja">ブラウザが信頼する HTTPS アドレスが必要です。自分のサーバー、Cloudflare Tunnel、Tailscale の HTTPS ドメインのいずれかを使います。そのアドレスをホストの設定ファイルにも書きます。くわしくは <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md">Web クライアントの説明（英語）</a>へ。</span></p><p class="mute"><span class="en">If the browser shows a certificate warning, do not skip it. Use the App on that device instead.</span><span class="zh">浏览器出现证书警告时，不要跳过，改用 App。</span><span class="ja">証明書の警告が出たら、無視して進まず、App を使ってください。</span></p></div>
+  </section>
+
+  <section class="scn c-term" id="linux">
+    <header class="sband term">
+      <div><h2><span class="en">A Linux server without a desktop</span><span class="zh">没有桌面的 Linux 服务器</span><span class="ja">デスクトップのない Linux サーバー</span></h2><p><span class="en">The server is the host and runs the Bots. You connect to it from your phone or computer.</span><span class="zh">服务器自己当主机，Bot 就在上面运行。你用手机或电脑连过来。</span><span class="ja">サーバー自体がホストになり、そこで Bot が動きます。スマホやパソコンから接続します。</span></p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-linux"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
+          <h3 class="t"><span class="en">Prepare</span><span class="zh">准备好</span><span class="ja">準備する</span></h3>
+          <p><span class="en">Install Node.js 22.12 or later (24 recommended) and the command-line tools of the AI engines you want. Sign in to them with the same system user.</span><span class="zh">装好 Node.js 22.12 或更新版本（推荐 24），再装好要用的 AI 引擎的命令行工具，并用同一个系统用户登录。</span><span class="ja">Node.js 22.12 以降（24 を推奨）と、使いたい AI エンジンのコマンドラインツールを入れ、同じシステムユーザーでサインインしておきます。</span></p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
+          <h3 class="t"><span class="en">Install and start</span><span class="zh">安装并启动</span><span class="ja">インストールして起動する</span></h3>
+          <p><span class="en">Download <code>tarobird-VERSION.tgz</code> and <code>SHA256SUMS</code> from <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> into one folder and run these there.</span><span class="zh">从 <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> 下载 <code>tarobird-版本号.tgz</code> 和 <code>SHA256SUMS</code>，放进同一个文件夹，在那里执行。</span><span class="ja"><a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> から <code>tarobird-バージョン.tgz</code> と <code>SHA256SUMS</code> を同じフォルダーにダウンロードし、そこで実行します。</span></p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
+npm install -g ./tarobird-*.tgz
+tarobot init --name "my-server"
+tarobot doctor
+tarobot service install
+tarobot start</code></pre><p class="mute"><span class="en">It runs as a systemd user service, so whether it starts again after a reboot depends on that service manager.</span><span class="zh">它以 systemd 用户服务的方式运行，重启服务器后能否自动启动，取决于用户服务管理器是否在运行。</span><span class="ja">systemd のユーザーサービスとして動くため、サーバー再起動後に自動で起動するかどうかは、ユーザーサービスマネージャーの状態によります。</span></p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
+          <h3 class="t"><span class="en">Show a QR code</span><span class="zh">显示二维码</span><span class="ja">QR コードを表示する</span></h3>
+          <p><span class="en">Pick the line that fits. The QR code appears in the terminal.</span><span class="zh">按情况选一条，二维码会显示在终端里。</span><span class="ja">状況に合う 1 行を選びます。QR コードはターミナルに表示されます。</span></p><pre class="cmd" tabindex="0"><code><i># <span class="en">Phone uses Tailscale</span><span class="zh">手机走 Tailscale</span><span class="ja">スマホが Tailscale を使う場合</span></i>
+tarobot pair --tailscale
+<i># <span class="en">Same local network</span><span class="zh">同一局域网</span><span class="ja">同じローカルネットワークの場合</span></i>
+tarobot pair --lan
+<i># <span class="en">Browser, through your HTTPS domain</span><span class="zh">浏览器，走你的 HTTPS 域名</span><span class="ja">ブラウザから HTTPS ドメイン経由の場合</span></i>
+tarobot pair --browser --url https://hub.example.com:8443</code></pre></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
+          <h3 class="t"><span class="en">Approve the device</span><span class="zh">确认设备</span><span class="ja">デバイスを承認する</span></h3>
+          <p><span class="en">Scan it with the phone, then approve the 8 digits the phone shows.</span><span class="zh">用手机扫码，再用手机上显示的 8 位数字确认。</span><span class="ja">スマホでスキャンし、スマホに表示された 8 桁の数字で承認します。</span></p><pre class="cmd" tabindex="0"><code>tarobot devices approve 12345678</code></pre><p class="mute"><span class="en">See or remove devices later:</span><span class="zh">以后查看或移除设备：</span><span class="ja">あとでデバイスを確認、削除するには：</span></p><pre class="cmd" tabindex="0"><code>tarobot devices list
+tarobot devices revoke DEVICE_ID --yes</code></pre></div>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t"><span class="en">If pair reports a missing controller</span><span class="zh">pair 提示缺少控制器时</span><span class="ja">pair でコントローラーがないと表示されたら</span></h3><p><span class="en">Run <code>tarobot enroll</code> once and try again. All commands are in the <a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">CLI guide (Chinese)</a>.</span><span class="zh">先运行一次 <code>tarobot enroll</code> 再试。全部命令见 <a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">CLI 说明</a>。</span><span class="ja"><code>tarobot enroll</code> を 1 回実行してからやり直します。すべてのコマンドは <a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">CLI の説明（中国語）</a>にあります。</span></p></div>
+  </section>
+
+  <section class="plain" id="compare">
+    <h2><span class="en">Which route to choose</span><span class="zh">方式怎么选</span><span class="ja">接続方法の選び方</span></h2>
+    <div class="tbl"><table>
+        <thead><tr><th scope="col"><span class="en">Route</span><span class="zh">方式</span><span class="ja">方法</span></th><th scope="col"><span class="en">Good for</span><span class="zh">适合</span><span class="ja">向いている場面</span></th><th scope="col"><span class="en">You need</span><span class="zh">要准备</span><span class="ja">必要なもの</span></th><th scope="col"><span class="en">In a browser</span><span class="zh">浏览器能用吗</span><span class="ja">ブラウザ</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="en">Same Wi-Fi</span><span class="zh">同一 Wi-Fi</span><span class="ja">同じ Wi-Fi</span></th><td data-l="{{en:Good for|zh:适合|ja:向いている場面}}"><span class="en">At home or in the office</span><span class="zh">在家、在办公室</span><span class="ja">自宅やオフィス</span></td><td data-l="{{en:You need|zh:要准备|ja:必要なもの}}"><span class="en">Nothing extra</span><span class="zh">不用另外准备</span><span class="ja">追加の準備なし</span></td><td data-l="{{en:In a browser|zh:浏览器能用吗|ja:ブラウザ}}"><span class="en">Only on the host computer itself</span><span class="zh">只有主机那台电脑自己可以</span><span class="ja">ホストのパソコン本体のみ</span></td></tr>
+          <tr><th scope="row"><span class="en">Tailscale</span><span class="zh">Tailscale</span><span class="ja">Tailscale</span></th><td data-l="{{en:Good for|zh:适合|ja:向いている場面}}"><span class="en">Going out, without a server</span><span class="zh">外出，不想租服务器</span><span class="ja">外出先、サーバーなしで</span></td><td data-l="{{en:You need|zh:要准备|ja:必要なもの}}"><span class="en">Tailscale on every device</span><span class="zh">每台设备都装 Tailscale</span><span class="ja">すべてのデバイスに Tailscale</span></td><td data-l="{{en:In a browser|zh:浏览器能用吗|ja:ブラウザ}}"><span class="en">With a Tailscale HTTPS domain</span><span class="zh">要用 Tailscale 的 HTTPS 域名</span><span class="ja">Tailscale の HTTPS ドメインがあれば可</span></td></tr>
+          <tr><th scope="row"><span class="en">Your own server</span><span class="zh">自己的服务器</span><span class="ja">自分のサーバー</span></th><td data-l="{{en:Good for|zh:适合|ja:向いている場面}}"><span class="en">Going out, with a cloud server</span><span class="zh">外出，已经有云服务器</span><span class="ja">外出先、クラウドサーバーあり</span></td><td data-l="{{en:You need|zh:要准备|ja:必要なもの}}"><span class="en">The relay and an HTTPS address</span><span class="zh">装好中转，有 HTTPS 地址</span><span class="ja">リレーと HTTPS アドレス</span></td><td data-l="{{en:In a browser|zh:浏览器能用吗|ja:ブラウザ}}"><span class="en">Yes, with a trusted certificate</span><span class="zh">可以，证书要受信任</span><span class="ja">信頼された証明書があれば可</span></td></tr>
+          <tr><th scope="row"><span class="en">Cloudflare Tunnel</span><span class="zh">Cloudflare 隧道</span><span class="ja">Cloudflare Tunnel</span></th><td data-l="{{en:Good for|zh:适合|ja:向いている場面}}"><span class="en">Going out, with your own domain</span><span class="zh">外出，已经有自己的域名</span><span class="ja">外出先、自分のドメインあり</span></td><td data-l="{{en:You need|zh:要准备|ja:必要なもの}}"><span class="en">A Cloudflare account and cloudflared</span><span class="zh">Cloudflare 账号，电脑上装 cloudflared</span><span class="ja">Cloudflare アカウントと cloudflared</span></td><td data-l="{{en:In a browser|zh:浏览器能用吗|ja:ブラウザ}}"><span class="en">Yes</span><span class="zh">可以</span><span class="ja">可</span></td></tr>
+        </tbody>
+      </table></div>
+    <p class="mute"><span class="en">Cloudflare Tunnel is slower from mainland China, and Cloudflare decrypts the traffic on this route before passing it on. Setup: <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare Tunnel guide</a>.</span><span class="zh">在中国大陆走 Cloudflare 隧道延迟较高。这条线路的流量会在 Cloudflare 的节点解密后再转发。设置方法见 <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare 隧道说明（英文）</a>。</span><span class="ja">Cloudflare Tunnel は中国本土からは遅くなります。このルートの通信は Cloudflare のエッジで復号されてから転送されます。設定方法は <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare Tunnel の説明（英語）</a>へ。</span></p>
+  </section>
+
+  <section class="plain" id="trouble">
+    <h2><span class="en">When it does not connect</span><span class="zh">连不上时</span><span class="ja">つながらないとき</span></h2>
+    <div class="checks">
+      <div><h3><span class="en">Are both on the same network?</span><span class="zh">两台设备在同一个网络吗？</span><span class="ja">同じネットワークにいますか？</span></h3><p><span class="en">Guest, hotel and company Wi-Fi often keeps devices apart. Try a phone hotspot or Tailscale.</span><span class="zh">访客、酒店和公司的 Wi-Fi 常会把设备隔开。换成手机热点或 Tailscale 试试。</span><span class="ja">ゲスト用、ホテル、会社の Wi-Fi はデバイス同士を隔てることがあります。スマホのテザリングか Tailscale を試してください。</span></p></div>
+      <div><h3><span class="en">Is local network access on?</span><span class="zh">iPhone 允许本地网络了吗？</span><span class="ja">iPhone でローカルネットワークを許可しましたか？</span></h3><p><span class="en">On iPhone: Settings, TaroBird, Local Network.</span><span class="zh">在 iPhone 的「设置 → TaroBird → 本地网络」里打开。</span><span class="ja">iPhone の「設定 → TaroBird → ローカルネットワーク」でオンにします。</span></p></div>
+      <div><h3><span class="en">Is Tailscale on at both ends?</span><span class="zh">两边的 Tailscale 都开着吗？</span><span class="ja">両方の Tailscale がオンですか？</span></h3><p><span class="en">Both need the same Tailscale network, with access to each other allowed.</span><span class="zh">要登录同一个 Tailscale 网络，并允许互相访问。</span><span class="ja">同じ Tailscale ネットワークに入り、互いのアクセスが許可されている必要があります。</span></p></div>
+      <div><h3><span class="en">Is the host a Windows PC?</span><span class="zh">主机是 Windows 电脑吗？</span><span class="ja">ホストは Windows ですか？</span></h3><p><span class="en">A network set to Public, or the firewall, can block it. Open <b class="u">Add device</b> on that PC and follow the hint.</span><span class="zh">网络设成「公用」，或者防火墙拦住了，都会连不上。在那台电脑打开 <span class="nb"><b class="u">添加设备</b>，</span>按提示处理。</span><span class="ja">ネットワークが「パブリック」か、ファイアウォールで止められていると接続できません。そのパソコンで <b class="u">デバイスを追加</b> を開き、表示に従ってください。</span></p></div>
+      <div><h3><span class="en">Is the computer awake?</span><span class="zh">电脑醒着吗？</span><span class="ja">パソコンは起きていますか？</span></h3><p><span class="en">Wake it and check that TaroBird is running.</span><span class="zh">唤醒它，确认 TaroBird 正在运行。</span><span class="ja">スリープを解除し、TaroBird が動いているか確かめます。</span></p></div>
+      <div><h3><span class="en">Did its address change?</span><span class="zh">电脑换过网络吗？</span><span class="ja">パソコンのネットワークを変えましたか？</span></h3><p><span class="en">On the phone, open that computer and use <span class="nb"><b class="u">Scan to update the address</b>.</span> No new pairing needed.</span><span class="zh">在手机上打开这台电脑，点 <span class="nb"><b class="u">扫码更新地址</b>，</span>不用重新配对。</span><span class="ja">スマホでそのパソコンを開き、<b class="u">QR コードでアドレスを更新</b> をタップします。ペアリングのやり直しは不要です。</span></p></div>
+      <div><h3><span class="en">Did the code expire?</span><span class="zh">二维码过期了吗？</span><span class="ja">コードの期限が切れていませんか？</span></h3><p><span class="en">Codes last 5 minutes. Make a new one and try again.</span><span class="zh">二维码和配对码只有 5 分钟有效，重新生成一个再试。</span><span class="ja">有効期限は 5 分です。新しいコードを作ってやり直します。</span></p></div>
+      <div><h3><span class="en">Still stuck?</span><span class="zh">还是不行？</span><span class="ja">それでもつながらないとき</span></h3><p><span class="en">Open <span class="nb"><b class="u">Can’t connect? Check the common causes</b>,</span> click <b class="u">Copy connection log</b> and post it in a <a href="https://github.com/cloveric/tarobird/issues">GitHub issue</a>. The log holds times, route types, versions and diagnostic codes, with no addresses or keys.</span><span class="zh">展开 <span class="nb"><b class="u">连不上？按常见原因排查</b>，</span>点 <span class="nb"><b class="u">复制连接记录</b>，</span>发到 <a href="https://github.com/cloveric/tarobird/issues">GitHub Issues</a>。记录里只有时间、线路类型、版本和诊断码，没有地址和密钥。</span><span class="ja"><b class="u">接続できない？よくある原因を確認</b> を開いて <b class="u">接続の記録をコピー</b> をクリックし、<a href="https://github.com/cloveric/tarobird/issues">GitHub Issues</a> に投稿してください。記録に含まれるのは時刻、ルートの種類、バージョン、診断コードだけで、アドレスや鍵は含まれません。</span></p></div>
+    </div>
+  </section>
+  </div>
+</div>
+
+<section class="sky night gsafe" id="safety">
+  <div class="wrap">
+    <h2><span class="en">Only devices you approve can connect</span><span class="zh">设备由你确认才能连</span><span class="ja">承認したデバイスだけがつながる</span></h2>
+    <div class="safe">
+      <div><h3><span class="en">You approve every device</span><span class="zh">每台设备都由你确认</span><span class="ja">デバイスはすべて自分で承認</span></h3><p><span class="en">No account needed. Each device has its own key and gets in only after you enter its 8-digit code.</span><span class="zh">不用注册账号。每台设备有自己的密钥，输入它的 8 位配对码之后才能连上。</span><span class="ja">アカウントは不要です。デバイスごとに専用の鍵があり、8 桁のコードを入力して初めてつながります。</span></p></div>
+      <div><h3><span class="en">Only type codes from your own devices</span><span class="zh">只输入自己设备上的配对码</span><span class="ja">入力するのは自分のデバイスのコードだけ</span></h3><p><span class="en">A device name proves nothing. Do not post QR codes or connection info in public.</span><span class="zh">设备名称不能当作凭据。二维码和连接信息不要发到公开的地方。</span><span class="ja">デバイス名は本人確認になりません。QR コードや接続情報を公開の場に載せないでください。</span></p></div>
+      <div><h3><span class="en">Lost a phone?</span><span class="zh">手机丢了</span><span class="ja">スマホをなくしたら</span></h3><p><span class="en">In <span class="nb"><b class="u">Phones &amp; other devices</b>,</span> choose it and click <span class="nb"><b class="u">Revoke access</b>.</span> It is cut off at once.</span><span class="zh">在 <b class="u">手机和其他设备</b> 里点那台设备，再点 <span class="nb"><b class="u">撤销授权</b>，</span>它马上就连不上了。</span><span class="ja"><b class="u">スマートフォンとその他のデバイス</b> でそのデバイスを選び、<b class="u">アクセス権を取り消す</b> をクリックします。すぐに接続できなくなります。</span></p></div>
+      <div><h3><span class="en">What others can see</span><span class="zh">别人能看到什么</span><span class="ja">ほかの人に見えるもの</span></h3><p><span class="en">A relay forwards the encrypted connection and stores no chats or files; its administrator sees times and traffic volume. Whoever administers the host can reach the chats and files on it.</span><span class="zh">中转服务器只转发加密后的连接，不保存对话和文件，管理员能看到连接时间和流量大小。对话和文件都在主机上，能管理那台主机的人也能看到。</span><span class="ja">リレーは暗号化された接続を転送するだけで、会話やファイルは保存しません。管理者に見えるのは接続時刻と通信量です。会話とファイルはホストにあり、ホストの管理者はアクセスできます。</span></p></div>
+    </div>
+    <div class="cta"><a class="btn" href="./#download"><span class="en">Get TaroBird</span><span class="zh">下载 TaroBird</span><span class="ja">TaroBird をダウンロード</span></a><a class="ghost" href="{{root}}support.html{{sub}}"><span class="en">Get help</span><span class="zh">联系技术支持</span><span class="ja">サポートに問い合わせる</span></a></div>
+  </div>
+</section>
+</main>
+
+{{footer}}
+
+<script>
+(function(){
+  var d=document,q=function(s){return d.querySelector(s)},qa=function(s){return [].slice.call(d.querySelectorAll(s))};
+  qa('.lang-switch a').forEach(function(a){
+    a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}a.hash=location.hash})});
+  // The page index: open beside the text, folded on small screens; it marks the part being read.
+  var toc=q('.toc'),now=q('.toc .now'),nav=q('.nav'),links=qa('.toc nav a'),small=matchMedia('(max-width:1180px)');
+  function fit(){toc.open=!small.matches}
+  if(small.addEventListener)small.addEventListener('change',fit);
+  toc.addEventListener('click',function(e){if(small.matches&&e.target.closest('nav a'))toc.open=false});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&small.matches&&toc.open){toc.open=false;q('.toc summary').focus()}});
+  var parts=links.map(function(a){return d.getElementById(a.hash.slice(1))}),busy=false;
+  function read(){busy=false;nav.classList.toggle('on',scrollY>24);var at=-1;
+    parts.forEach(function(p,i){if(p.getBoundingClientRect().top<innerHeight*.35)at=i});
+    if(innerHeight+scrollY>=d.documentElement.scrollHeight-4)at=parts.length-1;
+    links.forEach(function(a,i){if(i===at)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    now.textContent=at<0?'':links[at].textContent}
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(read)}},{passive:true});read();
+})();
+</script>
+</body>
+</html>

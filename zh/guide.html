@@ -1,0 +1,359 @@
+<!doctype html>
+<!-- Generated from scripts/guide.src.html by scripts/build-home.mjs. Edit the source, then rebuild. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连接指引：手机、电脑和浏览器怎么连 | TaroBird</title>
+<meta name="description" content="一步步把手机、另一台电脑或浏览器连到 TaroBird：同一 Wi-Fi、Tailscale、自己的服务器，以及没有桌面的 Linux 服务器。附连不上时的排查办法。">
+<link rel="canonical" href="https://cloveric.github.io/tarobird-site/zh/guide.html">
+<link rel="alternate" hreflang="en" href="https://cloveric.github.io/tarobird-site/guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://cloveric.github.io/tarobird-site/zh/guide.html">
+<link rel="alternate" hreflang="ja" href="https://cloveric.github.io/tarobird-site/ja/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://cloveric.github.io/tarobird-site/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaroBird">
+<meta property="og:title" content="连接指引：手机、电脑和浏览器怎么连 | TaroBird">
+<meta property="og:description" content="一步步把手机、另一台电脑或浏览器连到 TaroBird：同一 Wi-Fi、Tailscale、自己的服务器，以及没有桌面的 Linux 服务器。附连不上时的排查办法。">
+<meta property="og:url" content="https://cloveric.github.io/tarobird-site/zh/guide.html">
+<meta property="og:image" content="https://cloveric.github.io/tarobird-site/assets/og-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/tb-display-zh-guide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../home.css?v=8582d19a">
+<link rel="stylesheet" href="../guide.css?v=edb2bd5a">
+</head>
+<body class="guide">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.png" width="34" height="34" alt=""><span class="brand-name">TaroBird</span></a>
+    <nav class="links" aria-label="主导航">
+      <a class="hide-sm" href="./#features">功能</a>
+      <a class="hide-sm" href="./#agents-together">Agent 协作</a>
+      <a class="hide-sm" href="./#how">怎么用</a>
+      <a class="hide-sm" href="./guide.html" aria-current="page">连接指引</a>
+      <a class="hide-sm" href="./#faq">常见问题</a>
+      <a class="nav-gh" href="https://github.com/cloveric/tarobird" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M 8 0 c 4.42 0 8 3.58 8 8 a 8.013 8.013 0 0 1 -5.45 7.59 c -0.4 0.08 -0.55 -0.17 -0.55 -0.38 0 -0.27 0.01 -1.13 0.01 -2.2 0 -0.75 -0.25 -1.23 -0.54 -1.48 1.78 -0.2 3.65 -0.88 3.65 -3.95 0 -0.88 -0.31 -1.59 -0.82 -2.15 0.08 -0.2 0.36 -1.02 -0.08 -2.12 0 0 -0.67 -0.22 -2.2 0.82 -0.64 -0.18 -1.32 -0.27 -2 -0.27 -0.68 0 -1.36 0.09 -2 0.27 -1.53 -1.03 -2.2 -0.82 -2.2 -0.82 -0.44 1.1 -0.16 1.92 -0.08 2.12 -0.51 0.56 -0.82 1.28 -0.82 2.15 0 3.06 1.86 3.75 3.64 3.95 -0.23 0.2 -0.44 0.55 -0.51 1.07 -0.46 0.21 -1.61 0.55 -2.33 -0.66 -0.15 -0.24 -0.6 -0.83 -1.23 -0.82 -0.67 0.01 -0.27 0.38 0.01 0.53 0.34 0.19 0.73 0.9 0.82 1.13 0.16 0.45 0.68 1.31 2.69 0.94 0 0.67 0.01 1.3 0.01 1.49 0 0.21 -0.15 0.45 -0.55 0.38 A 7.995 7.995 0 0 1 0 8 c 0 -4.42 3.58 -8 8 -8 Z"/></svg><span class="gh-text">GitHub</span></a>
+    </nav>
+    <nav class="lang-switch" aria-label="语言">
+      <a href="../guide.html" hreflang="en" lang="en" data-lang="en">EN</a>
+      <a href="../zh/guide.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" aria-current="page">中文</a>
+      <a href="../ja/guide.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a>
+    </nav>
+    <a class="nav-dl" href="./#download">下载</a>
+  </div>
+</header>
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-near" viewBox="0 0 320 170"><rect x="24" y="44" width="136" height="84" rx="8" fill="#fff"/><rect x="30" y="50" width="124" height="72" rx="4" fill="#e3effb"/><path d="M83 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="68" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="48" y="62" width="34" height="9" rx="4.500" fill="#1262b2"/><rect x="62" y="77" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="48" y="92" width="24" height="9" rx="4.500" fill="#1262b2"/><rect x="232" y="62" width="52" height="92" rx="9" fill="#0c1a2e"/><rect x="236" y="66" width="44" height="84" rx="6" fill="#fff"/><rect x="242" y="78" width="24.48" height="9" rx="4.500" fill="#1262b2"/><rect x="252.08" y="93" width="21.6" height="9" rx="4.500" fill="#ffb35c"/><rect x="242" y="108" width="17.28" height="9" rx="4.500" fill="#1262b2"/><path d="M170 78C186 52 210 48 230 70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="../assets/bird.webp" x="158" y="14" width="72" height="40"/></symbol><symbol id="s-away" viewBox="0 0 320 170"><rect x="12" y="70" width="104" height="66" rx="8" fill="#fff"/><rect x="18" y="76" width="92" height="54" rx="4" fill="#fff3ea"/><path d="M55 136h18l4 16h-26z" fill="#dbe4ef"/><rect x="40" y="151" width="48" height="6" rx="3" fill="#fff"/><rect x="30" y="82" width="34" height="9" rx="4.500" fill="#c64f1d"/><rect x="44" y="97" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="30" y="112" width="24" height="9" rx="4.500" fill="#c64f1d"/><rect x="262" y="58" width="44" height="80" rx="9" fill="#0c1a2e"/><rect x="266" y="62" width="36" height="72" rx="6" fill="#fff"/><rect x="270" y="72" width="20.4" height="9" rx="4.500" fill="#c64f1d"/><rect x="278.4" y="87" width="18" height="9" rx="4.500" fill="#ffb35c"/><rect x="270" y="102" width="14.4" height="9" rx="4.500" fill="#c64f1d"/><path d="M112 62C140 14 220 10 266 50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="../assets/bird.webp" x="150" y="8" width="76" height="42"/></symbol><symbol id="s-computer" viewBox="0 0 320 170"><rect x="12" y="52" width="118" height="76" rx="8" fill="#fff"/><rect x="18" y="58" width="106" height="64" rx="4" fill="#e6e9f6"/><path d="M62 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="47" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="32" y="66" width="34" height="9" rx="4.500" fill="#1f78cf"/><rect x="46" y="81" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="32" y="96" width="24" height="9" rx="4.500" fill="#1f78cf"/><rect x="190" y="52" width="118" height="76" rx="8" fill="#fff"/><rect x="196" y="58" width="106" height="64" rx="4" fill="#e6e9f6"/><path d="M240 128h18l4 16h-26z" fill="#dbe4ef"/><rect x="225" y="143" width="48" height="6" rx="3" fill="#fff"/><rect x="210" y="66" width="34" height="9" rx="4.500" fill="#1f78cf"/><rect x="224" y="81" width="30" height="9" rx="4.500" fill="#ffb35c"/><rect x="210" y="96" width="24" height="9" rx="4.500" fill="#1f78cf"/><path d="M128 40C146 20 174 20 192 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><image href="../assets/bird.webp" x="126" y="58" width="68" height="38"/></symbol><symbol id="s-browser" viewBox="0 0 320 170"><rect x="54" y="22" width="212" height="128" rx="11" fill="#fff"/><path d="M54 33a11 11 0 0 1 11 -11h190a11 11 0 0 1 11 11v15H54z" fill="#0c1a2e"/><circle cx="69" cy="35" r="4" fill="#ff5f57"/><circle cx="82" cy="35" r="4" fill="#febc2e"/><circle cx="95" cy="35" r="4" fill="#28c840"/><rect x="108" y="29" width="144" height="12" rx="6" fill="#fff" opacity=".92"/><path d="M115 34v-2a3 3 0 0 1 6 0v2" fill="none" stroke="#0c1a2e" stroke-width="1.500"/><rect x="113.500" y="34" width="9" height="5" rx="1" fill="#0c1a2e"/><rect x="66" y="60" width="46" height="78" rx="6" fill="#fdf3dc"/><rect x="128" y="68" width="57.8" height="9" rx="4.500" fill="#1262b2"/><rect x="151.8" y="83" width="51" height="9" rx="4.500" fill="#ffb35c"/><rect x="128" y="98" width="40.8" height="9" rx="4.500" fill="#1262b2"/><rect x="126" y="120" width="126" height="16" rx="8" fill="#edf4fb"/><image href="../assets/bird.webp" x="196" y="64" width="70" height="39"/></symbol><symbol id="s-linux" viewBox="0 0 320 170"><rect x="44" y="20" width="196" height="122" rx="11" fill="#081322" stroke="#6f8bb0" stroke-width="2"/><circle cx="60" cy="34" r="4" fill="#ff5f57"/><circle cx="73" cy="34" r="4" fill="#febc2e"/><circle cx="86" cy="34" r="4" fill="#28c840"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M60 58l7 6l-7 6" stroke="#ffb35c"/><path d="M78 66h74" stroke="#fff"/><path d="M60 86h58M60 101h92M60 116h40" stroke="#6f8bb0"/></g><rect x="222" y="62" width="52" height="92" rx="9" fill="#0c1a2e"/><rect x="226" y="66" width="44" height="84" rx="6" fill="#fff"/><rect x="232" y="78" width="24.48" height="9" rx="4.500" fill="#1262b2"/><rect x="242.08" y="93" width="21.6" height="9" rx="4.500" fill="#ffb35c"/><rect x="232" y="108" width="17.28" height="9" rx="4.500" fill="#1262b2"/></symbol></defs></svg>
+<section class="sky day ghero">
+  <div class="wrap">
+    <h1>手机和电脑，连起来。</h1>
+    <p class="lede">先找到你的情况，照着几步做。每台设备只配对一次，以后会自动连上。</p>
+    <nav class="tiles" aria-label="选择你的情况">
+      <a class="tile" href="#near"><span class="art day"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-near"/></svg></span><strong>手机就在电脑旁</strong><small>同一 Wi-Fi，扫一下就好</small></a>
+      <a class="tile" href="#away"><span class="art dusk"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-away"/></svg></span><strong>外出也要用</strong><small>Tailscale，或自己的服务器</small></a>
+      <a class="tile" href="#computer"><span class="art night"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-computer"/></svg></span><strong>再连一台电脑</strong><small>两台电脑的 Bot 都能用</small></a>
+      <a class="tile" href="#browser"><span class="art sun"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-browser"/></svg></span><strong>只用浏览器</strong><small>那台设备不用装 App</small></a>
+      <a class="tile" href="#linux"><span class="art term"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-linux"/></svg></span><strong>没有桌面的 Linux 服务器</strong><small>用命令行装好主机</small></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap gbody">
+  <details class="toc" open>
+    <summary>本页内容<span class="now" aria-hidden="true"></span></summary>
+    <nav aria-label="本页内容">
+        <a href="#near">手机在电脑旁</a>
+        <a href="#away">外出也要用</a>
+        <a href="#tailscale" class=in>Tailscale</a>
+        <a href="#server" class=in>自己的服务器</a>
+        <a href="#computer">再连一台电脑</a>
+        <a href="#browser">只用浏览器</a>
+        <a href="#linux">Linux 服务器</a>
+        <a href="#compare">方式怎么选</a>
+        <a href="#trouble">连不上时</a>
+        <a href="#safety">安全说明</a>
+    </nav>
+  </details>
+  <script>if(matchMedia('(max-width:1180px)').matches)document.querySelector('.toc').open=false</script>
+  <div class="gmain">
+  <section class="scn c-day" id="near">
+    <header class="sband day">
+      <div><h2>手机就在电脑旁</h2><p>电脑上已经装好 TaroBird，手机和电脑连着同一个 Wi-Fi。</p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-near"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">打开「添加设备」</h3>
+          <p>点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>再点 <span class="nb"><b class="u">添加设备</b>。</span></p></div>
+        <figure class="fig end"><a class="shot" href="../assets/guide/zh/devices.webp"><img src="../assets/guide/zh/devices.webp" width="1360" height="508" loading="lazy" alt="「设备与网络」页面，圈出了「添加设备」"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">显示二维码</h3>
+          <p>第一次用时，选 <span class="nb"><b class="u">同一 Wi-Fi</b>，</span>再点 <span class="nb"><b class="u">生成局域网二维码</b>。</span>TaroBird 的主机服务会重启一下，电脑不会重启。有 Bot 正在工作时，会先问你。</p><p class="mute">以后再加设备，二维码会直接出现。</p></div>
+        <figure class="fig "><a class="shot" href="../assets/guide/zh/first.webp"><img src="../assets/guide/zh/first.webp" width="1544" height="932" loading="lazy" alt="第一次添加设备的窗口，圈出了「生成局域网二维码」"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>在手机上</p>
+          <h3 class="t">用手机扫一下</h3>
+          <p>打开 TaroBird，点 <span class="nb"><b class="u">扫描连接二维码</b>，</span>对准电脑屏幕，再点 <span class="nb"><b class="u">下一步：配对此设备</b>。</span></p><p class="mute">iPhone 询问能否访问本地网络时，选「允许」。图里的二维码只是示例，请扫你自己电脑上的那个。</p></div>
+        <figure class="fig duet"><a class="shot" href="../assets/guide/zh/add.webp"><img src="../assets/guide/zh/add.webp" width="1544" height="1196" loading="lazy" alt="电脑上显示的连接二维码"></a><div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" src="../assets/guide/zh/scan.webp" width="560" height="1120" loading="lazy" alt="手机首次打开的页面，圈出了「扫描连接二维码」"></div><div class="p-home" aria-hidden="true"></div></div></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">输入 8 位配对码</h3>
+          <p>手机会显示 8 位数字。在电脑上输入它，点 <span class="nb"><b class="u">确认配对</b>，</span>手机就自动进入聊天。</p></div>
+        <figure class="fig duet low"><a class="shot" href="../assets/guide/zh/approve.webp"><img src="../assets/guide/zh/approve.webp" width="1544" height="760" loading="lazy" alt="电脑上已输入 8 位配对码，圈出了「确认配对」"></a><div class="phone"><div class="p-bar" aria-hidden="true"><span>9:55</span><i></i><svg viewBox="0 0 46 12" width="46" height="12"><path fill="currentColor" d="M0 8h2.6v4H0zM4.2 5.6h2.6V12H4.2zM8.4 3h2.6v9H8.4zM12.6 0h2.6v12h-2.6z"/><rect x="21.5" y=".5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="23" y="2" width="15" height="8" rx="1.8" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M43 4v4c1-.3 1.6-1.1 1.6-2S44 4.300 43 4z"/></svg></div><div class="frames"><img class="on" src="../assets/guide/zh/code.webp" width="560" height="1120" loading="lazy" alt="手机上显示的同一个 8 位配对码"></div><div class="p-home" aria-hidden="true"></div></div></figure>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t">没法扫码？</h3><p>在电脑上点 <span class="nb"><b class="u">复制连接信息</b>，</span>发给自己，再到手机上点 <span class="nb"><b class="u">粘贴连接信息</b>。</span>手里是二维码图片时，点 <span class="nb"><b class="u">导入二维码图片</b>。</span></p><p class="mute">二维码和配对码都只有 5 分钟有效，一个二维码只能加一台设备。</p></div>
+  </section>
+
+  <section class="scn c-dusk" id="away">
+    <header class="sband dusk">
+      <div><h2>外出也要用</h2><p>两种办法任选，也可以都加上，由 TaroBird 自动选。出门时电脑要开着，不能睡眠。</p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-away"/></svg>
+    </header>
+    <div class="subh" id="tailscale"><h3>用 Tailscale</h3><p>不用租服务器。电脑和手机都要装 Tailscale。</p></div>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>两边都要</p>
+          <h4 class="t">两边都连上 Tailscale</h4>
+          <p>在电脑和手机上装好 Tailscale，登录同一个网络，保持连接。</p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h4 class="t">生成 Tailscale 二维码</h4>
+          <p>在 <b class="u">添加设备</b> 里选 <span class="nb"><b class="u">Tailscale 异地连接</b>，</span>点 <span class="nb"><b class="u">生成 Tailscale 二维码</b>。</span></p><p class="mute">窗口里已经有二维码时，先展开 <span class="nb"><b class="u">其他连接方式</b>，</span>点 <span class="nb"><b class="u">设置其他连接方式</b>。</span></p></div>
+        <figure class="fig "><a class="shot" href="../assets/guide/zh/tailscale.webp"><img src="../assets/guide/zh/tailscale.webp" width="1544" height="1132" loading="lazy" alt="「添加设备」里选中了 Tailscale 异地连接"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>在手机上</p>
+          <h4 class="t">让手机用上这条线路</h4>
+          <dl class="cases"><dt>新手机</dt><dd>扫码，再像上面那样输入 8 位配对码。</dd><dt>配对过的手机</dt><dd>连着电脑时会自动收到。没有收到，就点 <span class="nb"><b class="u">我的 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">Tailscale</b>，</span>再点 <span class="nb"><b class="u">扫码更新地址</b>。</span>不用重新配对。</dd></dl></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>在手机上</p>
+          <h4 class="t">关掉 Wi-Fi 试一下</h4>
+          <p>让手机改用移动网络，给 Bot 发一条消息。能收到回复，就可以出门了。</p></div>
+      </li>
+    </ol>
+    <div class="subh" id="server"><h3>用自己的服务器</h3><p>适合已经有云服务器的人。服务器只转发连接，Bot 仍在你的电脑上运行。</p></div>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h4 class="t">打开中转设置</h4>
+          <p>点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">自己的服务器</b>，</span>再点 <span class="nb"><b class="u">添加 VPS 中转</b>。</span></p></div>
+        <figure class="fig "><a class="shot" href="../assets/guide/zh/routes.webp"><img src="../assets/guide/zh/routes.webp" width="1360" height="848" loading="lazy" alt="这台电脑的页面，列出各种连接方式，圈出了「自己的服务器」"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
+          <h4 class="t">装好中转</h4>
+          <p>展开 <span class="nb"><b class="u">给部署 Bot 的 VPS 中转说明</b>，</span>复制给一个能用终端的 Bot，让它来装。也可以照着<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.zh-CN.md">手动部署文档</a>自己做。装好后会得到一个 HTTPS 地址。</p><p class="mute">不要把密码或私钥写进对话。</p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h4 class="t">填上地址</h4>
+          <p>填进 <span class="nb"><b class="u">中转地址</b>，</span>点 <span class="nb"><b class="u">验证并保存中转</b>。</span></p></div>
+        <figure class="fig "><a class="shot tall" href="../assets/guide/zh/server.webp"><img src="../assets/guide/zh/server.webp" width="1360" height="1404" loading="lazy" alt="中转设置表单，填了示例地址，圈出了保存按钮"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>在手机上</p>
+          <h4 class="t">让手机用上这条线路</h4>
+          <dl class="cases"><dt>新手机</dt><dd>在「添加设备」里，把 <b class="u">新设备通过什么网络连接？</b> 改成 <span class="nb"><b class="u">VPS 中转</b>，</span>再扫码。</dd><dt>配对过的手机</dt><dd>没有自动出现这条线路时，点 <span class="nb"><b class="u">我的 → 设备与网络</b>，</span>选这台电脑，点 <span class="nb"><b class="u">自己的服务器</b>，</span>填同一个地址，点 <span class="nb"><b class="u">保存线路</b>。</span></dd></dl></div>
+      </li>
+    </ol>
+    <div class="tip"><h4 class="t">Bot 本来就在服务器上？</h4><p>那台服务器有公网 HTTPS 地址的话，直接连它就行，不需要再装中转。</p></div>
+  </section>
+
+  <section class="scn c-night" id="computer">
+    <header class="sband night">
+      <div><h2>再连一台电脑</h2><p>两台电脑都装好 TaroBird，并且能互相连上：同一 Wi-Fi，或者上面的外出线路。</p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-computer"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在原来的电脑上</p>
+          <h3 class="t">邀请另一台电脑</h3>
+          <p>点 <span class="nb"><b class="u">设置 → 设备与网络</b>，</span>再点 <span class="nb"><b class="u">添加电脑</b>、</span><span class="nb"><b class="u">邀请另一台电脑</b>，</span>然后点 <span class="nb"><b class="u">复制连接信息</b>。</span></p></div>
+        <figure class="fig "><a class="shot" href="../assets/guide/zh/invite.webp"><img src="../assets/guide/zh/invite.webp" width="1360" height="738" loading="lazy" alt="展开了「添加电脑」，圈出了「邀请另一台电脑」"></a></figure>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在新电脑上</p>
+          <h3 class="t">粘贴连接信息</h3>
+          <p>第一次打开 TaroBird，选 <span class="nb"><b class="u">我已有一台使用 TaroBird 的电脑</b>。</span>已经在用的，点 <span class="nb"><b class="u">设备与网络 → 添加电脑</b>，</span>选 <span class="nb"><b class="u">我有连接信息</b>。</span></p><p>然后点 <span class="nb"><b class="u">粘贴连接信息</b>，</span>再点 <span class="nb"><b class="u">配对此设备</b>。</span></p></div>
+        <figure class="fig bare"><a class="shot full" href="../assets/guide/zh/welcome.webp"><img src="../assets/guide/zh/welcome.webp" width="1440" height="960" loading="lazy" alt="新电脑第一次打开 TaroBird 的页面"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在原来的电脑上</p>
+          <h3 class="t">输入 8 位配对码</h3>
+          <p>输入新电脑上显示的数字，点 <span class="nb"><b class="u">确认配对</b>。</span></p><p class="mute">人不在旁边，用配对过的手机也可以：<span class="nb"><b class="u">我的 → 设备与网络 → 输入配对码确认</b>。</span></p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在新电脑上</p>
+          <h3 class="t">选择怎么用</h3>
+          <div class="pick">
+            <div><b><b class="u">仅连接</b></b><p>在新电脑上使用原来那台的 Bot。新电脑自己的内容不对外开放。</p></div>
+            <div><b><b class="u">加入网络</b></b><p>两台电脑的 Bot 出现在同一个列表里，两边授权过的手机和电脑都能访问。Bot、对话和文件仍各自留在原来的电脑上。</p></div>
+          </div><p class="mute">加入后，新设置的电脑默认允许各台电脑的 Bot 互发消息。不需要时，到 <b class="u">设置 → Bot 消息授权</b> 关掉 <span class="nb"><b class="u">全网 Bot 互通</b>。</span></p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="scn c-sun" id="browser">
+    <header class="sband sun">
+      <div><h2>只用浏览器</h2><p>适合不方便装 App 的设备。可以聊天、派任务，不能远程控制屏幕。</p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-browser"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">选「浏览器」</h3>
+          <p>在 <b class="u">添加设备</b> 里选 <span class="nb"><b class="u">浏览器</b>。</span>就在这台电脑上用，线路选 <span class="nb"><b class="u">本机浏览器</b>；</span>在别的设备上用，选有 HTTPS 域名的线路。</p></div>
+      </li>
+      <li class="has-fig">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">打开链接</h3>
+          <p>点 <span class="nb"><b class="u">复制浏览器链接</b>，</span>在要用的浏览器里打开，再点 <span class="nb"><b class="u">配对此设备</b>。</span></p></div>
+        <figure class="fig end"><a class="shot" href="../assets/guide/zh/browser.webp"><img src="../assets/guide/zh/browser.webp" width="1544" height="1196" loading="lazy" alt="「添加设备」里选中了浏览器，圈出了「复制浏览器链接」"></a></figure>
+      </li>
+      <li class="">
+        <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>在电脑上</p>
+          <h3 class="t">输入 8 位配对码</h3>
+          <p>输入浏览器里显示的数字，点 <span class="nb"><b class="u">确认配对</b>。</span></p></div>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t">在别的设备上用浏览器</h3><p>要先有浏览器信任的 HTTPS 地址：自己的服务器、Cloudflare 隧道，或 Tailscale 的 HTTPS 域名。这个地址还要写进主机的配置文件，做法见<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.zh-CN.md">网页版说明</a>。</p><p class="mute">浏览器出现证书警告时，不要跳过，改用 App。</p></div>
+  </section>
+
+  <section class="scn c-term" id="linux">
+    <header class="sband term">
+      <div><h2>没有桌面的 Linux 服务器</h2><p>服务器自己当主机，Bot 就在上面运行。你用手机或电脑连过来。</p></div>
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#s-linux"/></svg>
+    </header>
+    <ol class="gsteps">
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
+          <h3 class="t">准备好</h3>
+          <p>装好 Node.js 22.12 或更新版本（推荐 24），再装好要用的 AI 引擎的命令行工具，并用同一个系统用户登录。</p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
+          <h3 class="t">安装并启动</h3>
+          <p>从 <a href="https://github.com/cloveric/tarobird/releases/latest">GitHub Releases</a> 下载 <code>tarobird-版本号.tgz</code> 和 <code>SHA256SUMS</code>，放进同一个文件夹，在那里执行。</p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
+npm install -g ./tarobird-*.tgz
+tarobot init --name "my-server"
+tarobot doctor
+tarobot service install
+tarobot start</code></pre><p class="mute">它以 systemd 用户服务的方式运行，重启服务器后能否自动启动，取决于用户服务管理器是否在运行。</p></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
+          <h3 class="t">显示二维码</h3>
+          <p>按情况选一条，二维码会显示在终端里。</p><pre class="cmd" tabindex="0"><code><i># 手机走 Tailscale</i>
+tarobot pair --tailscale
+<i># 同一局域网</i>
+tarobot pair --lan
+<i># 浏览器，走你的 HTTPS 域名</i>
+tarobot pair --browser --url https://hub.example.com:8443</code></pre></div>
+      </li>
+      <li class="">
+        <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
+          <h3 class="t">确认设备</h3>
+          <p>用手机扫码，再用手机上显示的 8 位数字确认。</p><pre class="cmd" tabindex="0"><code>tarobot devices approve 12345678</code></pre><p class="mute">以后查看或移除设备：</p><pre class="cmd" tabindex="0"><code>tarobot devices list
+tarobot devices revoke DEVICE_ID --yes</code></pre></div>
+      </li>
+    </ol>
+    <div class="tip"><h3 class="t">pair 提示缺少控制器时</h3><p>先运行一次 <code>tarobot enroll</code> 再试。全部命令见 <a href="https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md">CLI 说明</a>。</p></div>
+  </section>
+
+  <section class="plain" id="compare">
+    <h2>方式怎么选</h2>
+    <div class="tbl"><table>
+        <thead><tr><th scope="col">方式</th><th scope="col">适合</th><th scope="col">要准备</th><th scope="col">浏览器能用吗</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">同一 Wi-Fi</th><td data-l="适合">在家、在办公室</td><td data-l="要准备">不用另外准备</td><td data-l="浏览器能用吗">只有主机那台电脑自己可以</td></tr>
+          <tr><th scope="row">Tailscale</th><td data-l="适合">外出，不想租服务器</td><td data-l="要准备">每台设备都装 Tailscale</td><td data-l="浏览器能用吗">要用 Tailscale 的 HTTPS 域名</td></tr>
+          <tr><th scope="row">自己的服务器</th><td data-l="适合">外出，已经有云服务器</td><td data-l="要准备">装好中转，有 HTTPS 地址</td><td data-l="浏览器能用吗">可以，证书要受信任</td></tr>
+          <tr><th scope="row">Cloudflare 隧道</th><td data-l="适合">外出，已经有自己的域名</td><td data-l="要准备">Cloudflare 账号，电脑上装 cloudflared</td><td data-l="浏览器能用吗">可以</td></tr>
+        </tbody>
+      </table></div>
+    <p class="mute">在中国大陆走 Cloudflare 隧道延迟较高。这条线路的流量会在 Cloudflare 的节点解密后再转发。设置方法见 <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare 隧道说明（英文）</a>。</p>
+  </section>
+
+  <section class="plain" id="trouble">
+    <h2>连不上时</h2>
+    <div class="checks">
+      <div><h3>两台设备在同一个网络吗？</h3><p>访客、酒店和公司的 Wi-Fi 常会把设备隔开。换成手机热点或 Tailscale 试试。</p></div>
+      <div><h3>iPhone 允许本地网络了吗？</h3><p>在 iPhone 的「设置 → TaroBird → 本地网络」里打开。</p></div>
+      <div><h3>两边的 Tailscale 都开着吗？</h3><p>要登录同一个 Tailscale 网络，并允许互相访问。</p></div>
+      <div><h3>主机是 Windows 电脑吗？</h3><p>网络设成「公用」，或者防火墙拦住了，都会连不上。在那台电脑打开 <span class="nb"><b class="u">添加设备</b>，</span>按提示处理。</p></div>
+      <div><h3>电脑醒着吗？</h3><p>唤醒它，确认 TaroBird 正在运行。</p></div>
+      <div><h3>电脑换过网络吗？</h3><p>在手机上打开这台电脑，点 <span class="nb"><b class="u">扫码更新地址</b>，</span>不用重新配对。</p></div>
+      <div><h3>二维码过期了吗？</h3><p>二维码和配对码只有 5 分钟有效，重新生成一个再试。</p></div>
+      <div><h3>还是不行？</h3><p>展开 <span class="nb"><b class="u">连不上？按常见原因排查</b>，</span>点 <span class="nb"><b class="u">复制连接记录</b>，</span>发到 <a href="https://github.com/cloveric/tarobird/issues">GitHub Issues</a>。记录里只有时间、线路类型、版本和诊断码，没有地址和密钥。</p></div>
+    </div>
+  </section>
+  </div>
+</div>
+
+<section class="sky night gsafe" id="safety">
+  <div class="wrap">
+    <h2>设备由你确认才能连</h2>
+    <div class="safe">
+      <div><h3>每台设备都由你确认</h3><p>不用注册账号。每台设备有自己的密钥，输入它的 8 位配对码之后才能连上。</p></div>
+      <div><h3>只输入自己设备上的配对码</h3><p>设备名称不能当作凭据。二维码和连接信息不要发到公开的地方。</p></div>
+      <div><h3>手机丢了</h3><p>在 <b class="u">手机和其他设备</b> 里点那台设备，再点 <span class="nb"><b class="u">撤销授权</b>，</span>它马上就连不上了。</p></div>
+      <div><h3>别人能看到什么</h3><p>中转服务器只转发加密后的连接，不保存对话和文件，管理员能看到连接时间和流量大小。对话和文件都在主机上，能管理那台主机的人也能看到。</p></div>
+    </div>
+    <div class="cta"><a class="btn" href="./#download">下载 TaroBird</a><a class="ghost" href="../support.html#zh">联系技术支持</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="about">TaroBird 让你的手机和电脑共用同一套 Bot 与对话。命令行智能体运行在你自己安装和控制的主机上，TaroBird 各端 App 都是这台主机的客户端。可选的 Google 连接可以让你配置的工具在你要求时处理邮件、日历和文档；Google 连接需要单独设置和授权，浏览 Google 网站本身不会授予 API 访问权限。</p>
+    <div class="flinks">
+      <a href="./guide.html" aria-current="page">连接指引</a>
+      <a href="../google.html#zh">Google 连接说明</a>
+      <a href="../privacy.html#zh">隐私政策</a>
+      <a href="../terms.html#zh">使用条款</a>
+      <a href="../support.html#zh">技术支持</a>
+      <a href="https://github.com/cloveric/tarobird">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document,q=function(s){return d.querySelector(s)},qa=function(s){return [].slice.call(d.querySelectorAll(s))};
+  qa('.lang-switch a').forEach(function(a){
+    a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}a.hash=location.hash})});
+  // The page index: open beside the text, folded on small screens; it marks the part being read.
+  var toc=q('.toc'),now=q('.toc .now'),nav=q('.nav'),links=qa('.toc nav a'),small=matchMedia('(max-width:1180px)');
+  function fit(){toc.open=!small.matches}
+  if(small.addEventListener)small.addEventListener('change',fit);
+  toc.addEventListener('click',function(e){if(small.matches&&e.target.closest('nav a'))toc.open=false});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&small.matches&&toc.open){toc.open=false;q('.toc summary').focus()}});
+  var parts=links.map(function(a){return d.getElementById(a.hash.slice(1))}),busy=false;
+  function read(){busy=false;nav.classList.toggle('on',scrollY>24);var at=-1;
+    parts.forEach(function(p,i){if(p.getBoundingClientRect().top<innerHeight*.35)at=i});
+    if(innerHeight+scrollY>=d.documentElement.scrollHeight-4)at=parts.length-1;
+    links.forEach(function(a,i){if(i===at)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    now.textContent=at<0?'':links[at].textContent}
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(read)}},{passive:true});read();
+})();
+</script>
+</body>
+</html>

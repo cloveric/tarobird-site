@@ -27,6 +27,12 @@ Apps: macOS (Apple silicon, macOS 13 or later), Windows (x64), iPhone and iPad, 
 - [简体中文](https://cloveric.github.io/tarobird-site/zh/)
 - [日本語](https://cloveric.github.io/tarobird-site/ja/)
 
+## Connection guide
+
+- [Connection guide](https://cloveric.github.io/tarobird-site/guide.html): connect a phone, another computer, a browser or a Linux server, step by step, with fixes for connection problems
+- [连接指引（中文）](https://cloveric.github.io/tarobird-site/zh/guide.html)
+- [接続ガイド（日本語）](https://cloveric.github.io/tarobird-site/ja/guide.html)
+
 ## FAQ
 
 - [What is TaroBird?](https://cloveric.github.io/tarobird-site/#faq-what)
