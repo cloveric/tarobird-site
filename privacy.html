@@ -16,7 +16,7 @@
 <body><main>
 <nav><a href="index.html">TaroBird</a><a href="support.html">Support</a></nav>
 <h1>TaroBird Privacy Policy</h1>
-<p class="muted">Effective date: November 17, 2026</p>
+<p class="muted">Effective date: December 24, 2026</p>
 <p class="lang"><a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
 
 <p>TaroBird is a set of apps (iOS, Android, macOS, Windows and a command-line host) for using AI agents that run on computers you control. This policy explains what happens to your information when you use the TaroBird apps.</p>
@@ -63,7 +63,10 @@
 <p>Photos, recordings and files you attach are sent only to your host.</p>
 
 <h2>Notifications</h2>
-<p>If you allow notifications, the app registers with Apple Push Notification service (APNs) and gives the resulting device token to your host. Your host then sends notifications through APNs using credentials configured on that host. Apple handles the delivery under its own privacy policy.</p>
+<p><strong>iPhone notifications are optional.</strong> You turn on alerts separately for each host. If your host has its own Apple Push Notification service (APNs) credentials, it sends notifications directly through APNs. Otherwise, a supported host can use TaroBird’s push service. Apple delivers notifications under its own privacy policy.</p>
+<p>TaroBird’s service processes your APNs device token to verify the phone and send alerts. It uses a timestamp and opaque identifiers for the host, event, message and conversation so you can open the right chat. Alerts contain only generic text. The host keeps a delivery authorization that contains the encrypted token.</p>
+<p>The service stores a keyed digest of the device ID linked to your device in Google Cloud Firestore. It also keeps expiry dates, counters, revocation records and a short history to prevent duplicate alerts. These records are used only to provide and protect notifications, including limiting how often requests can be made. We do not use them for tracking. The database does not store APNs tokens, delivery authorizations, message text, Bot names or file contents. Network providers may see connection metadata.</p>
+<p>Authorization lasts 60 days and can be renewed. Turn off alerts for a host or remove that host to revoke access. If the phone is offline, the app retries when it reconnects. An alert already in transit may still arrive.</p>
 <p>On Android, the app registers for notifications only after you turn them on. It then obtains a registration token from Firebase Cloud Messaging (FCM), a Google service, or from the UnifiedPush distributor you choose, and gives that token to your host. Your host sends notifications through that service using credentials configured on the host; Google handles FCM delivery under its own privacy policy. Turning notifications off deletes the token. On every platform you can hide message previews in the notification settings, so notifications only carry generic text.</p>
 
 <h2>Children</h2>
@@ -77,7 +80,7 @@
 
 <h2 id="zh">TaroBird 隐私政策（中文版）</h2>
 <p class="muted">本中文版仅供参考。如内容有出入，以英文版为准。</p>
-<p class="muted">生效日期：2026 年 11 月 17 日</p>
+<p class="muted">生效日期：2026 年 12 月 24 日</p>
 <p>TaroBird 是一组应用（iOS、Android、macOS、Windows 以及命令行主机），用来使用运行在你自己电脑上的 AI 智能体。本政策说明你使用 TaroBird 时信息如何处理。</p>
 <h3>概要</h3>
 <ul>
@@ -106,7 +109,10 @@
 <h3>设备权限</h3>
 <p>iOS 应用只在你使用相应功能时申请权限：相机（扫描连接二维码、拍照作为附件）、照片（选择图片作为附件、按你的要求保存连接二维码）、麦克风（录制发给 Bot 的语音消息）、本地网络（连接局域网里的主机）、面容 ID（开启应用锁后解锁）。安卓应用同样只在你使用相应功能时申请：相机（扫描连接二维码、拍照作为附件）、麦克风（录制语音消息）、通知（显示回复和任务结果），以及系统的指纹、人脸解锁或锁屏密码验证（开启应用锁后解锁）。附件里的图片和文件通过系统选择器挑选。生物识别信息只保存在系统中，TaroBird 无法获取。你添加的照片、录音和文件只发送到你的主机。</p>
 <h3>通知</h3>
-<p>如果你允许通知，应用会向 Apple 推送通知服务（APNs）注册，并把得到的设备令牌交给你的主机。主机使用其上配置的凭据通过 APNs 发送通知，投递过程适用 Apple 的隐私政策。</p>
+<p><strong>iPhone 通知由你按主机分别开启。</strong>如果主机已配置自己的 Apple 推送通知服务（APNs）凭据，主机会直接通过 APNs 发送通知。其他支持该功能的主机可以使用 TaroBird 推送服务。Apple 按照其隐私政策投递通知。</p>
+<p>TaroBird 推送服务会处理 APNs 设备令牌，用于验证手机和发送提醒。为方便你点开对应对话，服务还会处理时间戳以及代表主机、事件、消息和对话的内部标识符。提醒只显示通用文字。主机保存的推送授权凭证中包含加密后的设备令牌。</p>
+<p>服务在 Google Cloud Firestore 中保存与设备关联的设备 ID 的带密钥哈希值，以及到期时间、请求计数、撤销记录和短期去重记录。这些数据仅用于提供和保护通知功能，包括限制请求频率和防止重复推送，不用于跟踪。数据库不保存 APNs 令牌、推送授权凭证、消息正文、Bot 名称或文件内容。网络服务商可能看到连接元数据。</p>
+<p>授权有效期为 60 天，可以续期。关闭该主机的提醒或移除主机即可撤销授权。手机离线时，应用会在重新联网后重试。已发出的通知仍可能送达。</p>
 <p>在安卓上，只有你打开通知后应用才会注册：它向 Google 的 Firebase 云消息服务（FCM）或你选择的 UnifiedPush 分发器申请注册令牌，并交给你的主机。主机使用其上配置的凭据通过该服务发送通知，FCM 的投递适用 Google 的隐私政策。关闭通知会删除该令牌。在所有平台上，你都可以在通知设置里隐藏消息预览，通知只显示通用文字。</p>
 <h3>儿童</h3>
 <p>TaroBird 不面向 13 岁以下儿童，开发者也不会有意收集儿童信息。</p>
@@ -118,7 +124,7 @@
 <div lang="ja">
 <h2 id="ja">TaroBird プライバシーポリシー（日本語版）</h2>
 <p class="muted">この日本語版は参考訳です。内容に相違がある場合は英語版が優先されます。</p>
-<p class="muted">発効日：2026 年 11 月 17 日</p>
+<p class="muted">発効日：2026 年 12 月 24 日</p>
 <p>TaroBird は、あなたが管理するコンピュータ上で動作する AI エージェントを使うための一連の App（iOS、Android、macOS、Windows、およびコマンドラインホスト）です。本ポリシーでは、TaroBird の App を使用する際に、あなたの情報がどのように扱われるかを説明します。</p>
 <h3>概要</h3>
 <ul>
@@ -156,7 +162,10 @@
 <p>Android App も同様に、機能を使うときにのみ権限を求めます。<strong>カメラ</strong>（接続 QR コードのスキャン、添付する写真の撮影）、<strong>マイク</strong>（音声メッセージの録音）、<strong>通知</strong>（返信やタスク結果の表示）、およびシステムの<strong>指紋認証、顔認証、画面ロック</strong>の確認（アプリロックをオンにした場合の App のロック解除）です。添付する画像やファイルは、システムのピッカーで選択します。生体認証データは OS 内にとどまり、TaroBird がアクセスすることはできません。</p>
 <p>添付した写真、録音、ファイルは、あなたのホストにのみ送信されます。</p>
 <h3>通知</h3>
-<p>通知を許可すると、App は Apple Push Notification service（APNs）に登録し、取得したデバイストークンをあなたのホストに渡します。ホストは、そのホスト上で設定された資格情報を使い、APNs 経由で通知を送信します。配信は Apple が独自のプライバシーポリシーに基づいて扱います。</p>
+<p><strong>iPhone の通知はホストごとに任意で有効にできます。</strong>ホストに独自の Apple Push Notification service（APNs）の認証情報が設定されている場合、ホストは APNs 経由で直接通知を送ります。それ以外の場合、対応するホストは TaroBird のプッシュ通知サービスを利用できます。Apple は自社のプライバシーポリシーに従って通知を配信します。</p>
+<p>TaroBird のサービスは、端末の確認と通知の送信のために APNs のデバイストークンを処理します。通知から該当する会話を開けるように、タイムスタンプと、ホスト、イベント、メッセージ、会話を示す内部識別子も処理します。通知には定型文だけが表示されます。ホストが保管する配信許可証には、暗号化されたトークンが含まれます。</p>
+<p>サービスは Google Cloud Firestore に、端末に紐づくデバイス ID の鍵付きハッシュ値、有効期限、リクエスト数、許可の取り消し記録、重複防止のための短期履歴を保存します。これらの情報は、送信頻度の制限や重複の防止など、通知機能の提供と保護のためだけに使用し、トラッキングには使いません。データベースには APNs トークン、配信許可証、メッセージ本文、Bot 名、ファイルの内容を保存しません。通信事業者には接続に関するメタデータが見える場合があります。</p>
+<p>許可は 60 日間有効で、更新できます。対象のホストの通知をオフにするか、ホストを削除すると許可を取り消せます。端末がオフラインの場合、再接続時にアプリが取り消しを再試行します。すでに送信された通知が届くことがあります。</p>
 <p>Android では、あなたが通知をオンにした後にのみ、App は通知の登録を行います。その後、Google のサービスである Firebase Cloud Messaging（FCM）、またはあなたが選んだ UnifiedPush ディストリビューターから登録トークンを取得し、そのトークンをホストに渡します。ホストは、ホスト上で設定された資格情報を使い、そのサービス経由で通知を送信します。FCM の配信は Google が独自のプライバシーポリシーに基づいて扱います。通知をオフにすると、トークンは削除されます。どのプラットフォームでも、通知設定でメッセージのプレビューを非表示にでき、その場合、通知には一般的な文言のみが表示されます。</p>
 <h3>子ども</h3>
 <p>TaroBird は 13 歳未満の子どもを対象としておらず、開発者が子どもから故意に情報を収集することはありません。</p>
