@@ -37,7 +37,7 @@ for (const k of KEYS) PAGES[k].key = k;
 // A changed stylesheet gets a new URL, so nobody sees new markup with a cached old one.
 const CSS = createHash('sha256').update(readFileSync(join(ROOT, 'home.css'))).digest('hex').slice(0, 8);
 const APP = {
-  version: '1.14.0',
+  version: '1.14.1',
   androidVersion: '1.14.0',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
