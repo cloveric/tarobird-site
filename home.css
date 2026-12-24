@@ -194,6 +194,8 @@ html[lang=ja] .team h2{font-size:clamp(28px,2.7vw,38px)}
 .steps{margin-top:52px}
 .step .n{font:800 84px/1 var(--display);letter-spacing:-.04em;color:#1f78cf;margin-bottom:14px}
 .step p{color:var(--muted);font-size:17px}
+.more{margin-top:44px;font-weight:700}
+.more a{text-underline-offset:6px;text-decoration-thickness:2px}
 
 /* downloads: computer on the left, phone on the right */
 .band{background:var(--mist)}
@@ -244,6 +246,7 @@ footer .wrap{display:grid;grid-template-columns:var(--duo);column-gap:var(--gap)
 .flinks a{color:var(--ink);text-underline-offset:4px;text-decoration:none}
 .flinks a:hover{text-decoration:underline}
 
+@media (min-width:1181px) and (max-width:1270px){.nav .wrap{gap:14px}.nav .links{gap:17px}}
 @media (max-width:1180px){
   :root{--pad:36px;--gap:28px}
   .hide-sm{display:none}

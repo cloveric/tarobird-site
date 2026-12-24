@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Builds the three static homepages from the trilingual source scripts/home.src.html:
-//   index.html (English, x-default), zh/index.html (zh-CN) and ja/index.html (ja).
+// Builds the static pages from two trilingual sources:
+//   scripts/home.src.html   index.html (English, x-default), zh/index.html (zh-CN), ja/index.html (ja)
+//   scripts/guide.src.html  guide.html, zh/guide.html, ja/guide.html (header and footer from the homepage)
 //
 //   node scripts/build-home.mjs          regenerate the pages
 //   node scripts/build-home.mjs --check  exit 1 if a committed page differs from a fresh build
 //
-// Visible copy lives in the source file. Page titles and descriptions live in PAGES below;
+// Visible copy lives in the source files. Page titles and descriptions live in PAGES and GUIDE below;
 // the head tags and the JSON-LD (SoftwareApplication + FAQPage, built from the visible FAQ)
 // are generated here so they always match the page.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -33,9 +34,27 @@ const PAGES = {
     description: 'TaroBird は、チャットアプリ（IM）のようなオープンソース・セルフホスト型の ADE（エージェント開発環境）です。Codex、Claude Code、DeepSeek などのターミナルエージェントに対応し、すぐに使い始められます。コンピュータのタスクはスマホでいつでも引き継げます。macOS、Windows、iPhone、iPad、Android で無料。',
   },
 };
-for (const k of KEYS) PAGES[k].key = k;
+const GUIDE = {
+  en: {
+    title: 'Connection guide: phones, computers and browsers | TaroBird',
+    description: 'Connect a phone, another computer or a browser to TaroBird, step by step: same Wi-Fi, Tailscale, your own server, or a Linux server without a desktop. With fixes for common connection problems.',
+  },
+  zh: {
+    title: '连接指引：手机、电脑和浏览器怎么连 | TaroBird',
+    description: '一步步把手机、另一台电脑或浏览器连到 TaroBird：同一 Wi-Fi、Tailscale、自己的服务器，以及没有桌面的 Linux 服务器。附连不上时的排查办法。',
+  },
+  ja: {
+    title: '接続ガイド：スマホ、パソコン、ブラウザのつなぎ方 | TaroBird',
+    description: 'スマホ、別のパソコン、ブラウザを TaroBird につなぐ手順です。同じ Wi-Fi、Tailscale、自分のサーバー、デスクトップのない Linux サーバーに対応。つながらないときの確認方法も載せています。',
+  },
+};
+for (const k of KEYS) {
+  Object.assign(PAGES[k], { key: k, name: '' });
+  GUIDE[k] = { ...PAGES[k], ...GUIDE[k], name: 'guide.html', file: PAGES[k].path + 'guide.html' };
+}
 // A changed stylesheet gets a new URL, so nobody sees new markup with a cached old one.
-const CSS = createHash('sha256').update(readFileSync(join(ROOT, 'home.css'))).digest('hex').slice(0, 8);
+const hash = file => createHash('sha256').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 8);
+const CSS = hash('home.css'), GUIDE_CSS = hash('guide.css');
 const APP = {
   version: '1.14.1',
   androidVersion: '1.14.0',
@@ -68,13 +87,13 @@ function pickSpans(html, k) {
 }
 
 function head(p) {
-  const url = SITE + p.path;
+  const url = SITE + p.path + p.name;
   return [
     `<title>${attr(p.title)}</title>`,
     `<meta name="description" content="${attr(p.description)}">`,
     `<link rel="canonical" href="${url}">`,
-    ...KEYS.map(k => `<link rel="alternate" hreflang="${PAGES[k].lang}" href="${SITE + PAGES[k].path}">`),
-    `<link rel="alternate" hreflang="x-default" href="${SITE}">`,
+    ...KEYS.map(k => `<link rel="alternate" hreflang="${PAGES[k].lang}" href="${SITE + PAGES[k].path + p.name}">`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE + p.name}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="TaroBird">',
     `<meta property="og:title" content="${attr(p.title)}">`,
@@ -84,7 +103,7 @@ function head(p) {
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     `<meta property="og:locale" content="${p.locale}">`,
-    ...KEYS.filter(k => PAGES[k] !== p).map(k => `<meta property="og:locale:alternate" content="${PAGES[k].locale}">`),
+    ...KEYS.filter(k => k !== p.key).map(k => `<meta property="og:locale:alternate" content="${PAGES[k].locale}">`),
     '<meta name="twitter:card" content="summary_large_image">',
   ].join('\n');
 }
@@ -114,8 +133,8 @@ function jsonld(p, html) {
   return block(app) + '\n' + block(page);
 }
 
-function build(k, src) {
-  const p = PAGES[k];
+function build(p, src, source) {
+  const k = p.key;
   let html = src
     .replace(/<!--src-only-->[\s\S]*?<!--\/src-only-->\n?/g, '')
     .replace(/<!--only:(en|zh|ja)-->\n?([\s\S]*?)<!--\/only-->\n?/g, (_, only, body) => (only === k ? body : ''));
@@ -127,36 +146,57 @@ function build(k, src) {
     .replace(/\{\{(root|lang|shot|sub)\}\}/g, (_, v) => p[v])
     .replace(/\{\{k\}\}/g, k)
     .replace('{{css}}', CSS)
+    .replace('{{guidecss}}', GUIDE_CSS)
     .replace('{{head}}', head(p));
-  html = html.replace('{{jsonld}}', jsonld(p, html))
-    .replace('<!doctype html>\n', `<!doctype html>\n<!-- Generated from scripts/home.src.html by scripts/build-home.mjs. Edit the source, then rebuild. -->\n`);
+  if (html.includes('{{jsonld}}')) html = html.replace('{{jsonld}}', jsonld(p, html));
+  html = html
+    .replace('<!doctype html>\n', `<!doctype html>\n<!-- Generated from ${source} by scripts/build-home.mjs. Edit the source, then rebuild. -->\n`);
   const left = html.match(/\{\{|<span class="(?:en|zh|ja)">|<!--\/?(?:only|src-only)/);
   if (left) throw new Error(`Unresolved template text "${left[0]}" in ${p.file}`);
   return html;
 }
 
-// The Chinese display font is a small subset; see scripts/subset-fonts.py.
-function checkDisplayFont(html) {
-  const have = new Set(readFileSync(join(ROOT, 'assets/fonts/tb-display-zh.txt'), 'utf8'));
+// The guide shares the homepage's header and footer. Section links lead back to that
+// language's homepage, and the language switch stays on the guide.
+function guideSource(home) {
+  const part = re => {
+    const m = home.match(re);
+    if (!m) throw new Error(`Homepage source has no ${re}`);
+    return m[0].replace(/href="#/g, 'href="./#').replace('href="./guide.html"', '$& aria-current="page"')
+      .replace(/href="(\{\{root\}\}(?:zh\/|ja\/)?)"/g, 'href="$1guide.html"');
+  };
+  return readFileSync(join(ROOT, 'scripts/guide.src.html'), 'utf8')
+    .replace('{{header}}', () => part(/<header class="nav">[\s\S]*?<\/header>/))
+    .replace('{{footer}}', () => part(/<footer>[\s\S]*?<\/footer>/));
+}
+
+// The Chinese display fonts are small subsets, one per page; see scripts/subset-fonts.py.
+function checkDisplayFont(html, list) {
+  const have = new Set(readFileSync(join(ROOT, 'assets/fonts', list), 'utf8'));
   const shown = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>|<p class="dl-group">([\s\S]*?)<\/p>|<div class="same"><h3>([\s\S]*?)<\/h3>/g)]
     .map(m => text(m[1] ?? m[2] ?? m[3])).join('');
   const missing = [...new Set(shown)].filter(c => c.codePointAt(0) > 0x2ff && !have.has(c));
   if (missing.length) throw new Error(`Display font lacks "${missing.join('')}". Run scripts/subset-fonts.py.`);
 }
 
-const src = readFileSync(join(ROOT, 'scripts/home.src.html'), 'utf8');
+const home = readFileSync(join(ROOT, 'scripts/home.src.html'), 'utf8');
+const SETS = [
+  { pages: PAGES, source: 'scripts/home.src.html', src: home, font: 'tb-display-zh.txt' },
+  { pages: GUIDE, source: 'scripts/guide.src.html', src: guideSource(home), font: 'tb-display-zh-guide.txt' },
+];
 const check = process.argv.includes('--check');
 let stale = 0;
-for (const k of KEYS) {
-  const out = join(ROOT, PAGES[k].file), html = build(k, src);
-  if (k === 'zh') checkDisplayFont(html);
+for (const { pages, source, src, font } of SETS) for (const k of KEYS) {
+  const p = pages[k], out = join(ROOT, p.file), html = build(p, src, source);
+  // --no-font writes the pages first, so subset-fonts.py can read a new heading from them.
+  if (k === 'zh' && !process.argv.includes('--no-font')) checkDisplayFont(html, font);
   if (check) {
-    if (!existsSync(out) || readFileSync(out, 'utf8') !== html) { console.error(`out of date: ${PAGES[k].file}`); stale++; }
+    if (!existsSync(out) || readFileSync(out, 'utf8') !== html) { console.error(`out of date: ${p.file}`); stale++; }
   } else {
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);
-    console.log(`wrote ${PAGES[k].file}`);
+    console.log(`wrote ${p.file}`);
   }
 }
 if (stale) process.exit(1);
-if (check) console.log('homepages are in sync with scripts/home.src.html');
+if (check) console.log('pages are in sync with scripts/home.src.html and scripts/guide.src.html');
