@@ -61,6 +61,18 @@ html[lang=ja] .sband h2{font-size:clamp(27px,2.7vw,38px)}
 .gsteps>li.has-fig::before{top:44px}
 .has-fig>.st{align-self:start}
 .st{min-width:0;max-width:640px}
+#relay-setup{scroll-margin-top:150px}
+.relay-prompt{margin:14px 0}
+.relay-actions:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.relay-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;border:0;border-radius:12px;padding:0 12px;background:none;font-weight:700;font-size:16px}
+#relay-copy{background:var(--tint);color:var(--n);min-width:9em}
+#relay-copy svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+#relay-preview{color:var(--muted)}
+#relay-preview::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#relay-preview[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#relay-preview:hover,#relay-copy:hover{color:var(--ink);background:var(--mist)}
+#relay-result:not(:empty){display:block;margin-top:12px}
+#relay-text{margin-top:12px;padding:16px 18px;border-radius:14px;background:var(--mist);font-size:16px;overflow-wrap:anywhere}
 .on{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--n);line-height:1.4}
 .on svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .gmain .t{margin:4px 0 10px;font-size:24px;line-height:1.35;font-weight:700;text-wrap:balance}

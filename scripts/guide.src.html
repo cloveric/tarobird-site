@@ -140,8 +140,17 @@
       </li>
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg><span class="en">On the server</span><span class="zh">在服务器上</span><span class="ja">サーバーで</span></p>
-          <h4 class="t"><span class="en">Install the relay</span><span class="zh">装好中转</span><span class="ja">リレーを用意する</span></h4>
-          <p><span class="en">Open <span class="nb"><b class="u">VPS relay instructions for a deployment Bot</b>,</span> copy it and give it to a Bot that can use a terminal. Or follow the <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.md">manual setup guide</a>. You end up with an HTTPS address.</span><span class="zh">展开 <span class="nb"><b class="u">给部署 Bot 的 VPS 中转说明</b>，</span>复制给一个能用终端的 Bot，让它来装。也可以照着<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.zh-CN.md">手动部署文档</a>自己做。装好后会得到一个 HTTPS 地址。</span><span class="ja"><b class="u">デプロイ用 Bot に渡す VPS リレーの手順</b> を開いてコピーし、ターミナルを使える Bot に渡して任せます。<a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.md">手動セットアップの説明（英語）</a>に沿って自分で行うこともできます。完了すると HTTPS アドレスが得られます。</span></p><p class="mute"><span class="en">Never put a password or private key in the chat.</span><span class="zh">不要把密码或私钥写进对话。</span><span class="ja">パスワードや秘密鍵をチャットに書かないでください。</span></p></div>
+          <h4 class="t" id="relay-setup"><span class="en">Install the relay</span><span class="zh">装好中转</span><span class="ja">リレーを用意する</span></h4>
+          <p><span class="en">For a new TCP relay, follow the <a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">setup guide</a> for <a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> or give the prompt below to an agent with terminal access on your computer and authorized SSH access to the VPS.</span><span class="zh">按 <a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> 的<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">部署指南</a>安装 <span class="nb">TCP 中继</span>，或把提示词交给有本机终端和 <span class="nb">VPS SSH</span> 权限的 AI 助手。</span><span class="ja">TCP リレーを新しく用意するには、<a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> の<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">設定ガイド</a>に従います。PC のターミナルと VPS への SSH 接続を許可した AI に、下のプロンプトを渡しても構いません。</span></p>
+          <div class="relay-prompt">
+            <div class="relay-actions" hidden>
+              <button type="button" id="relay-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span role="status"><span class="en">Copy prompt</span><span class="zh">复制提示词</span><span class="ja">コピー</span></span></button>
+              <button type="button" id="relay-preview" aria-controls="relay-text" aria-expanded="true"><span class="en">Preview</span><span class="zh">预览</span><span class="ja">プレビュー</span></button>
+            </div>
+            <span role="status" class="mute" id="relay-result"></span>
+            <p id="relay-text"><span class="en">Use this guide to set up a TCP relay for my TaroBird computer on my Linux VPS.<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>Check existing services first. Keep my routes and pairings. Never print secrets.<br>Use separate test ports. Verify external HTTPS, host identity, an attachment and reconnection.<br>Report what you tested and how to roll back. Ask before switching live traffic.</span><span class="zh">请按这份指南，在我的 Linux VPS 上给这台 TaroBird 电脑搭建 TCP 中继。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>先检查已有服务，保留原线路和配对，不要输出密钥。<br>用独立端口测试外网 HTTPS、主机身份、附件传输和断线重连。<br>告诉我实测结果和回退办法，切换正式线路前先问我。</span><span class="ja">この手順で自分の Linux VPS に TaroBird 用の TCP リレーを構築してください。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>既存のサービスを確認し、接続経路とペアリングを維持してください。秘密鍵は表示しないでください。<br>別のポートで外部からの HTTPS 接続、ホストの識別、添付ファイルの転送、再接続をテストしてください。<br>結果と元に戻す手順を報告し、本番経路の切り替え前に確認を取ってください。</span></p>
+          </div>
+          <p class="mute"><span class="en">Already have a relay or need experimental screen UDP? Use the <a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.en.md">full guide</a>. Never paste passwords or private keys into chat.</span><span class="zh">已有中继或需要屏幕 UDP 加速？请看<a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.md">完整说明</a>。请勿把密码或私钥发到聊天里。</span><span class="ja">既存のリレーや画面転送用の実験的な UDP を使う場合は<a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.en.md">詳しいガイド（英語）</a>をご覧ください。パスワードや秘密鍵はチャットに貼り付けないでください。</span></p></div>
       </li>
       <li class="has-fig">
         <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg><span class="en">On the computer</span><span class="zh">在电脑上</span><span class="ja">パソコンで</span></p>
@@ -308,6 +317,35 @@ tarobot devices revoke DEVICE_ID --yes</code></pre></div>
 <script>
 (function(){
   var d=document,q=function(s){return d.querySelector(s)},qa=function(s){return [].slice.call(d.querySelectorAll(s))};
+  var copy=q('#relay-copy'),label=q('#relay-copy span'),initial=label.textContent,reset;
+  var preview=q('#relay-preview'),promptText=q('#relay-text'),result=q('#relay-result');
+  function showPrompt(open){
+    preview.setAttribute('aria-expanded',String(open));
+    promptText.hidden=!open;
+    if(!open)result.textContent='';
+  }
+  showPrompt(false);
+  q('.relay-actions').hidden=false;
+  preview.addEventListener('click',function(){showPrompt(promptText.hidden)});
+  copy.addEventListener('click',async function(){
+    clearTimeout(reset);
+    label.textContent=initial;
+    result.textContent='';
+    try{
+      await navigator.clipboard.writeText(Array.from(promptText.childNodes,function(n){
+        return n.nodeName==='BR'?'\n':n.textContent
+      }).join('').trim());
+      label.textContent='{{en:Copied|zh:已复制|ja:コピー済み}}';
+      reset=setTimeout(function(){label.textContent=initial},2400);
+    }catch(e){
+      showPrompt(true);
+      var selection=window.getSelection(),range=d.createRange();
+      range.selectNodeContents(promptText);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      result.textContent='{{en:Copy the selected text manually.|zh:请手动复制选中的文字|ja:選択した文章を手動でコピーしてください}}';
+    }
+  });
   qa('.lang-switch a').forEach(function(a){
     a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}a.hash=location.hash})});
   // The page index: open beside the text, folded on small screens; it marks the part being read.

@@ -194,6 +194,8 @@ html[lang=ja] .team h2{font-size:clamp(28px,2.7vw,38px)}
 .steps{margin-top:52px}
 .step .n{font:800 84px/1 var(--display);letter-spacing:-.04em;color:#1f78cf;margin-bottom:14px}
 .step p{color:var(--muted);font-size:17px}
+.step a,.more a{display:inline-block;max-width:100%}
+.step a{text-underline-offset:3px}
 .more{margin-top:44px;font-weight:700}
 .more a{text-underline-offset:6px;text-decoration-thickness:2px}
 
