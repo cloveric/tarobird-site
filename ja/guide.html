@@ -158,14 +158,14 @@
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>サーバーで</p>
           <h4 class="t" id="relay-setup">リレーを用意する</h4>
-          <p>TCP リレーを新しく用意するには、<a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> の<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">設定ガイド</a>に従います。PC のターミナルと VPS への SSH 接続を許可した AI に、下のプロンプトを渡しても構いません。</p>
+          <p>Rust リレーを新しく用意するには、<a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> の<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.ja.md">設定ガイド</a>に従います。PC のターミナルと VPS への SSH 接続を許可した AI に、下のプロンプトを渡しても構いません。</p>
           <div class="relay-prompt">
             <div class="relay-actions" hidden>
               <button type="button" id="relay-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span role="status">コピー</span></button>
               <button type="button" id="relay-preview" aria-controls="relay-text" aria-expanded="true">プレビュー</button>
             </div>
             <span role="status" class="mute" id="relay-result"></span>
-            <p id="relay-text">この手順で自分の Linux VPS に TaroBird 用の TCP リレーを構築してください。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>既存のサービスを確認し、接続経路とペアリングを維持してください。秘密鍵は表示しないでください。<br>別のポートで外部からの HTTPS 接続、ホストの識別、添付ファイルの転送、再接続をテストしてください。<br>結果と元に戻す手順を報告し、本番経路の切り替え前に確認を取ってください。</p>
+            <p id="relay-text">この手順で自分の Linux VPS に TaroBird 用の Rust リレーを構築してください。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>既存のサービスを確認し、接続経路とペアリングを維持してください。秘密鍵は表示しないでください。<br>標準の TCP のみか、実験的な画面用 UDP も使うか、導入前に私に確認してください。<br>別のポートで外部からの HTTPS 接続、ホストの識別、添付ファイルの転送、再接続をテストしてください。<br>UDP を有効にした場合は、実際の映像と TCP への復帰も確認してください。<br>結果と元に戻す手順を報告し、本番経路の切り替え前に確認を取ってください。</p>
           </div>
           <p class="mute">既存のリレーや画面転送用の実験的な UDP を使う場合は<a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.en.md">詳しいガイド（英語）</a>をご覧ください。パスワードや秘密鍵はチャットに貼り付けないでください。</p></div>
       </li>
