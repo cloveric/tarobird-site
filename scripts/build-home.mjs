@@ -56,8 +56,9 @@ for (const k of KEYS) {
 const hash = file => createHash('sha256').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 8);
 const CSS = hash('home.css'), GUIDE_CSS = hash('guide.css');
 const APP = {
-  version: '1.14.1',
-  androidVersion: '1.14.0',
+  version: '1.15.0',
+  cliVersion: '1.14.1',
+  androidVersion: '1.15.0',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.tarobot.client',
@@ -141,6 +142,7 @@ function build(p, src, source) {
   html = pickSpans(html, k)
     .replaceAll('{{version}}', APP.version)
     .replaceAll('{{androidVersion}}', APP.androidVersion)
+    .replaceAll('{{cliVersion}}', APP.cliVersion)
     .replace(/\{\{en:(.*?)\|zh:(.*?)\|ja:(.*?)\}\}/gs, (_, en, zh, ja) => ({ en, zh, ja })[k])
     .replace(/\{\{cur:(en|zh|ja)\}\}/g, (_, c) => (c === k ? ' aria-current="page"' : ''))
     .replace(/\{\{(root|lang|shot|sub)\}\}/g, (_, v) => p[v])
