@@ -159,14 +159,14 @@
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>在服务器上</p>
           <h4 class="t" id="relay-setup">装好中转</h4>
-          <p>按 <a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> 的<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">部署指南</a>安装 <span class="nb">TCP 中继</span>，或把提示词交给有本机终端和 <span class="nb">VPS SSH</span> 权限的 AI 助手。</p>
+          <p>按 <a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> 的<a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">部署指南</a>安装 <span class="nb">Rust 中继</span>，或把提示词交给有本机终端和 <span class="nb">VPS SSH</span> 权限的 AI 助手。</p>
           <div class="relay-prompt">
             <div class="relay-actions" hidden>
               <button type="button" id="relay-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span role="status">复制提示词</span></button>
               <button type="button" id="relay-preview" aria-controls="relay-text" aria-expanded="true">预览</button>
             </div>
             <span role="status" class="mute" id="relay-result"></span>
-            <p id="relay-text">请按这份指南，在我的 Linux VPS 上给这台 TaroBird 电脑搭建 TCP 中继。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>先检查已有服务，保留原线路和配对，不要输出密钥。<br>用独立端口测试外网 HTTPS、主机身份、附件传输和断线重连。<br>告诉我实测结果和回退办法，切换正式线路前先问我。</p>
+            <p id="relay-text">请按这份指南，在我的 Linux VPS 上给这台 TaroBird 电脑搭建 Rust 中继。<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>先检查已有服务，保留原线路和配对，不要输出密钥。<br>新建前问我选默认 TCP，还是另加实验性屏幕 UDP。<br>用独立端口测试外网 HTTPS、主机身份、附件和重连。<br>若开启 UDP，验证实际画面和 TCP 回退。<br>告诉我实测结果和回退办法，切换正式线路前先问我。</p>
           </div>
           <p class="mute">已有中继或需要屏幕 UDP 加速？请看<a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.md">完整说明</a>。请勿把密码或私钥发到聊天里。</p></div>
       </li>

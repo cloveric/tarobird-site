@@ -19,7 +19,7 @@ Apps: macOS (Apple silicon, macOS 13 or later), Windows (x64), iPhone and iPad, 
 - [GitHub repository](https://github.com/cloveric/tarobird): source code, README and issues
 - [Documentation index](https://github.com/cloveric/tarobird/blob/main/docs/README.en.md)
 - [Details](https://github.com/cloveric/tarobird/blob/main/docs/details.md): features, engines, permissions, private network, data handling
-- [TaroBird Relay](https://github.com/cloveric/tarobird-relay) · [Agent setup guide](https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md) for a self-hosted TCP relay on a Linux VPS
+- [TaroBird Relay](https://github.com/cloveric/tarobird-relay) · [Agent setup guide](https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md) for a self-hosted Rust relay on a Linux VPS with TCP by default and [optional screen UDP](https://github.com/cloveric/tarobird-relay/blob/main/docs/screen-udp.md)
 - [Headless host (TaroBird CLI)](https://github.com/cloveric/tarobird/blob/main/docs/host-cli.md): install and commands (Chinese)
 - [Web client](https://github.com/cloveric/tarobird/blob/main/docs/client/web-client.md): use a host from a paired browser
 
