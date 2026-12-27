@@ -27,8 +27,8 @@
 <link rel="icon" href="./assets/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./assets/icon.png">
 <link rel="preload" href="./assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./home.css?v=8582d19a">
-<link rel="stylesheet" href="./guide.css?v=edb2bd5a">
+<link rel="stylesheet" href="./home.css?v=a01f0f51">
+<link rel="stylesheet" href="./guide.css?v=ceeb4e1f">
 </head>
 <body class="guide">
 <header class="nav">
@@ -158,8 +158,17 @@
       </li>
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>On the server</p>
-          <h4 class="t">Install the relay</h4>
-          <p>Open <span class="nb"><b class="u">VPS relay instructions for a deployment Bot</b>,</span> copy it and give it to a Bot that can use a terminal. Or follow the <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/vps-relay-manual.md">manual setup guide</a>. You end up with an HTTPS address.</p><p class="mute">Never put a password or private key in the chat.</p></div>
+          <h4 class="t" id="relay-setup">Install the relay</h4>
+          <p>For a new TCP relay, follow the <a class="nb" href="https://github.com/cloveric/tarobird-relay/blob/main/docs/setup.md">setup guide</a> for <a class="nb" href="https://github.com/cloveric/tarobird-relay">TaroBird Relay</a> or give the prompt below to an agent with terminal access on your computer and authorized SSH access to the VPS.</p>
+          <div class="relay-prompt">
+            <div class="relay-actions" hidden>
+              <button type="button" id="relay-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span role="status">Copy prompt</span></button>
+              <button type="button" id="relay-preview" aria-controls="relay-text" aria-expanded="true">Preview</button>
+            </div>
+            <span role="status" class="mute" id="relay-result"></span>
+            <p id="relay-text">Use this guide to set up a TCP relay for my TaroBird computer on my Linux VPS.<br>https://github.com/cloveric/tarobird-relay/blob/main/docs/agent.md<br>Check existing services first. Keep my routes and pairings. Never print secrets.<br>Use separate test ports. Verify external HTTPS, host identity, an attachment and reconnection.<br>Report what you tested and how to roll back. Ask before switching live traffic.</p>
+          </div>
+          <p class="mute">Already have a relay or need experimental screen UDP? Use the <a class="nb" href="https://github.com/cloveric/tarobird/blob/main/docs/client/remote-access.en.md">full guide</a>. Never paste passwords or private keys into chat.</p></div>
       </li>
       <li class="has-fig">
         <div class="st"><p class="on pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM9 20h6M12 15v5"/></svg>On the computer</p>
@@ -338,6 +347,35 @@ tarobot devices revoke DEVICE_ID --yes</code></pre></div>
 <script>
 (function(){
   var d=document,q=function(s){return d.querySelector(s)},qa=function(s){return [].slice.call(d.querySelectorAll(s))};
+  var copy=q('#relay-copy'),label=q('#relay-copy span'),initial=label.textContent,reset;
+  var preview=q('#relay-preview'),promptText=q('#relay-text'),result=q('#relay-result');
+  function showPrompt(open){
+    preview.setAttribute('aria-expanded',String(open));
+    promptText.hidden=!open;
+    if(!open)result.textContent='';
+  }
+  showPrompt(false);
+  q('.relay-actions').hidden=false;
+  preview.addEventListener('click',function(){showPrompt(promptText.hidden)});
+  copy.addEventListener('click',async function(){
+    clearTimeout(reset);
+    label.textContent=initial;
+    result.textContent='';
+    try{
+      await navigator.clipboard.writeText(Array.from(promptText.childNodes,function(n){
+        return n.nodeName==='BR'?'\n':n.textContent
+      }).join('').trim());
+      label.textContent='Copied';
+      reset=setTimeout(function(){label.textContent=initial},2400);
+    }catch(e){
+      showPrompt(true);
+      var selection=window.getSelection(),range=d.createRange();
+      range.selectNodeContents(promptText);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      result.textContent='Copy the selected text manually.';
+    }
+  });
   qa('.lang-switch a').forEach(function(a){
     a.addEventListener('click',function(){try{localStorage.setItem('tb-lang',a.getAttribute('data-lang'))}catch(e){}a.hash=location.hash})});
   // The page index: open beside the text, folded on small screens; it marks the part being read.
