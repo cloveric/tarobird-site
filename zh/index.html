@@ -276,7 +276,7 @@
   <div class="wrap">
     <div class="duo head">
       <h2>下载 TaroBird</h2>
-      <p class="rel"><span id="rel-line">桌面端 · v<span data-desktop>1.15.2</span> · Android APK · v<span data-android>1.15.0</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
+      <p class="rel"><span id="rel-line">桌面端 · v<span data-desktop>1.15.2</span> · Android APK · v<span data-android>1.15.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ 在 GitHub 点个 Star</a></p>
     </div>
     <div class="duo downloads">
       <div class="c1">
@@ -312,7 +312,7 @@
         <h3>Android</h3>
         <p class="meta">Google Play 可下载的版本以审核和分批发布进度为准。</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="../assets/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.0/TaroBird_1.15.0_android.apk">下载 Android <span data-android>1.15.0</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.0/SHA256SUMS">SHA256</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.2/TaroBird_1.15.2_android.apk">下载 Android <span data-android>1.15.2</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       </div>
@@ -320,7 +320,7 @@
     <div class="dl-foot">
       <div class="dl">
         <h3>所有版本与校验</h3>
-        <p class="meta">在工作区底部一行查看整机 CPU 和内存占用。Mac 小岛会根据可见对话数调整大小。两个桌面版均内置 1.15.2 主机。</p>
+        <p class="meta">在工作区底部一行查看整机 CPU 和内存占用。Mac 小岛会根据可见对话数调整大小。手机侧栏默认收起，你可以选择保留哪些页面。</p>
         <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.15.2">查看 1.15.2 发布说明</a>
         <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.15.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">所有版本</a></span>
       </div>
@@ -445,7 +445,7 @@ async function get(suffix) {
 // Keep the complete static index if GitHub throttles either read or a release is incomplete.
 try {
   const [latest, channels] = await Promise.all([get('/latest'), get('?per_page=8')]);
-  const index = downloads(latest, channels, '1.15.2', '1.15.0');
+  const index = downloads(latest, channels, '1.15.2', '1.15.2');
   if (index) {
     for (const [key, file] of Object.entries(index.files)) {
       document.getElementById('dl-' + key).href = file.url;

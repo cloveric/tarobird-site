@@ -58,7 +58,7 @@ const CSS = hash('home.css'), GUIDE_CSS = hash('guide.css');
 const APP = {
   version: '1.15.2',
   cliVersion: '1.15.2',
-  androidVersion: '1.15.0',
+  androidVersion: '1.15.2',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.tarobot.client',

@@ -284,7 +284,7 @@ if(p)location.replace(p+location.search+location.hash)})();
   <div class="wrap">
     <div class="duo head">
       <h2>Get TaroBird</h2>
-      <p class="rel"><span id="rel-line">Desktop · v<span data-desktop>1.15.2</span> · Android APK · v<span data-android>1.15.0</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
+      <p class="rel"><span id="rel-line">Desktop · v<span data-desktop>1.15.2</span> · Android APK · v<span data-android>1.15.2</span></span> <a class="star" href="https://github.com/cloveric/tarobird">★ Star on GitHub</a></p>
     </div>
     <div class="duo downloads">
       <div class="c1">
@@ -320,7 +320,7 @@ if(p)location.replace(p+location.search+location.hash)})();
         <h3>Android</h3>
         <p class="meta">The version available on Google Play depends on review and rollout.</p>
         <a class="badge play-badge" href="https://play.google.com/store/apps/details?id=com.tarobot.client"><img src="./assets/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
-        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.0/TaroBird_1.15.0_android.apk">Download Android <span data-android>1.15.0</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.0/SHA256SUMS">SHA256</a></span>
+        <span class="alt"><a id="dl-apk" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.2/TaroBird_1.15.2_android.apk">Download Android <span data-android>1.15.2</span> APK</a> · <a id="apk-sums" href="https://github.com/cloveric/tarobird/releases/download/android-tarobot-v1.15.2/SHA256SUMS">SHA256</a></span>
         <span class="meta size" id="sz-apk"></span>
       </div>
       </div>
@@ -328,7 +328,7 @@ if(p)location.replace(p+location.search+location.hash)})();
     <div class="dl-foot">
       <div class="dl">
         <h3>All releases &amp; checksums</h3>
-        <p class="meta">See CPU and memory use together in the workspace footer. On Mac, the island fits the number of visible chats. Both desktop apps include Host 1.15.2.</p>
+        <p class="meta">See CPU and memory use together in the workspace footer. On Mac, the island fits the number of visible chats. On your phone, choose which pages stay in the compact sidebar.</p>
         <a class="go release-notes" href="https://github.com/cloveric/tarobird/releases/tag/v1.15.2">Read the 1.15.2 release notes</a>
         <span class="alt"><a id="release-sums" href="https://github.com/cloveric/tarobird/releases/download/v1.15.2/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/cloveric/tarobird/releases">All releases</a></span>
       </div>
@@ -453,7 +453,7 @@ async function get(suffix) {
 // Keep the complete static index if GitHub throttles either read or a release is incomplete.
 try {
   const [latest, channels] = await Promise.all([get('/latest'), get('?per_page=8')]);
-  const index = downloads(latest, channels, '1.15.2', '1.15.0');
+  const index = downloads(latest, channels, '1.15.2', '1.15.2');
   if (index) {
     for (const [key, file] of Object.entries(index.files)) {
       document.getElementById('dl-' + key).href = file.url;
