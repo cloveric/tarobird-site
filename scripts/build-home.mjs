@@ -56,8 +56,8 @@ for (const k of KEYS) {
 const hash = file => createHash('sha256').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 8);
 const CSS = hash('home.css'), GUIDE_CSS = hash('guide.css');
 const APP = {
-  version: '1.15.1',
-  cliVersion: '1.15.1',
+  version: '1.15.2',
+  cliVersion: '1.15.2',
   androidVersion: '1.15.0',
   repo: 'https://github.com/cloveric/tarobird',
   appStore: 'https://apps.apple.com/app/tarobird/id6828071641',
