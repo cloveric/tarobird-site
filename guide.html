@@ -259,7 +259,7 @@
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>On the server</p>
           <h3 class="t">Install and start</h3>
-          <p>Download <code>tarobird-VERSION.tgz</code> and <code>SHA256SUMS</code> from <a href="https://github.com/cloveric/tarobird/releases/tag/v1.16.1">GitHub Releases</a> into one folder and run these there.</p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
+          <p>Download <code>tarobird-VERSION.tgz</code> and <code>SHA256SUMS</code> from <a href="https://github.com/cloveric/tarobird/releases/tag/v1.16.2">GitHub Releases</a> into one folder and run these there.</p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
 npm install -g ./tarobird-*.tgz
 tarobot init --name "my-server"
 tarobot doctor
@@ -297,6 +297,7 @@ tarobot devices revoke DEVICE_ID --yes</code></pre></div>
           <tr><th scope="row">Cloudflare Tunnel</th><td data-l="Good for">Going out, with your own domain</td><td data-l="You need">A Cloudflare account and cloudflared</td><td data-l="In a browser">Yes</td></tr>
         </tbody>
       </table></div>
+    <p class="mute">For Muse, open Outside assistants and enter a domain you manage. If you use a temporary Cloudflare address, wait for TaroBird to verify the connection before copying it.</p>
     <p class="mute">Cloudflare Tunnel is slower from mainland China, and Cloudflare decrypts the traffic on this route before passing it on. Setup: <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare Tunnel guide</a>.</p>
   </section>
 

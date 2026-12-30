@@ -258,7 +258,7 @@
       <li class="">
         <div class="st"><p class="on sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4zM7 7h1M7 16h1"/></svg>サーバーで</p>
           <h3 class="t">インストールして起動する</h3>
-          <p><a href="https://github.com/cloveric/tarobird/releases/tag/v1.16.1">GitHub Releases</a> から <code>tarobird-バージョン.tgz</code> と <code>SHA256SUMS</code> を同じフォルダーにダウンロードし、そこで実行します。</p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
+          <p><a href="https://github.com/cloveric/tarobird/releases/tag/v1.16.2">GitHub Releases</a> から <code>tarobird-バージョン.tgz</code> と <code>SHA256SUMS</code> を同じフォルダーにダウンロードし、そこで実行します。</p><pre class="cmd" tabindex="0"><code>sha256sum --ignore-missing -c SHA256SUMS
 npm install -g ./tarobird-*.tgz
 tarobot init --name "my-server"
 tarobot doctor
@@ -296,6 +296,7 @@ tarobot devices revoke DEVICE_ID --yes</code></pre></div>
           <tr><th scope="row">Cloudflare Tunnel</th><td data-l="向いている場面">外出先、自分のドメインあり</td><td data-l="必要なもの">Cloudflare アカウントと cloudflared</td><td data-l="ブラウザ">可</td></tr>
         </tbody>
       </table></div>
+    <p class="mute">Muse に独自ドメインを設定するには「外部アシスタント」を開きます。Cloudflare の一時アドレスを使う場合は、TaroBird が接続を確認してからコピーしてください。</p>
     <p class="mute">Cloudflare Tunnel は中国本土からは遅くなります。このルートの通信は Cloudflare のエッジで復号されてから転送されます。設定方法は <a href="https://github.com/cloveric/tarobird/blob/main/docs/client/cloudflare-tunnel-diy.md">Cloudflare Tunnel の説明（英語）</a>へ。</p>
   </section>
 
