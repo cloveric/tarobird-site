@@ -12,12 +12,13 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css">
+<style>main { overflow-wrap: anywhere; }</style></head>
 <body><main>
 <nav><a href="index.html">TaroBird</a><a href="support.html">Support</a></nav>
 <h1>TaroBird Privacy Policy</h1>
-<p class="muted">Effective date: December 25, 2026</p>
-<p class="lang"><a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
+<p class="muted">Effective date: January 1, 2027</p>
+<p class="lang"><a href="#host-data">Host data</a> · <a href="#retention">Retention and deletion</a> · <a href="#google-data-protection">Google data protection</a> · <a href="#zh">中文版</a> · <a href="#ja" lang="ja">日本語</a></p>
 
 <p>TaroBird is a set of apps (iOS, Android, macOS, Windows and a command-line host) for using AI agents that run on computers you control. This policy explains what happens to your information when you use the TaroBird apps.</p>
 
@@ -28,14 +29,23 @@
 <li>Your conversations and files are stored on your own host and on the devices you pair with it.</li>
 </ul>
 
-<h2>Information stored on your devices and your host</h2>
-<p>When you pair a device, it creates a device key that stays on the device (in the iOS Keychain or the Android Keystore where available). Your host keeps the list of paired devices, your Bots, conversations, messages and attachments in its own database on your computer or server. You can remove a device from the host at any time and delete conversations in the app.</p>
+<h2 id="host-data">Your host, workspace and paired devices</h2>
+<p>The computer or server running TaroBird is your host. It stores Bot settings, workspace state, conversations, messages, attachments and the list of paired devices. Paired computers and phones can receive messages and files they have permission to access. Devices may keep local copies, including cached content and downloads.</p>
+<p>Pair only with a host you trust. Pairing creates a device key that stays on the device, using the iOS Keychain or Android Keystore where available. The host authenticates the device and checks its permissions. Removing a device on the host revokes future access through that pairing. It does not remotely erase files already downloaded.</p>
 
-<h2>Network connections</h2>
-<p>For host communication, the apps connect to the addresses in the connection details you scan or paste: for example a computer on your local network, a computer on your Tailscale network, or a relay server that you run. These connections use encryption pinned to your host's identity. Optional tools connect to services selected by the host operator. The embedded browser connects to websites you open, and update checks or downloads connect to the configured distribution service.</p>
+<h2 id="connections">Connections and relay metadata</h2>
+<p>Your device can connect directly to your host, over a private network such as Tailscale, or through a relay. The app checks the host’s identity and encrypts the connection. A TaroBird relay forwards encrypted traffic. It cannot read message text, files or code inside that connection. Network and relay operators can see metadata such as IP addresses, ports, connection times and traffic volume. Their logging and retention practices depend on the operator.</p>
+<p>The embedded browser contacts sites you open. Update checks and downloads contact the configured distribution service. These services can see ordinary request information such as your IP address.</p>
 
-<h2>AI services you configure</h2>
-<p>Your host runs AI agents (for example command-line agents and models from providers such as OpenAI, Anthropic or DeepSeek) using accounts and API keys that you set up on the host. When you send a message to a Bot, your host may send that message and related files to the AI provider you chose. That processing is governed by the provider's own terms and privacy policy. The TaroBird developer does not receive this data.</p>
+<h2 id="agents">AI agents, source code and credentials</h2>
+<p>The host owner chooses the command-line agents, tools, providers and permissions to enable. When you send a message or run a task, an agent may read or change workspace files within those permissions. It may send prompts, conversation context, attachments, source code, file paths and command output to the selected AI or tool provider, such as OpenAI, Anthropic or DeepSeek. This can include files you did not attach yourself. Review the workspace and permission settings before running a task, especially on a shared host.</p>
+<p>Agents and integrations use the accounts, API keys or sign-in tokens configured on the host. Depending on the tool, credentials may be kept in the operating system’s credential store, local configuration files or environment variables. Protect the host account and configuration. To end access, disconnect the tool or sign out and revoke its key or token with the provider. Removing a phone does not sign the host out of those services.</p>
+<p>The selected providers process requests under their own terms and privacy policies. TaroBird does not route your prompts or files through a developer-operated AI service. A copy sent to a provider is subject to that provider’s retention and deletion controls.</p>
+
+<h2 id="retention">Logs, retention and deletion</h2>
+<p><strong>Conversation history.</strong> The host keeps conversations and workspace state across restarts, without a fixed expiration date. Archiving preserves the conversation. Deleting a message from your personal history hides it for you. It does not recall delivered messages, erase other participants’ copies or clear an agent’s session. Manage attachments, downloaded files and the agent’s own history separately.</p>
+<p><strong>Logs.</strong> Local run details and diagnostic or audit records may include timestamps, identifiers, tool activity, file paths, errors and command output. During routine maintenance the host removes run details last updated more than 30 days ago and audit entries older than 90 days. Size or count limits can remove records sooner. Some local log files rotate by size. These limits do not set an expiry date for chats or attachments.</p>
+<p><strong>Backups and removal.</strong> The host owner controls how many days of automatic database snapshots to keep. Manual exports and older backups must be deleted separately. To remove local data completely, the owner should stop the host and remove its stored data and backups, then clear local copies on each device. This does not delete source files in the original workspace or records held by external services.</p>
 
 <h2 id="google">Google Calendar sign-in</h2>
 <p>The calendar in the TaroBird workspace can show your Google Calendar. This is optional: it starts only when the host owner clicks <strong>Sign in with Google</strong> and allows access on Google's page. TaroBird works without it.</p>
@@ -43,8 +53,10 @@
 <p>TaroBird asks for one permission, <code>https://www.googleapis.com/auth/calendar.events.owned</code>: events on the calendars you own. It uses your primary calendar and reads each event's title, description, location, start and end, its link in Google Calendar, whether it repeats, and whether it has guests or another organizer. It does not request the names or email addresses of guests, your contacts, your Gmail, your files, or calendars that other people own.</p>
 <h3>How it is used</h3>
 <p>Events are shown in the calendar on the host owner's own devices. TaroBird creates, changes or deletes an event only when you do so in the calendar. Google data is used for nothing else.</p>
-<h3>Where it is kept</h3>
-<p>The host reads events directly from Google when you open the calendar and passes them to your paired device over the encrypted connection. They are held in memory only and are not saved to disk by TaroBird. The sign-in token stays in the credential store of the host's operating system (macOS Keychain, or Secret Service on Linux). You enter your Google password on Google's page, never in TaroBird.</p>
+<h3 id="google-data-protection">How we protect sensitive Google user data</h3>
+<p><strong>Sign-in and access control.</strong> You sign in on Google's own page. TaroBird never receives your Google password. The host checks a random value for each sign-in and uses OAuth 2.0 with PKCE (S256) to bind the authorization code to that sign-in. The local callback listens only on the host's loopback interface. The host checks that the requester is the authenticated owner before allowing access to calendar events or changes to them.</p>
+<p><strong>Encryption in transit.</strong> The host exchanges OAuth tokens and calendar data directly with Google over HTTPS (TLS). When you view your calendar on a paired device, the connection between that device and the host is encrypted, including when it passes through a relay.</p>
+<p><strong>Protection at rest.</strong> The host keeps the refresh token in the operating system's credential store, such as macOS Keychain or Linux Secret Service. Access to the saved credential is controlled by the operating system. TaroBird keeps short-lived access tokens and the calendar events it retrieves in memory. It does not write those events to disk. Disconnecting removes the saved token as described below.</p>
 <h3>Who receives it</h3>
 <p>Nobody else. The TaroBird developer does not receive your calendar data or your token. If your device reaches the host through a relay, the relay forwards encrypted data and does not decrypt it. Calendar data from this sign-in is not given to Bots or AI models. It is not sold, not shared, not used for advertising, and not used to train AI models.</p>
 <p>TaroBird's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -91,7 +103,7 @@
 
 <h2 id="zh">TaroBird 隐私政策（中文版）</h2>
 <p class="muted">本中文版仅供参考。如内容有出入，以英文版为准。</p>
-<p class="muted">生效日期：2026 年 12 月 25 日</p>
+<p class="muted">生效日期：2027 年 1 月 1 日</p>
 <p>TaroBird 是一组应用（iOS、Android、macOS、Windows 以及命令行主机），用来使用运行在你自己电脑上的 AI 智能体。本政策说明你使用 TaroBird 时信息如何处理。</p>
 <h3>概要</h3>
 <ul>
@@ -99,17 +111,29 @@
 <li>开发者不运营集中收集你对话或文件的服务。核心聊天连接你安装并配对的主机；可选浏览器、工具、AI、更新和通知功能还会建立下文说明的连接。</li>
 <li>你的对话和文件保存在你自己的主机和已配对的设备上。</li>
 </ul>
-<h3>保存在你设备和主机上的信息</h3>
-<p>配对时，设备会生成一把只保存在本机的设备密钥（iOS 上存入钥匙串）。你的主机在自己的数据库里保存已配对设备列表、Bot、对话、消息和附件。你可以随时在主机上移除设备，也可以在应用里删除对话。</p>
-<h3>网络连接</h3>
-<p>主机通信连接你扫描或粘贴的主机地址，例如局域网电脑、Tailscale 网络里的电脑或你运行的中转服务器，并使用与主机身份绑定的加密。可选工具连接主机运营者选择的服务；内置浏览器连接你打开的网站；更新检查和下载连接所配置的分发服务。</p>
-<h3>你配置的 AI 服务</h3>
-<p>你的主机使用你在主机上配置的账号和 API 密钥运行 AI 智能体（例如 OpenAI、Anthropic、DeepSeek 等服务商的命令行智能体和模型）。你给 Bot 发消息时，主机可能会把消息和相关文件发给你选择的 AI 服务商处理，这部分适用服务商自己的条款和隐私政策。TaroBird 开发者不会收到这些数据。</p>
+<h3 id="host-data-zh">主机、工作区和配对设备</h3>
+<p>运行 TaroBird 的电脑或服务器就是主机。它保存 Bot 设置、工作区状态、对话、消息、附件和配对设备列表。配对的电脑和手机可以接收有权访问的消息和文件，也可能在本地保留缓存和下载副本。</p>
+<p>请只与可信的主机配对。配对时生成的设备密钥保存在设备上，系统支持时使用 iOS 钥匙串或 Android Keystore。主机会验证设备身份并检查权限。在主机上移除设备后，该设备就不能再通过这次配对访问主机。已下载的文件仍会保留在设备上。</p>
+<h3 id="connections-zh">网络连接和中转信息</h3>
+<p>设备可以直连主机，通过 Tailscale 等私有网络连接，也可以使用中转。应用会核对主机身份并加密连接。TaroBird 中转只转发密文，无法读取这条连接里的消息正文、文件或代码。网络和中转运营方可以看到 IP 地址、端口、连接时间和流量大小等信息。是否记录、保留多久由运营方决定。</p>
+<p>内置浏览器会连接你打开的网站。检查更新和下载安装包时，应用会连接配置的分发服务。这些服务可以看到你的 IP 地址等常规请求信息。</p>
+<h3 id="agents-zh">AI 智能体、源代码和登录凭据</h3>
+<p>主机所有者选择启用哪些命令行智能体、工具和服务商，并配置权限。你发送消息或运行任务时，智能体可能在权限范围内读取或修改工作区文件，把提示词、对话上下文、附件、源代码、文件路径和命令输出发给所选的 AI 或工具服务商，例如 OpenAI、Anthropic 或 DeepSeek。即使你没有手动添加附件，智能体也可能读取并发送相关文件内容。运行任务前请检查工作区和权限设置，使用共享主机时尤其如此。</p>
+<p>智能体和集成工具使用主机上配置的账号、API 密钥或登录令牌。不同工具可能使用操作系统的凭据存储、本地配置文件或环境变量。请保护好主机账号和配置。如需终止访问，请断开工具连接或退出登录，并到服务商处撤销密钥或令牌。移除手机不会让主机退出这些服务。</p>
+<p>所选服务商按各自的条款和隐私政策处理请求。TaroBird 不会通过开发者运营的 AI 服务转发你的提示词或文件。已经发送给服务商的副本适用该服务商的保留和删除规则。</p>
+<h3 id="retention-zh">日志、保留期限和删除</h3>
+<p><strong>对话记录。</strong>对话和工作区状态没有固定的到期日，主机重启后仍会保留。归档会保留对话。从个人历史中删除消息，只会让你看不到这条消息，不会撤回已送达的消息、删除其他参与者的副本或清空智能体的会话。附件、下载文件和智能体自身的历史记录需要分别管理。</p>
+<p><strong>日志。</strong>本地运行详情、诊断和审计记录可能包含时间、标识符、工具操作、文件路径、错误和命令输出。主机例行维护时会清理超过 30 天未更新的运行详情和超过 90 天的审计记录。部分记录可能因容量或条数限制提前清理，部分本地日志文件按大小轮换。对话和附件不按上述期限自动删除。</p>
+<p><strong>备份和清除。</strong>主机所有者可以设置自动数据库快照的保留天数。手动导出和旧备份需要单独删除。如需彻底移除本地数据，主机所有者应先停止主机服务，删除主机数据及备份，再清理各设备上的副本。这样不会删除原工作区中的源文件或外部服务保留的记录。</p>
+
 <h3 id="google-zh">用 Google 登录日历</h3>
 <p>TaroBird 工作区里的日历可以显示你的 Google 日历。这是可选功能：只有主机所有者点了「用 Google 登录」并在 Google 页面上允许后才会开始。不连接也能正常使用 TaroBird。</p>
 <p><strong>访问什么：</strong>TaroBird 只申请一项权限 <code>https://www.googleapis.com/auth/calendar.events.owned</code>，即你自己拥有的日历里的日程。它使用你的主日历，读取每条日程的标题、说明、地点、开始和结束时间、在 Google 日历中的链接、是否重复，以及是否有客人或由他人组织。它不会请求客人的姓名或邮箱、你的联系人、Gmail、文件，也不会请求别人拥有的日历。</p>
 <p><strong>怎么使用：</strong>日程只显示在主机所有者自己设备的日历里。只有你在日历中操作时，TaroBird 才会新建、修改或删除日程。Google 数据不作其他用途。</p>
-<p><strong>存在哪里：</strong>打开日历时，主机直接向 Google 读取日程，并通过加密连接传给你的已配对设备。日程只在内存中，TaroBird 不会把它们存到磁盘。登录令牌保存在主机操作系统的凭据存储中（macOS 钥匙串，或 Linux 的 Secret Service）。Google 密码在 Google 页面输入，不会输入到 TaroBird。</p>
+<h4 id="google-data-protection-zh">我们如何保护敏感的 Google 用户数据</h4>
+<p><strong>登录和访问控制。</strong>你在 Google 页面登录，TaroBird 不接收你的 Google 密码。每次登录时，主机会核对随机生成的校验值，并通过 OAuth 2.0 的 PKCE（S256）机制将授权码与本次登录绑定。登录回调只在主机本机监听。读取或修改日程前，主机都会核实请求者已通过身份验证且为主机所有者。</p>
+<p><strong>传输加密。</strong>主机通过 HTTPS（TLS）直接与 Google 交换授权令牌和日历数据。在已配对设备上查看日历时，设备与主机之间的连接会加密，经过中转时也一样。</p>
+<p><strong>存储保护。</strong>主机将刷新令牌保存在操作系统的凭据存储中，例如 macOS 钥匙串或 Linux Secret Service，由操作系统控制访问权限。短期访问令牌和读取的日程只保留在内存中。TaroBird 不将这些日程写入磁盘。按下文步骤断开连接后，主机会删除已保存的令牌。</p>
 <p><strong>谁会收到：</strong>没有其他人。TaroBird 开发者收不到你的日历数据和令牌。如果设备通过中转连接主机，中转只转发加密数据，不会解密。通过这次登录得到的日历数据不会交给 Bot 或 AI 模型，不会出售、共享、用于广告，也不会用于训练 AI 模型。TaroBird 对 Google API 所获信息的使用和向其他应用的传输，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括其中的 Limited Use 要求。</p>
 <p><strong>断开与删除：</strong>在日历里打开「我的日历 → 管理 → 断开」，或到「设置 → 通用 → Google 账号」。TaroBird 会请 Google 结束授权，并从主机删除令牌。日程没有留下副本，所以没有其他内容需要删除。你也可以在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中结束授权。Google 日历里的日程不受影响。</p>
 <h3 id="google-tools-zh">你自己配置的 Google 工具</h3>
@@ -138,7 +162,7 @@
 <div lang="ja">
 <h2 id="ja">TaroBird プライバシーポリシー（日本語版）</h2>
 <p class="muted">この日本語版は参考訳です。内容に相違がある場合は英語版が優先されます。</p>
-<p class="muted">発効日：2026 年 12 月 25 日</p>
+<p class="muted">発効日：2027 年 1 月 1 日</p>
 <p>TaroBird は、あなたが管理するコンピュータ上で動作する AI エージェントを使うための一連の App（iOS、Android、macOS、Windows、およびコマンドラインホスト）です。本ポリシーでは、TaroBird の App を使用する際に、あなたの情報がどのように扱われるかを説明します。</p>
 <h3>概要</h3>
 <ul>
@@ -146,17 +170,29 @@
 <li>開発者は、あなたの会話やファイルを収集するための中央サービスを運営していません。中核となるチャット機能は、あなたがインストールしてペアリングしたホストに接続します。オプションのブラウザ、ツール、AI サービス、アップデートサービス、通知は、以下に説明する追加の接続を行います。</li>
 <li>あなたの会話とファイルは、あなた自身のホストと、そのホストとペアリングしたデバイスに保存されます。</li>
 </ul>
-<h3>デバイスとホストに保存される情報</h3>
-<p>デバイスをペアリングすると、そのデバイス上にとどまるデバイス鍵が作成されます（利用可能な場合は iOS のキーチェーンまたは Android Keystore に保存されます）。ホストは、ペアリング済みデバイスの一覧、Bot、会話、メッセージ、添付ファイルを、あなたのコンピュータまたはサーバー上にある独自のデータベースに保存します。デバイスはいつでもホストから削除でき、会話は App 内で削除できます。</p>
-<h3>ネットワーク接続</h3>
-<p>ホストとの通信のため、App はあなたがスキャンまたは貼り付けた接続情報に含まれるアドレスに接続します。たとえば、ローカルネットワーク上のコンピュータ、Tailscale ネットワーク上のコンピュータ、あなたが運用するリレーサーバーなどです。これらの接続には、ホストの識別情報に固定（ピン留め）された暗号化が使われます。オプションのツールは、ホストの運用者が選んだサービスに接続します。組み込みブラウザはあなたが開いた Web サイトに接続し、アップデートの確認やダウンロードは設定された配信サービスに接続します。</p>
-<h3>あなたが設定する AI サービス</h3>
-<p>ホストは、あなたがホスト上で設定したアカウントと API キーを使って、AI エージェント（たとえば OpenAI、Anthropic、DeepSeek などの提供元のコマンドラインエージェントやモデル）を実行します。あなたが Bot にメッセージを送ると、ホストはそのメッセージと関連するファイルを、あなたが選んだ AI 提供元に送信することがあります。その処理には、提供元独自の利用規約とプライバシーポリシーが適用されます。TaroBird の開発者がこのデータを受け取ることはありません。</p>
+<h3 id="host-data-ja">ホスト、ワークスペース、ペアリング済みの端末</h3>
+<p>TaroBird を動かすコンピュータやサーバーがホストです。ホストには Bot の設定、ワークスペースの状態、会話、メッセージ、添付ファイル、ペアリング済み端末の一覧が保存されます。ペアリングしたパソコンやスマートフォンは、アクセス権のあるメッセージやファイルを受け取ります。キャッシュやダウンロードしたファイルが端末に残ることがあります。</p>
+<p>信頼できるホストとだけペアリングしてください。ペアリング時に作成される端末の鍵は端末内に保管され、利用可能な場合は iOS キーチェーンまたは Android Keystore が使われます。ホストは端末を認証し、権限を確認します。ホストから端末を削除すると、そのペアリングによる以後のアクセスはできなくなります。ダウンロード済みのファイルは端末に残ります。</p>
+<h3 id="connections-ja">ネットワーク接続と中継時のメタデータ</h3>
+<p>端末はホストに直接接続するほか、Tailscale などのプライベートネットワークや中継サーバーを利用できます。アプリは接続先のホストを確認し、通信を暗号化します。TaroBird の中継サーバーが転送するのは暗号化された通信で、メッセージ本文、ファイル、コードを読み取ることはできません。ネットワークや中継サーバーの運営者は IP アドレス、ポート、接続時刻、通信量などを確認できます。記録の有無や保存期間は運営者により異なります。</p>
+<p>内蔵ブラウザは開いたサイトに接続します。更新の確認やダウンロードでは設定された配信サービスに接続します。これらのサービスには IP アドレスなど通常のリクエスト情報が伝わります。</p>
+<h3 id="agents-ja">AI エージェント、ソースコード、認証情報</h3>
+<p>ホストの所有者が、利用するコマンドラインエージェント、ツール、サービス事業者と権限を設定します。メッセージの送信時やタスクの実行時に、エージェントは許可された範囲でワークスペース内のファイルを読み書きし、プロンプト、会話の文脈、添付ファイル、ソースコード、ファイルパス、コマンド出力を選択した AI やツールの事業者（OpenAI、Anthropic、DeepSeek など）に送信することがあります。自分で添付していないファイルの内容も対象になり得ます。特に共有ホストでは、実行前にワークスペースと権限を確認してください。</p>
+<p>エージェントや連携ツールはホストに設定されたアカウント、API キー、認証トークンを使います。保管先はツールにより、OS の認証情報ストア、ローカル設定ファイル、環境変数などです。ホストのアカウントと設定を保護してください。アクセスを終了するには連携を解除するかサインアウトし、サービス事業者側でキーやトークンを失効させてください。スマートフォンを削除してもホスト側のログインは続きます。</p>
+<p>選択した事業者は各社の規約とプライバシーポリシーに従ってリクエストを処理します。TaroBird は開発者が運営する AI サービスを経由してプロンプトやファイルを転送しません。事業者に送信済みのコピーには、その事業者の保存と削除のルールが適用されます。</p>
+<h3 id="retention-ja">ログ、保存期間、削除</h3>
+<p><strong>会話履歴。</strong>会話とワークスペースの状態に決まった保存期限はなく、ホストを再起動しても保持されます。アーカイブしても会話は残ります。個人の履歴からメッセージを削除すると、自分の画面では非表示になります。配信済みのメッセージ、他の参加者のコピー、エージェントのセッションは消えません。添付ファイル、ダウンロード、エージェント独自の履歴は個別に管理してください。</p>
+<p><strong>ログ。</strong>ローカルの実行詳細、診断記録、監査記録には、時刻、識別子、ツールの操作、ファイルパス、エラー、コマンド出力などが含まれることがあります。ホストの定期メンテナンスで、最終更新から 30 日を過ぎた実行詳細と 90 日を過ぎた監査記録を削除します。容量や件数の上限で早く削除されることもあります。一部のログファイルはサイズに応じて入れ替わります。会話や添付ファイルにこの期限は適用されません。</p>
+<p><strong>バックアップとデータの消去。</strong>自動データベーススナップショットの保存日数はホストの所有者が設定できます。手動で書き出したデータや古いバックアップは個別に削除してください。ローカルデータをすべて削除するには、所有者がホストを停止し、保存データとバックアップを削除してから、各端末のコピーを消去します。元のワークスペースのソースファイルや外部サービスの記録は削除されません。</p>
+
 <h3 id="google-ja">Google カレンダーへのログイン</h3>
 <p>TaroBird のワークスペースにあるカレンダーには、あなたの Google カレンダーを表示できます。これは任意の機能です。ホストの所有者が「Google でログイン」をクリックし、Google のページで許可した場合にだけ始まります。接続しなくても TaroBird は使えます。</p>
 <p><strong>アクセスする情報：</strong>TaroBird が求める権限は <code>https://www.googleapis.com/auth/calendar.events.owned</code> の 1 つだけで、あなたが所有するカレンダーの予定が対象です。メインのカレンダーを使い、各予定のタイトル、説明、場所、開始と終了、Google カレンダーでのリンク、繰り返しの有無、ゲストや別の主催者がいるかどうかを読み取ります。ゲストの名前やメールアドレス、連絡先、Gmail、ファイル、ほかの人が所有するカレンダーは要求しません。</p>
 <p><strong>使い方：</strong>予定は、ホストの所有者自身のデバイスのカレンダーに表示されます。TaroBird が予定を作成、変更、削除するのは、あなたがカレンダーで操作したときだけです。Google のデータをほかの目的には使いません。</p>
-<p><strong>保管場所：</strong>カレンダーを開くと、ホストが Google から予定を直接読み取り、暗号化された接続でペアリング済みのデバイスに渡します。予定はメモリ上だけに置かれ、TaroBird がディスクに保存することはありません。ログインのトークンは、ホストの OS の資格情報ストア（macOS のキーチェーン、または Linux の Secret Service）に保存されます。Google のパスワードは Google のページで入力し、TaroBird に入力することはありません。</p>
+<h4 id="google-data-protection-ja">Google の機密性の高いユーザーデータを保護する仕組み</h4>
+<p><strong>ログインとアクセス制御。</strong>ログインは Google のページで行います。TaroBird が Google のパスワードを受け取ることはありません。ホストはログインごとにランダムな値を照合し、OAuth 2.0 の PKCE（S256）で認可コードをそのログインに結び付けます。コールバックはホストのループバックインターフェースでのみ受け付けます。予定の読み取りや変更の前に、ホストはリクエストの送信者が認証済みのホスト所有者であることを確認します。</p>
+<p><strong>通信の暗号化。</strong>ホストは HTTPS（TLS）で Google と直接トークンやカレンダーのデータをやり取りします。ペアリング済みの端末で予定を表示する際、ホストとの通信は中継サーバーを経由する場合も暗号化されます。</p>
+<p><strong>保存時の保護。</strong>ホストは更新トークンを macOS のキーチェーンや Linux の Secret Service などの資格情報ストアに保存し、OS がアクセスを制御します。短期のアクセストークンと取得した予定はメモリ上でのみ保持し、予定をディスクに書き込みません。下記の手順で接続を解除すると保存したトークンが削除されます。</p>
 <p><strong>受け取る相手：</strong>ほかにはいません。TaroBird の開発者は、カレンダーのデータもトークンも受け取りません。デバイスがリレー経由でホストに接続する場合、リレーは暗号化されたデータを転送するだけで、復号しません。このログインで得たカレンダーのデータは、Bot や AI モデルには渡されません。販売、共有、広告への利用、AI モデルのトレーニングへの利用も行いません。Google API から受け取った情報の使用と他の App への転送は、Limited Use の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> に準拠します。</p>
 <p><strong>接続解除と削除：</strong>カレンダーの「マイカレンダー → 管理 → 切断」、または「設定 → 一般 → Google アカウント」を使います。TaroBird は Google にアクセスの終了を求め、ホストからトークンを削除します。予定のコピーは残らないため、ほかに削除するものはありません。<a href="https://myaccount.google.com/connections">Google アカウントのサードパーティ接続</a>からアクセスを終了することもできます。Google カレンダーの予定には影響しません。</p>
 <h3 id="google-tools-ja">自分で設定する Google ツール</h3>
